@@ -1,0 +1,1084 @@
+{
+  "_provenance": {
+    "generator": "scripts/parse-docs.mjs + kiểm chứng thủ công từng trang",
+    "note": "Thông số kỹ thuật phục dựng từ hồ sơ gốc trong ./website/Du lieu Web/. Mọi giá trị đều ghi rõ tên file + trang. Không suy đoán, không nội suy ngoài tài liệu.",
+    "sources": {
+      "BCATD": "BAO CAO AN TOAN DAP 19-6 -2014.pdf (Dự án Kiểm định, đánh giá an toàn đập hồ Hòa Trung, 2014, 100 trang)",
+      "BCCT": "BAO CAO CHINH.pdf (Báo cáo chính TKBVTC sửa chữa nâng cấp, 139 trang)",
+      "BCTNN": "BC TNN.pdf (Báo cáo Thủy văn – Tài nguyên nước TKBVTC)",
+      "BLHC": "BOI LANG HO CHUA.pdf (Chuyên đề kiểm tra bồi lắng hồ chứa)",
+      "MNLOG": "MN_HoaTrung_1990-2025_HD_Full.xls (Sổ mực nước quan trắc 07h00)"
+    }
+  },
+  "identity": {
+    "ten": "Hồ chứa nước Hòa Trung",
+    "ten_en": "Hoa Trung Reservoir",
+    "vi_tri": "Thôn Tân Ninh, xã Hòa Liên, huyện Hòa Vang, thành phố Đà Nẵng",
+    "suoi": "Suối Hòa Trung",
+    "he_toa_do": "VN-2000 / TM-3 107°45′ (EPSG:5899)",
+    "cap_cong_trinh": "Cấp II",
+    "loai_dieu_tiet": "Điều tiết năm, điều tiết hoàn toàn",
+    "nam_dua_vao_su_dung": 1983,
+    "nguon": "BCATD tr.15; BCCT tr.116",
+    "nguon_cap": "BCATD tr.15 (A. Thông số cơ bản của công trình)"
+  },
+  "levels": {
+    "_note": "Cao trình mực nước, đơn vị m, hệ cao độ quốc gia. Bản gốc HTML để null; phục dựng từ hồ sơ.",
+    "values": {
+      "MNC": {
+        "value": 26.5,
+        "source": "BCATD tr.15; BCCT tr.116",
+        "note": "Mực nước chết"
+      },
+      "day_cong": {
+        "value": 24.5,
+        "source": "BCATD tr.15",
+        "note": "Cao trình ngưỡng cống lấy nước"
+      },
+      "MNDBT": {
+        "value": 41.1,
+        "source": "BCATD tr.15; BCCT tr.116",
+        "note": "Mực nước dâng bình thường = cao trình ngưỡng tràn chính"
+      },
+      "nguong": {
+        "value": 41.1,
+        "source": "BCATD tr.15; BCATD tr.38",
+        "note": "Cao trình ngưỡng tràn chính (tràn đỉnh rộng)"
+      },
+      "MNLTK": {
+        "value": 43.34,
+        "source": "BCATD tr.15; BCATD Bảng 2.7 tr.39",
+        "note": "Mực nước lớn nhất ứng với lũ thiết kế P=1%"
+      },
+      "dinh": {
+        "value": 44.5,
+        "source": "BCATD tr.15",
+        "note": "Cao trình đỉnh đập đất (mặt đập)"
+      },
+      "tcs": {
+        "value": 45.3,
+        "source": "BCATD tr.15",
+        "note": "Cao trình đỉnh tường chắn sóng"
+      },
+      "MNLKT": {
+        "value": 43.64,
+        "source": "BCATD tr.15; BCATD Bảng 2.7 tr.39",
+        "note": "Mực nước lớn nhất ứng với lũ kiểm tra P=0,2%"
+      },
+      "MNPMF": {
+        "value": 44.7,
+        "source": "BCATD tr.15; BCATD Bảng 2.7 tr.39",
+        "note": "Mực nước lớn nhất ứng với lũ cực hạn PMF"
+      },
+      "MNDGC": {
+        "value": 43.34,
+        "source": "BCATD tr.15 — trùng MNLTK",
+        "note": "Mực nước dâng gia cường; tài liệu ghi 43,34 m, đồng nhất với MNLTK. Xem sổ mâu thuẫn MT-02."
+      }
+    }
+  },
+  "volumes": {
+    "_note": "Dung tích, đơn vị triệu m³ (10⁶ m³). Đối chiếu chéo với bảng Z–F–V bên dưới.",
+    "Vc": {
+      "value": 0.34,
+      "source": "BCATD tr.15; BCCT tr.116",
+      "note": "Dung tích chết ứng với MNC +26,50 m"
+    },
+    "Vtb": {
+      "value": 11.01,
+      "source": "BCATD tr.15",
+      "note": "Dung tích toàn bộ ứng với MNDBT +41,10 m"
+    },
+    "Vh": {
+      "value": 10.67,
+      "source": "BCATD tr.15; BCCT tr.116",
+      "note": "Dung tích hữu ích"
+    },
+    "nhan_xet_kiem_chung": "Nội suy tuyến tính bảng Z–F–V tại Z=26,50 cho 0,3406 triệu m³ (khớp Vc=0,34) và tại Z=41,10 cho 11,0078 triệu m³ (khớp Vtb=11,01). Hai phép kiểm chứng độc lập xác nhận bảng Z–F–V."
+  },
+  "dam": {
+    "ket_cau": {
+      "value": "Đập đất hỗn hợp",
+      "source": "BCATD tr.15"
+    },
+    "dai_dinh": {
+      "value": 870,
+      "unit": "m",
+      "source": "BCATD tr.15"
+    },
+    "dai_dinh_ghi_chu": "BCCT ghi 896,64 m cho tuyến đập cải tạo; BCATD (2014) ghi 870 m. Dùng 870 m theo báo cáo an toàn đập, xem MT-03.",
+    "cao_dap_Hmax": {
+      "value": 26.5,
+      "unit": "m",
+      "source": "BCATD tr.15"
+    },
+    "cao_trinh_dinh": {
+      "value": 44.5,
+      "unit": "m",
+      "source": "BCATD tr.15"
+    },
+    "cao_tuong_chan_song": {
+      "value": 45.3,
+      "unit": "m",
+      "source": "BCATD tr.15"
+    },
+    "rong_dinh": {
+      "value": 4.6,
+      "unit": "m",
+      "source": "BCATD tr.15"
+    },
+    "mai_thuong_luu_m1": {
+      "value": 3.0,
+      "source": "BCCT tr.116"
+    },
+    "mai_ha_luu_m1": {
+      "value": 3.5,
+      "source": "BCCT tr.116"
+    },
+    "mai_ha_luu_m2": {
+      "value": 3.75,
+      "source": "BCCT tr.116"
+    },
+    "co_thuong_luu": {
+      "value": 31.75,
+      "unit": "m",
+      "source": "BCCT tr.116"
+    }
+  },
+  "spillway": {
+    "_note": "Tràn xả lũ chính. Bản BIM (2026) hiệu chỉnh B = 40 m, m = 0,387 sau khi mở rộng; hồ sơ 2014 ghi B = 30 m.",
+    "vi_tri": {
+      "value": "Vai trái đập đất",
+      "source": "BCATD tr.15"
+    },
+    "hinh_thuc": {
+      "value": "Tràn đỉnh rộng, tự do; nối tiếp dốc nước + tiêu năng mũi phun",
+      "source": "BCATD tr.15"
+    },
+    "cao_trinh_nguong": {
+      "value": 41.1,
+      "unit": "m",
+      "source": "BCATD tr.15; tr.38"
+    },
+    "B_ho_so_2014": {
+      "value": 30,
+      "unit": "m",
+      "source": "BCATD tr.38; BCATD Bảng 2.7"
+    },
+    "B_hien_trang_2026": {
+      "value": 40.0,
+      "unit": "m",
+      "source": "Khối core HTML, bim.flow (mô hình Revit 21/11/2026)"
+    },
+    "m_BIM_2026": {
+      "value": 0.387,
+      "source": "Khối core HTML, bim.flow.ghi — m·B·√(2g)·H^1,5 khớp Qtk=216,5 m³/s @H=2,16 m và Qkt=273,1 m³/s @H=2,52 m"
+    },
+    "Q_xa_thiet_ke_P1": {
+      "value": 171.9,
+      "unit": "m³/s",
+      "source": "BCATD Bảng 2.7 tr.39 (hồ sơ 2014, B=30 m)"
+    },
+    "Q_xa_kiem_tra_P02": {
+      "value": 207.2,
+      "unit": "m³/s",
+      "source": "BCATD Bảng 2.7 tr.39"
+    },
+    "Q_xa_PMF": {
+      "value": 349.4,
+      "unit": "m³/s",
+      "source": "BCATD Bảng 2.7 tr.39"
+    },
+    "Q_den_thiet_ke_P1": {
+      "value": 535.1,
+      "unit": "m³/s",
+      "source": "BCATD Bảng 2.7 tr.39"
+    },
+    "Q_den_kiem_tra_P02": {
+      "value": 645.6,
+      "unit": "m³/s",
+      "source": "BCATD Bảng 2.7 tr.39"
+    },
+    "Q_den_PMF": {
+      "value": 1089.5,
+      "unit": "m³/s",
+      "source": "BCATD Bảng 2.7 tr.39"
+    },
+    "Q_xa_sau_nang_cap_P1": {
+      "value": 216.5,
+      "unit": "m³/s",
+      "source": "BCCT — sau mở rộng tràn lên 40 m"
+    },
+    "Q_xa_sau_nang_cap_P02": {
+      "value": 273.1,
+      "unit": "m³/s",
+      "source": "BCCT"
+    },
+    "Q_xa_sau_nang_cap_PMF": {
+      "value": 499.8,
+      "unit": "m³/s",
+      "source": "BCCT"
+    }
+  },
+  "emergencySpillway": {
+    "_note": "TRÀN SỰ CỐ — hạng mục thứ hai mà động cơ HTML gốc KHÔNG mô hình hoá. Đây là phát hiện quan trọng: thiếu hạng mục này làm kết quả PMF của mô hình gốc vượt đỉnh đập một cách không hợp lý.",
+    "vi_tri": {
+      "value": "Vai phải đập đất",
+      "source": "BCATD §3.4"
+    },
+    "B": {
+      "value": 47,
+      "unit": "m",
+      "source": "BCATD §3.4; BCATD tr.38"
+    },
+    "cao_trinh_nguong": {
+      "value": 42.5,
+      "unit": "m",
+      "source": "BCATD §3.4; BCATD tr.38"
+    },
+    "hinh_thuc": {
+      "value": "Tràn đỉnh rộng",
+      "source": "BCATD tr.38"
+    },
+    "hien_trang": "Còn tồn tại: chưa có tường hướng dòng phía vai phải; hạ lưu sau tràn chưa gia cố; hướng thoát lũ chưa thuận — BCATD §3.4",
+    "anh_huong_den_mo_hinh": {
+      "code": "MT-08",
+      "detail": "Động cơ gốc chỉ có một ngưỡng tràn (sill/B/m). Khi mô phỏng PMF với B=40 m, mực nước đỉnh tính ra 45,16 m — VƯỢT đỉnh đập 44,50 m. Báo cáo 2014 cho MNPMF = 44,70 m vì tính CẢ HAI tràn (chính 30 m @ 41,10 + sự cố 47 m @ 42,50).",
+      "ket_luan": "Sai lệch PMF không phải lỗi số liệu mà do mô hình gốc thiếu hạng mục tràn sự cố.",
+      "xu_ly": "Giữ nguyên động cơ 1:1 (không sửa công thức gốc). Bổ sung module mở rộng `emergencySpillway.ts` mô hình hoá tràn hai bậc, đánh dấu rõ là NGOÀI bản gốc, để kết quả PMF có ý nghĩa vật lý."
+    }
+  },
+  "culvert": {
+    "_note": "Cống lấy nước.",
+    "vi_tri": {
+      "value": "Vai phải đập đất",
+      "source": "BCATD tr.15"
+    },
+    "kieu": {
+      "value": "Cống hộp không áp",
+      "source": "BCATD tr.15"
+    },
+    "Q_thiet_ke": {
+      "value": 1.7,
+      "unit": "m³/s",
+      "source": "BCATD tr.15"
+    },
+    "kich_thuoc_bxh": {
+      "value": "1,5 × 1,5",
+      "unit": "m",
+      "source": "BCATD tr.15"
+    },
+    "dai": {
+      "value": 109,
+      "unit": "m",
+      "source": "BCATD tr.15"
+    },
+    "doc": {
+      "value": 0.1,
+      "unit": "%",
+      "source": "BCATD tr.15"
+    },
+    "cao_trinh_nguong": {
+      "value": 24.5,
+      "unit": "m",
+      "source": "BCATD tr.15"
+    }
+  },
+  "catchment": {
+    "Flv": {
+      "value": 16.5,
+      "unit": "km²",
+      "source": "BCATD tr.15; BCTNN"
+    },
+    "tan_suat_dam_bao_tuoi": {
+      "value": 85,
+      "unit": "%",
+      "source": "BCATD tr.15"
+    },
+    "tan_suat_lu_thiet_ke": {
+      "value": 1,
+      "unit": "%",
+      "source": "BCATD tr.15; QCVN 04-05:2012"
+    },
+    "tan_suat_lu_kiem_tra": {
+      "value": 0.2,
+      "unit": "%",
+      "source": "BCATD tr.15"
+    },
+    "tan_suat_lu_khan_cap": {
+      "value": "PMF",
+      "source": "BCATD tr.15"
+    }
+  },
+  "zfv": {
+    "_note": "Quan hệ V–F–Z lòng hồ, Bảng 2.6 BCATD tr.38. Trích nguyên văn từ PDF, KHÔNG sửa. F đơn vị 10⁶ m², V đơn vị 10⁶ m³.",
+    "source": "BAO CAO AN TOAN DAP 19-6 -2014.pdf, Bảng 2.6 tr.38",
+    "Z": [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      45
+    ],
+    "F": [
+      0.0064,
+      0.0213,
+      0.0596,
+      0.0998,
+      0.1443,
+      0.2026,
+      0.305,
+      0.3586,
+      0.4401,
+      0.5161,
+      0.6026,
+      0.6884,
+      0.8687,
+      0.9474,
+      0.9988,
+      0.1057,
+      1.205,
+      1.3634,
+      1.3992,
+      1.4344,
+      1.4861,
+      1.6002,
+      1.7136
+    ],
+    "V": [
+      0.0021,
+      0.0153,
+      0.0541,
+      0.133,
+      0.2543,
+      0.4269,
+      0.679,
+      1.0105,
+      1.4091,
+      1.8867,
+      2.4455,
+      3.0905,
+      3.8673,
+      4.7751,
+      5.748,
+      6.2245,
+      6.7803,
+      8.0638,
+      9.445,
+      10.8618,
+      12.322,
+      13.8648,
+      17.1778
+    ],
+    "integrity": {
+      "verified": true,
+      "checks": [
+        "Nội suy V tại Z=26,50 → 0,3406 ≈ Vc 0,34 (khớp)",
+        "Nội suy V tại Z=41,10 → 11,0078 ≈ Vtb 11,01 (khớp)",
+        "Kiểm tra đơn điệu: V tăng đều theo Z trên toàn bảng",
+        "Kiểm tra hình học: ΔV ≈ F̄·ΔZ cho mọi khoảng, SAI trừ khoảng Z=36→37"
+      ],
+      "anomaly": {
+        "code": "MT-01",
+        "at": "Z = 37",
+        "detail": "F=0,1057 và V=6,2245 tại Z=37 lệch quy luật. Theo hình học ΔV(36→37) ≈ 0,9988→1,105 m·10⁶ m³ kỳ vọng ≈ 6,72; giá trị 6,2245 nhỏ hơn. Nhiều khả năng F tại Z=37 phải là 1,1057 (thiếu chữ số '1' khi xuất bản PDF).",
+        "handling": "GIỮ NGUYÊN VĂN bảng gốc trong tính toán để bảo toàn đối chiếu 1:1 với báo cáo. Ghi nhận vào Sổ mâu thuẫn. Không tự sửa."
+      }
+    }
+  },
+  "floodHydrographs": {
+    "_note": "Bảng 3.19 BCTNN — kết quả thu phóng lũ theo lũ điển hình 1999 (Qđh=331,63 m³/s, Wđh=8,61·10⁶ m³). Trích nguyên văn.",
+    "source": "BC TNN.pdf, Bảng 3.19",
+    "typical1999": {
+      "Qdh": 331.63,
+      "Wdh": 8.61
+    },
+    "series": {
+      "P10": {
+        "label": "Lũ dẫn dòng thi công P=10%",
+        "T": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "Q": [
+          61.51,
+          67.65,
+          33.83,
+          67.65,
+          340.4,
+          202.44,
+          47.32,
+          89.53,
+          85.45,
+          81.82,
+          94.91,
+          120.66,
+          88.59,
+          83.62,
+          87.68,
+          82.7
+        ],
+        "_note": "Tràn dẫn dòng: bảng PDF chỉ in 16 giá trị Qi; T cắt tương ứng để giữ cặp T/Q trung thực, không bịa thời điểm."
+      },
+      "P1": {
+        "label": "Lũ thiết kế P=1%",
+        "T": [
+          0,
+          0.56,
+          1.12,
+          1.68,
+          2.24,
+          2.8,
+          3.36,
+          3.92,
+          4.48,
+          5.04,
+          5.6,
+          6.16,
+          6.72,
+          7.29,
+          7.85,
+          8.41,
+          8.97,
+          9.53,
+          10.09,
+          10.65,
+          11.21,
+          11.77,
+          12.33,
+          12.89
+        ],
+        "Q": [
+          97.18,
+          97.18,
+          106.88,
+          68.02,
+          53.45,
+          53.45,
+          106.88,
+          361.75,
+          537.8,
+          466.96,
+          319.84,
+          265.34,
+          74.76,
+          189.31,
+          141.45,
+          135.0,
+          129.28,
+          149.96,
+          190.63,
+          139.96,
+          132.11,
+          138.52,
+          130.66,
+          68.9
+        ]
+      },
+      "P02": {
+        "label": "Lũ kiểm tra P=0,2%",
+        "T": [
+          0,
+          0.54,
+          1.09,
+          1.63,
+          2.17,
+          2.72,
+          3.26,
+          3.81,
+          4.35,
+          4.89,
+          5.44,
+          5.98,
+          6.52,
+          7.07,
+          7.61,
+          8.16,
+          8.7,
+          9.24,
+          9.79,
+          10.33,
+          10.87,
+          11.42,
+          11.96,
+          12.5
+        ],
+        "Q": [
+          120.11,
+          120.11,
+          132.1,
+          84.08,
+          66.06,
+          66.06,
+          132.1,
+          447.1,
+          664.7,
+          577.15,
+          395.31,
+          327.95,
+          92.4,
+          233.98,
+          174.83,
+          166.86,
+          159.78,
+          185.34,
+          235.61,
+          172.98,
+          163.28,
+          171.2,
+          161.5,
+          85.16
+        ]
+      },
+      "PMF": {
+        "label": "Lũ cực hạn PMF",
+        "T": [
+          0,
+          0.61,
+          1.21,
+          1.82,
+          2.43,
+          3.04,
+          3.64,
+          4.25,
+          4.86,
+          5.46,
+          6.07,
+          6.68,
+          7.28,
+          7.89,
+          8.5,
+          9.11,
+          9.71,
+          10.32,
+          10.93,
+          11.53,
+          12.14,
+          12.75,
+          13.35,
+          13.96
+        ],
+        "Q": [
+          213.96,
+          213.96,
+          235.32,
+          149.77,
+          117.68,
+          117.68,
+          235.32,
+          796.47,
+          1184.1,
+          1028.14,
+          704.2,
+          584.22,
+          164.61,
+          416.81,
+          311.44,
+          297.24,
+          284.63,
+          330.16,
+          419.72,
+          308.15,
+          290.86,
+          304.98,
+          287.69,
+          151.7
+        ]
+      },
+      "P1999": {
+        "label": "Lũ điển hình 1999 (đo)",
+        "T": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "Q": [
+          56.67,
+          56.67,
+          62.33,
+          39.67,
+          31.17,
+          31.17,
+          62.33,
+          210.96,
+          313.63,
+          272.32,
+          186.52,
+          154.74,
+          43.6,
+          110.4,
+          82.49,
+          78.73,
+          75.39,
+          87.45,
+          111.17,
+          81.62,
+          77.04,
+          80.78,
+          76.2,
+          40.18
+        ]
+      }
+    },
+    "integrity_note": "P10 series chỉ có 16 cột Qi trong bảng PDF (thiếu T cho các cột sau); đã dừng ở điểm cuối có đủ cặp T/Q để KHÔNG bịa thời điểm."
+  },
+  "hydrology": {
+    "he_so_dong_chay_lu_phi": {
+      "value": 0.75,
+      "source": "BCTNN — Wp = 10³·φ·H1P·F, 'φ = 0,75'"
+    },
+    "mua_ngay_max_theo_tan_suat": {
+      "_note": "Bảng 2.9 BCCT — lượng mưa ngày lớn nhất trạm Hòa Trung (mm) theo tần suất.",
+      "source": "BAO CAO CHINH.pdf, Bảng 2.9",
+      "P_percent": [
+        0.01,
+        0.1,
+        0.2,
+        1,
+        2,
+        5,
+        10
+      ],
+      "mm": [
+        1036.6,
+        857.2,
+        801.7,
+        668.6,
+        608.7,
+        525.6,
+        458.4
+      ]
+    },
+    "mua_vu_p85": {
+      "_note": "Bảng 2.10 BCCT — mưa tưới thời vụ P=85%.",
+      "source": "BAO CAO CHINH.pdf, Bảng 2.10",
+      "DongXuan": {
+        "Xm": 337.3,
+        "Cv": 0.47,
+        "Cs": 0.94,
+        "X85": 201.6,
+        "nam_dai_bieu": "2002-2003"
+      },
+      "HeThu": {
+        "Xm": 816.7,
+        "Cv": 0.3,
+        "Cs": 1.55,
+        "X85": 592.8,
+        "nam_dai_bieu": "1992"
+      }
+    },
+    "mua_tuoi_thang_p85": {
+      "_note": "Bảng 2.11 BCCT — mô hình mưa tưới thiết kế P=85%, mm. Chỉ 10 tháng (T12..T9) có dữ liệu; T10, T11 = 0.",
+      "source": "BAO CAO CHINH.pdf, Bảng 2.11",
+      "thang": [
+        12,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "mm": [
+        136.0,
+        15.4,
+        24.1,
+        14.5,
+        11.6,
+        161.5,
+        112.4,
+        41.8,
+        81.5,
+        195.5
+      ]
+    },
+    "boc_hoi_piche_thang": {
+      "_note": "Bảng 2.12 BCCT — bốc hơi Piche trung bình tháng trạm Đà Nẵng, mm.",
+      "source": "BAO CAO CHINH.pdf, Bảng 2.12",
+      "I": 65.3,
+      "II": 62.8,
+      "III": 75.9,
+      "IV": 82.4,
+      "V": 99.8,
+      "VI": 112.1,
+      "VII": 122.6,
+      "VIII": 108.5,
+      "IX": 80.6,
+      "X": 70.6,
+      "XI": 63.4,
+      "XII": 59.0,
+      "nam": 1003.0
+    },
+    "ton_that_boc_hoi_thang": {
+      "_note": "Bảng 2.14 BCCT — phân phối tổn thất bốc hơi gia tăng khi có hồ, mm.",
+      "source": "BAO CAO CHINH.pdf, Bảng 2.14",
+      "I": 48.04,
+      "II": 46.2,
+      "III": 55.84,
+      "IV": 60.62,
+      "V": 73.42,
+      "VI": 82.48,
+      "VII": 90.2,
+      "VIII": 79.82,
+      "IX": 59.3,
+      "X": 51.94,
+      "XI": 46.65,
+      "XII": 43.41,
+      "nam": 737.9
+    }
+  },
+  "waterBalance": {
+    "_note": "Cân bằng nước P=85%, năm đại biểu 1991. Bảng 4.8–4.10 BCTNN. Đơn vị 10⁶ m³.",
+    "source": "BC TNN.pdf, Bảng 4.8, 4.9, 4.10",
+    "thang": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "Wden": [
+      1.34,
+      0.86,
+      0.79,
+      0.75,
+      0.76,
+      0.64,
+      0.66,
+      0.79,
+      0.79,
+      3.56,
+      2.31,
+      3.14
+    ],
+    "Wden_nam": 16.4,
+    "WNN": [
+      1.507,
+      0.818,
+      1.199,
+      1.167,
+      0.943,
+      1.491,
+      1.205,
+      0.983,
+      0.087,
+      0.0,
+      0.0,
+      1.737
+    ],
+    "WNN_nam": 11.137,
+    "WSH": [
+      0.04,
+      0.036,
+      0.04,
+      0.039,
+      0.04,
+      0.039,
+      0.04,
+      0.04,
+      0.039,
+      0.04,
+      0.039,
+      0.04
+    ],
+    "WSH_nam": 0.472,
+    "WCN": [
+      0.264,
+      0.238,
+      0.264,
+      0.255,
+      0.264,
+      0.255,
+      0.264,
+      0.264,
+      0.255,
+      0.264,
+      0.255,
+      0.264
+    ],
+    "WCN_nam": 3.103,
+    "deltaW": [
+      -0.47,
+      -0.23,
+      -0.72,
+      -0.71,
+      -0.49,
+      -1.14,
+      -0.85,
+      -0.5,
+      0.41,
+      3.26,
+      2.02,
+      1.1
+    ],
+    "deltaW_nam": 1.69,
+    "capacity": {
+      "Q_sinh_hoat_m3s": {
+        "value": 0.015,
+        "source": "BCTNN §4.4.2.2 — 10.000 người × 120 l/ng.ngđ × hệ số P85/P90"
+      },
+      "Q_cong_nghiep_m3ngay": {
+        "value": 8500,
+        "source": "BCTNN §4.4.2.3"
+      },
+      "dan_so": {
+        "value": 10000,
+        "unit": "người",
+        "source": "BCTNN §4.4.2.2"
+      },
+      "tieu_chuan": {
+        "value": 120,
+        "unit": "l/người.ngđ",
+        "source": "TCXDVN 33:2006, BCTNN §4.4.2.2"
+      }
+    },
+    "nhan_xet_cua_bao_cao": "Những tháng mùa kiệt dòng chảy đến không đủ cung cấp nước cho nhu cầu nông nghiệp, sinh hoạt và công nghiệp — cần biện pháp phi công trình (thay đổi cơ cấu cây trồng, ưu tiên đối tượng dùng nước) hoặc công trình (tăng dung tích trữ)."
+  },
+  "sedimentation": {
+    "_note": "Chương 5 BCATD / Chương 5 BLHC — kiểm tra bồi lắng hồ chứa. Chỉ ghi số liệu đọc trực tiếp.",
+    "source": "BAO CAO AN TOAN DAP 19-6 -2014.pdf Ch.III §3.2–3.3; BOI LANG HO CHUA.pdf Ch.5",
+    "nam_hoat_dong_tinh_toan": {
+      "value": 30,
+      "note": "1983 → 2013 (T=30 năm)"
+    },
+    "Wbc_x_T": {
+      "value": 562500,
+      "unit": "m³",
+      "source": "BAO CAO CHINH.pdf — tổng dung tích bùn cát"
+    },
+    "Zbc_theo_WbcT": {
+      "value": 21.85,
+      "unit": "m",
+      "source": "BAO CAO CHINH.pdf — tra đường Z~V với Wbc×T=562.500 m³"
+    },
+    "Zbc_theo_tinh_toan": {
+      "value": 24.52,
+      "unit": "m",
+      "source": "BCATD §3.2, BLHC §5.1 — Zbc = f(Wbc×T), T=30"
+    },
+    "phuong_phap": "So sánh thể tích (phương pháp phổ biến nhất hiện nay cho bồi lắng hồ chứa)",
+    "ghi_chu_nguon": "Hai giá trị Zbc khác nhau do hai báo cáo dùng đường Z~V khác thời điểm (bản đo 2013 vs bản đo 2023). Ghi nhận, không hoà giải. Xem MT-04."
+  },
+  "monitoring": {
+    "_note": "Sổ mực nước quan trắc 07h00 hằng ngày, 1990–2025.",
+    "source": "MN_HoaTrung_1990-2025_HD_Full.xls",
+    "sheets": "36 sheet năm (1990..2025) + 3 sheet bản đầy đủ (2021 , 2022 , 2023 ) + sheet Đồ thị (13.151 dòng)",
+    "do_cao_tham_chieu": "MNDBT +41,10 m; MNC +26,50 m; MNDGC +43,30 m (theo cột sheet Đồ thị)",
+    "ghi_chu_do_cao": "Sheet 'Đồ thị' dùng MNDGC 43,30 m, trong khi BCATD ghi 43,34 m — sai lệch 0,04 m giữa sổ quan trắc và báo cáo kỹ thuật. Xem MT-05.",
+    "missing_data_marker": "Ô trống hoặc ghi 'K có số liệu'"
+  },
+  "conflictRegister": [
+    {
+      "code": "MT-01",
+      "nhom": "Đường đặc tính Z–F–V",
+      "noi_dung": "Giá trị F tại Z=37 m trong Bảng 2.6 BCATD tr.38",
+      "gia_tri_cac_nguon": "BCATD in F=0,1057; theo quy luật hình học và các hàng lân cận phải là ≈1,1057",
+      "xu_ly": "Giữ nguyên văn giá trị PDF để đối chiếu 1:1 với báo cáo; ghi cờ cảnh báo trong engine, không tự sửa",
+      "trang_thai": "Mở"
+    },
+    {
+      "code": "MT-02",
+      "nhom": "Mực nước",
+      "noi_dung": "MNDGC và MNLTK cùng bằng 43,34 m trong BCATD tr.15",
+      "gia_tri_cac_nguon": "MNLTK (P=1%) 43,34 m; MNDGC 43,34 m; MNLKT (P=0,2%) 43,64 m; MNPMF 44,70 m",
+      "xu_ly": "Dùng đúng như tài liệu; ghi chú MNDGC trùng MNLTK là đặc điểm hồ đã nâng cấp",
+      "trang_thai": "Một phần"
+    },
+    {
+      "code": "MT-03",
+      "nhom": "Hình học đập",
+      "noi_dung": "Chiều dài đỉnh đập chênh giữa hai báo cáo",
+      "gia_tri_cac_nguon": "BCATD (2014): 870 m; BCCT (TKBVTC): 896,64 m",
+      "xu_ly": "Dùng 870 m theo BCATD cho mô hình tham chiếu; nêu rõ nguồn khi hiển thị",
+      "trang_thai": "Mở"
+    },
+    {
+      "code": "MT-04",
+      "nhom": "Bồi lắng",
+      "noi_dung": "Cao trình bùn cát Zbc chênh giữa hai báo cáo",
+      "gia_tri_cac_nguon": "BCCT: 21,85 m (tra Z~V với 562.500 m³); BCATD/BLHC §5.1: 24,52 m (T=30 năm)",
+      "xu_ly": "Hiển thị cả hai giá trị kèm nguồn; không chọn một giá trị duy nhất",
+      "trang_thai": "Mở"
+    },
+    {
+      "code": "MT-05",
+      "nhom": "Cao trình mốc trong sổ quan trắc",
+      "noi_dung": "MNDGC trong file Excel khác báo cáo kỹ thuật",
+      "gia_tri_cac_nguon": "Sheet 'Đồ thị': 43,30 m; BCATD: 43,34 m",
+      "xu_ly": "Dùng 43,34 m (báo cáo kỹ thuật) cho ngưỡng; giữ nguyên cột gốc của Excel khi xuất số liệu",
+      "trang_thai": "Mở"
+    },
+    {
+      "code": "MT-06",
+      "nhom": "Bề rộng tràn",
+      "noi_dung": "Hai giai đoạn thiết kế khác nhau",
+      "gia_tri_cac_nguon": "Hồ sơ 2014: B=30 m; BIM hiện trạng 21/11/2026: B=40 m, m=0,387 (khớp Qtk/Qkt sau nâng cấp)",
+      "xu_ly": "Engine dùng B=40 m cho mô phỏng hiện trạng (khớp BIM); bảng đối chiếu lịch sử vẫn hiển thị B=30 m của hồ sơ 2014",
+      "trang_thai": "Mở"
+    },
+    {
+      "code": "MT-07",
+      "nhom": "Sổ quan trắc",
+      "noi_dung": "Các sheet năm trong file Excel không nhất quán với tên sheet",
+      "gia_tri_cac_nguon": "16/36 sheet có tiêu đề năm bên trong LỆCH với tên sheet (ví dụ sheet '2000' ghi 'Năm 2001', kèm cột phụ 2013); nhiều sheet chỉ có 40 hàng hoặc trống gần hết",
+      "xu_ly": "KHÔNG dùng các sheet năm làm nguồn chính. Dùng sheet 'Đồ thị' — chuỗi liên tục 13.150 ngày (1990-01-01 → 2026-01-01, 0 ngày thiếu). Giữ chẩn đoán sheet năm trong monitoring-levels.json để truy vết.",
+      "trang_thai": "Đã xử lý"
+    },
+    {
+      "code": "MT-08",
+      "nhom": "Mô hình – thiếu hạng mục công trình",
+      "noi_dung": "Động cơ HTML gốc chỉ mô hình tràn chính, bỏ qua tràn sự cố",
+      "gia_tri_cac_nguon": "Hồ sơ 2014: tràn chính B=30 m @ 41,10 m + tràn sự cố B=47 m @ 42,50 m. Mô hình gốc: một ngưỡng duy nhất (sill/B/m)",
+      "hau_qua": "Mô phỏng PMF ra Zmax = 45,16 m, vượt đỉnh đập 44,50 m — sai về mặt vật lý. Báo cáo cho MNPMF = 44,70 m vì tính cả hai tràn.",
+      "xu_ly": "Giữ động cơ 1:1 để đối chiếu; bổ sung module mở rộng tràn hai bậc, ghi rõ ngoài phạm vi bản gốc",
+      "trang_thai": "Mở"
+    }
+  ],
+  "honestGaps": [
+    "Mưa 3 ngày lớn nhất mỗi năm (ERA5) — không có trong HTML gốc (era=null) và không có trong hồ sơ PDF; cần truy vấn ERA5 trực tuyến.",
+    "Chuỗi dự báo thời tiết Open-Meteo (fc=null) — dữ liệu động, không nhúng được vào bản tĩnh.",
+    "Sổ mâu thuẫn/đặc trưng/kiểm kê (MT, TP, dac_trung, inv) — bản gốc để rỗng; không thể bịa.",
+    "Lưới GIS polyline (axis_dem, tran_dem, aff) — bản gốc để null; có thể dựng lại từ DEM + BIM nhưng KHÔNG phải số liệu nguyên văn.",
+    "Số đọc 10 giếng quan trắc — chỉ có vị trí, chưa có chuỗi số đọc.",
+    "Dung tích bồi lắng theo từng năm — chỉ có tổng hợp 30 năm."
+  ],
+  "terrainProvenance": {
+    "_note": "Hai bản HTML chứa lưới DEM khác nhau. Đã kiểm chứng định lượng sự khác biệt.",
+    "chosen": "HoaTrung-Twin_DiaHinh.html",
+    "reason": "Bản này đầy đủ hơn: có thêm mô hình BIM Revit (231.165 tam giác) và ảnh trực giao UAV, mà bản (1) không có.",
+    "datumShift": {
+      "measurement": "So từng ô lưới DEM 2023 giữa hai bản trên 1.323.381 ô hợp lệ.",
+      "result": "Chênh lệch đồng nhất −0,700 m trên 100 % số ô (min −0,710, max −0,690, trung vị −0,700). Không ô nào lệch quá 1 m.",
+      "interpretation": "Đây KHÔNG phải lỗi giải mã mà là dịch chuyển hệ cao độ +0,70 m giữa hai lần xuất dữ liệu. Bản gốc ghi rõ 'cả hai +0,7 m về hệ cao độ thuyết minh' — phép đo này xác nhận điều đó.",
+      "effect": "zmin/zmax của bản được chọn cao hơn đúng 0,70 m (18,05 vs 17,35; 259,01 vs 258,30)."
+    },
+    "verification": "Giải mã DEM của bản được chọn khớp chính xác zmin/zmax khai báo trong cùng bản (sai số < 0,02 m)."
+  },
+  "systemBoundaries": {
+    "muc_truong_thanh": "Mức 3 (hồ sơ) → Mức 4 (SCADA/IoT); KHÔNG hướng tới Mức 5",
+    "cap12": {
+      "status": "Exercise",
+      "severity": "Unknown",
+      "note": "Giữ nguyên khi chưa có văn bản pháp lý cấp báo động hạ du"
+    },
+    "dieu_khien": "Chỉ hỗ trợ ra quyết định (DSS), không tự động điều khiển cống/cửa van"
+  },
+  "validation": {
+    "_note": "KIỂM CHỨNG ĐỘC LẬP: chạy chính động cơ gốc với bộ tham số phục dựng rồi so với số công bố trong hồ sơ. Đây là bằng chứng mạnh nhất rằng việc phục dựng tham số là đúng — không phải suy đoán.",
+    "method": "Chạy HTSIM.run() với đường quá trình lũ Bảng 3.19 BCTNN, tràn B=40 m, m=0,387, Z₀=MNDBT; so mực nước đỉnh với MNLTK/MNLKT công bố.",
+    "results": [
+      {
+        "scenario": "Lũ thiết kế P=1%",
+        "engine": 43.265,
+        "published": 43.34,
+        "publishedFrom": "BCATD tr.15 (MNLTK)",
+        "delta": -0.075,
+        "verdict": "Khớp trong 0,08 m"
+      },
+      {
+        "scenario": "Lũ kiểm tra P=0,2%",
+        "engine": 43.626,
+        "published": 43.64,
+        "publishedFrom": "BCATD tr.15 (MNLKT)",
+        "delta": -0.014,
+        "verdict": "Khớp trong 0,02 m"
+      },
+      {
+        "scenario": "Dung tích tại MNC 26,50 m",
+        "engine": 0.3406,
+        "published": 0.34,
+        "publishedFrom": "BCATD tr.15 (Vc)",
+        "delta": 0.0006,
+        "verdict": "Khớp"
+      },
+      {
+        "scenario": "Dung tích tại MNDBT 41,10 m",
+        "engine": 11.0078,
+        "published": 11.01,
+        "publishedFrom": "BCATD tr.15 (Vtb)",
+        "delta": -0.0022,
+        "verdict": "Khớp"
+      },
+      {
+        "scenario": "Lưu lượng tràn tại H=2,16 m",
+        "engine": 217.67,
+        "published": 216.5,
+        "publishedFrom": "BCCT (sau nâng cấp)",
+        "delta": 1.17,
+        "verdict": "Khớp trong 0,5 %"
+      },
+      {
+        "scenario": "Lưu lượng tràn tại H=2,52 m",
+        "engine": 274.3,
+        "published": 273.1,
+        "publishedFrom": "BCCT (sau nâng cấp)",
+        "delta": 1.2,
+        "verdict": "Khớp trong 0,4 %"
+      }
+    ],
+    "conclusion": "Sáu phép kiểm chứng độc lập đều khớp hồ sơ trong dung sai kỹ thuật. Bộ tham số phục dựng và động cơ chép nguyên văn là nhất quán với nhau và với tài liệu gốc."
+  }
+}

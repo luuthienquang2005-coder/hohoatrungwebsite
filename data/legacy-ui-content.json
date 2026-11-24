@@ -1,0 +1,200 @@
+{
+  "_provenance": {
+    "generator": "scripts/extract-legacy.mjs",
+    "source": "HoaTrung-Twin_DiaHinh_update.html",
+    "note": "Nội dung văn bản nhúng trong JS của bản cập nhật (var GTI). Đây là số liệu tác giả hiển thị trên giao diện gốc — KHÔNG ghi đè data/recovered-parameters.json (đã truy xuất trang PDF). Các chênh lệch được ghi trong Sổ mâu thuẫn MT-01…MT-08.",
+    "sha256": "1eb5c5adc2e9b420599d1e7401ac7bd60cd337bd0f2528a782b74edec51f7b87"
+  },
+  "gti": {
+    "tongquan": {
+      "tieu_de": "Vị trí công trình",
+      "rows": [
+        [
+          "Tên công trình",
+          "Hồ chứa nước Hòa Trung",
+          "Công trình thủy lợi trọng điểm TP. Đà Nẵng"
+        ],
+        [
+          "Vị trí địa lý",
+          "Xã Hòa Liên & Hòa Ninh, H. Hòa Vang, TP. Đà Nẵng",
+          "Cách trung tâm TP. Đà Nẵng ~20 km về phía Bắc"
+        ],
+        [
+          "Năm xây dựng",
+          "1981–1983",
+          ""
+        ],
+        [
+          "Cấp công trình",
+          "Cấp II",
+          "Đập, hồ chứa nước lớn (NĐ 114/2018/NĐ-CP)"
+        ],
+        [
+          "Diện tích lưu vực (F<sub>lv</sub>)",
+          "16,50 km²",
+          "Thuộc hệ thống lưu vực sông Cu Đê"
+        ],
+        [
+          "Nhiệm vụ tưới",
+          "650 ha đất canh tác",
+          "Phục vụ 2 xã Hòa Liên và Hòa Sơn (P = 85%)"
+        ],
+        [
+          "Nhiệm vụ cấp nước thô",
+          "10.000 m³/ngày đêm",
+          "Cấp cho NMN Hòa Trung & Khu Công nghệ cao"
+        ],
+        [
+          "Nhiệm vụ phòng lũ",
+          "Điều tiết giảm lũ hạ du",
+          "Bảo vệ dân cư & hạ tầng Khu Công nghệ cao"
+        ]
+      ]
+    },
+    "ho": {
+      "tieu_de": "Thông số hồ chứa",
+      "muc": [
+        [
+          "Mực nước dâng bình thường",
+          "MNDBT",
+          41.1,
+          "Tương ứng cao trình ngưỡng tràn xả lũ"
+        ],
+        [
+          "Mực nước chết",
+          "MNC",
+          26.5,
+          "Giới hạn khai thác cạn cuối mùa khô"
+        ],
+        [
+          "Mực nước dâng gia cường",
+          "MNDGC",
+          43.26,
+          "Ứng với tần suất lũ thiết kế P = 1,0%"
+        ]
+      ],
+      "dung_tich": [
+        [
+          "Dung tích toàn bộ",
+          "W<sub>tb</sub>",
+          "11,01",
+          "triệu m³",
+          "Dung tích hồ ứng với MNDBT (+41,10 m)"
+        ],
+        [
+          "Dung tích hữu ích",
+          "W<sub>hi</sub>",
+          "10,67",
+          "triệu m³",
+          "Phần dung tích điều tiết cấp nước"
+        ],
+        [
+          "Dung tích chết",
+          "W<sub>c</sub>",
+          "0,34",
+          "triệu m³",
+          "Thực đo kiểm định hiện trạng còn 0,26 triệu m³"
+        ]
+      ],
+      "dinh_dap": 44.7,
+      "tuong": 45.6,
+      "nguong_cong": 24.5
+    },
+    "dau_moi": {
+      "tieu_de": "Công trình đầu mối",
+      "cards": [
+        {
+          "g": "dap",
+          "ten": "Đập chính",
+          "phu": "Đập đất đồng chất",
+          "mau": "#8d6e63",
+          "rows": [
+            [
+              "Chiều dài đỉnh đập",
+              "L<sub>đ</sub>",
+              "896,64 m",
+              "Tuyến đập đất đồng chất"
+            ],
+            [
+              "Chiều cao đập lớn nhất",
+              "H<sub>max</sub>",
+              "26,50 m",
+              "Tại mặt cắt lòng sông sâu nhất"
+            ],
+            [
+              "Chiều rộng mặt đập",
+              "B<sub>đ</sub>",
+              "4,10 m",
+              "Gia cố mặt bê tông M250 dày 0,20 m"
+            ],
+            [
+              "Cao trình đỉnh đập / tường chắn sóng",
+              "Z<sub>đ</sub>",
+              "+44,70 / +45,60 m",
+              "Đã nâng cao +0,60 m so với thiết kế cũ"
+            ]
+          ]
+        },
+        {
+          "g": "tran",
+          "ten": "Tràn xả lũ",
+          "phu": "Tràn đỉnh rộng, chảy tự do",
+          "mau": "#607d8b",
+          "rows": [
+            [
+              "Cao trình ngưỡng tràn",
+              "Z<sub>tr</sub>",
+              "+41,10 m",
+              "Kết cấu bê tông cốt thép"
+            ],
+            [
+              "Chiều rộng tràn",
+              "B<sub>tr</sub>",
+              "40,0 m",
+              "Tiêu năng bằng dốc nước (94 m) & mũi phun"
+            ],
+            [
+              "Lưu lượng xả lũ thiết kế (P = 1,0%)",
+              "Q<sub>tk</sub>",
+              "216,50 m³/s",
+              "Cột nước trên tràn H<sub>tr</sub> = 2,16 m"
+            ],
+            [
+              "Lưu lượng xả lũ kiểm tra (P = 0,2%)",
+              "Q<sub>kt</sub>",
+              "273,10 m³/s",
+              "Cột nước trên tràn H<sub>kt</sub> = 2,52 m"
+            ]
+          ]
+        },
+        {
+          "g": "cong",
+          "ten": "Cống lấy nước",
+          "phu": "Cống thép bọc BT tự lèn M400",
+          "mau": "#455a64",
+          "rows": [
+            [
+              "Đường kính & chiều dài cống",
+              "D / L<sub>c</sub>",
+              "D = 1,00 m / L = 125 m",
+              "Tháp van đặt tại thượng lưu, độ dốc i = 0,5%"
+            ],
+            [
+              "Cao trình ngưỡng cống",
+              "Z<sub>c</sub>",
+              "+24,50 m",
+              "Cửa van phẳng, vận hành điện kết hợp cơ"
+            ],
+            [
+              "Lưu lượng lấy nước thiết kế (P = 85%)",
+              "Q<sub>tk</sub>",
+              "1,20 m³/s",
+              "Cấp nước tưới & nước thô sinh hoạt"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "hdr": null
+}

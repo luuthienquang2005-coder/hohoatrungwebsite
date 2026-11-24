@@ -1,0 +1,151 @@
+{
+ "_note": "Chỉ số lưới địa hình (public/twin-data/terrain). File .bin giải mã theo docs trong src/components/twin3d/binary.ts",
+ "terrains": [
+  {
+   "id": "2023",
+   "ten": "Địa hình năm 2023",
+   "nhom": "toan_ho",
+   "nx": 1545,
+   "ny": 1493,
+   "dx": 2,
+   "E0": 530023,
+   "N0": 1780023,
+   "zmin": 18.05,
+   "zmax": 259.01,
+   "cao_trinh_tran": 45.3,
+   "wl_bay": 37.46,
+   "dz": 0.7,
+   "crs": "VN-2000 / TM-3 107°45′ (EPSG:5899)",
+   "bounds": [
+    [
+     16.067183288115185,
+     108.03242702811758
+    ],
+    [
+     16.094210101637522,
+     108.06135077982997
+    ]
+   ],
+   "map": {
+    "bounds": [
+     [
+      16.067174943451626,
+      108.03242809059306
+     ],
+     [
+      16.09420930149864,
+      108.06135362115224
+     ]
+    ],
+    "ghi": "Ảnh nắn từ VN-2000 / TM-3 107°45′ sang WGS84 bằng 7 tham số Bộ TN&MT, lưới 2 m",
+    "anh": "2023.map.anh.webp",
+    "cao": "2023.map.cao.webp"
+   },
+   "assets": {
+    "dem": "2023.z.i16le.bin",
+    "mask": "2023.ho.bin",
+    "src": "2023.src.u8.bin",
+    "ortho": "2023.rgb.jpg"
+   }
+  },
+  {
+   "id": "2025",
+   "ten": "Địa hình năm 2025",
+   "nhom": "toan_ho",
+   "nx": 1006,
+   "ny": 577,
+   "dx": 2,
+   "E0": 531221,
+   "N0": 1779293,
+   "zmin": 14.37,
+   "zmax": 110.44,
+   "cao_trinh_tran": 45.3,
+   "wl_bay": 38.97,
+   "dz": 0.7,
+   "crs": "VN-2000 / TM-3 107°45′ (EPSG:5899)",
+   "bounds": [
+    [
+     16.077141055071014,
+     108.04364007234814
+    ],
+    [
+     16.08759690325307,
+     108.06246248778689
+    ]
+   ],
+   "map": null,
+   "assets": {
+    "dem": "2025.z.i16le.bin",
+    "mask": "2025.ho.bin",
+    "src": "2025.src.u8.bin",
+    "ortho": "2025.rgb.jpg"
+   }
+  },
+  {
+   "id": "2026",
+   "ten": "Địa hình năm 2026",
+   "nhom": "toan_ho",
+   "nx": 1036,
+   "ny": 1098,
+   "dx": 2,
+   "E0": 531083,
+   "N0": 1779343,
+   "zmin": 17.27,
+   "zmax": 127.84,
+   "cao_trinh_tran": 45.3,
+   "wl_bay": 37.15,
+   "dz": 0.7,
+   "crs": "VN-2000 / TM-3 107°45′ (EPSG:5899)",
+   "bounds": [
+    [
+     16.068176861480186,
+     108.04233661435642
+    ],
+    [
+     16.088050600198752,
+     108.06173408461154
+    ]
+   ],
+   "map": null,
+   "assets": {
+    "dem": "2026.z.i16le.bin",
+    "mask": "2026.ho.bin",
+    "src": "2026.src.u8.bin",
+    "ortho": "2026.rgb.jpg"
+   }
+  },
+  {
+   "id": "dap2026",
+   "ten": "Đập đất năm 2026",
+   "nhom": "dap",
+   "nx": 598,
+   "ny": 2052,
+   "dx": 0.5,
+   "E0": 532738.25,
+   "N0": 1779093.75,
+   "zmin": 23.11,
+   "zmax": 71.8,
+   "cao_trinh_tran": 45.3,
+   "wl_bay": null,
+   "dz": 0.7,
+   "crs": "VN-2000 / TM-3 107°45′ (EPSG:5899)",
+   "bounds": [
+    [
+     16.076495188968916,
+     108.05783055566702
+    ],
+    [
+     16.085767107193906,
+     108.06063470446279
+    ]
+   ],
+   "map": null,
+   "assets": {
+    "dem": "dap2026.z.i16le.bin",
+    "mask": "dap2026.ho.bin",
+    "src": "dap2026.src.u8.bin",
+    "ortho": "dap2026.rgb.jpg"
+   }
+  }
+ ]
+}

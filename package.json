@@ -1,0 +1,50 @@
+{
+  "name": "ht-hydrotwin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HT-HydroTwin — Bản sao số song sinh hồ chứa nước Hòa Trung",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "extract": "node scripts/extract-legacy.mjs",
+    "parse:docs": "node scripts/parse-docs.mjs",
+    "seed:cms": "node scripts/seed-cms.mjs",
+    "fetch:era5": "node scripts/fetch-era5.mjs",
+    "data:all": "node scripts/extract-legacy.mjs && node scripts/fetch-era5.mjs && node scripts/seed-cms.mjs",
+    "check:runtime": "node scripts/check-runtime.mjs",
+    "check:flows": "node scripts/check-flows.mjs"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "framer-motion": "^11.15.0",
+    "gsap": "^3.15.1",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.469.0",
+    "next": "15.1.6",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "tailwind-merge": "^2.6.0",
+    "three": "^0.171.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.15",
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.0.4",
+    "@types/react-dom": "^19.0.2",
+    "@types/three": "^0.171.0",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.1.6",
+    "postcss": "^8.4.49",
+    "puppeteer-core": "^25.18.1",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  }
+}

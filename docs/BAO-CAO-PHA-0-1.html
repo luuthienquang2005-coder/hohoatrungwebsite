@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Báo cáo Pha 0 &amp; 1 · HT-HydroTwin</title>
+<style>
+:root{
+  --canvas:#F5F6F3; --surface:#fff; --line:#DCE1DC; --ink:#141D1B; --muted:#53625E;
+  --accent:#0B5D63; --accent-h:#08474C; --navy:#132334;
+  --ok:#1E7A46; --ok-bg:#E7F5EC; --warn:#B9650E; --warn-bg:#FEF3E2;
+  --bad:#B82924; --bad-bg:#FDE8E7; --hydro:#1F75B5;
+  --mono:ui-monospace,"JetBrains Mono","Cascadia Mono",Consolas,monospace;
+  --body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Be Vietnam Pro",Inter,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --canvas:#0E1419; --surface:#151E26; --line:#253340; --ink:#E6EDF0; --muted:#8FA3AD;
+    --accent:#3CC2B4; --accent-h:#6BD8CC; --navy:#0A121A;
+    --ok:#4CC38A; --ok-bg:#12291E; --warn:#E0A458; --warn-bg:#2B2114;
+    --bad:#E8736E; --bad-bg:#2B1615; --hydro:#6AAEE0;
+  }
+}
+:root[data-theme="dark"]{
+  --canvas:#0E1419; --surface:#151E26; --line:#253340; --ink:#E6EDF0; --muted:#8FA3AD;
+  --accent:#3CC2B4; --accent-h:#6BD8CC; --navy:#0A121A;
+  --ok:#4CC38A; --ok-bg:#12291E; --warn:#E0A458; --warn-bg:#2B2114;
+  --bad:#E8736E; --bad-bg:#2B1615; --hydro:#6AAEE0;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:var(--body);
+  font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 96px}
+header.top{border-bottom:1px solid var(--line);background:var(--surface);
+  position:sticky;top:0;z-index:10;backdrop-filter:blur(8px)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;
+  padding-top:12px;padding-bottom:12px;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);
+  font-weight:700;letter-spacing:-.02em;font-size:15px}
+.brand svg{flex:0 0 auto}
+.brand small{display:block;font-weight:400;font-size:11.5px;color:var(--muted);
+  letter-spacing:0;font-family:var(--body)}
+.themebtn{font:inherit;font-size:12.5px;padding:6px 12px;border:1px solid var(--line);
+  background:transparent;color:var(--ink);border-radius:6px;cursor:pointer;
+  transition:all .2s cubic-bezier(.22,1,.36,1)}
+.themebtn:hover{border-color:var(--accent);color:var(--accent)}
+
+.hero{padding:56px 0 32px}
+.eyebrow{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;margin:0 0 10px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(26px,3.6vw,38px);
+  line-height:1.18;letter-spacing:-.025em;margin:0 0 14px;max-width:22ch}
+.lede{color:var(--muted);font-size:16px;max-width:66ch;margin:0}
+.meta-row{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;font-size:12.5px;
+  color:var(--muted);font-family:var(--mono)}
+.meta-row b{color:var(--ink);font-weight:600}
+
+h2{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:-.02em;
+  margin:52px 0 6px;padding-top:20px;border-top:1px solid var(--line)}
+h2 .num{font-family:var(--mono);font-size:12px;color:var(--accent);font-weight:600;
+  display:block;margin-bottom:6px;letter-spacing:.06em}
+h3{font-family:var(--display);font-weight:600;font-size:15.5px;margin:28px 0 8px;
+  letter-spacing:-.01em}
+p{margin:0 0 14px;max-width:76ch}
+ul,ol{margin:0 0 16px;padding-left:22px;max-width:76ch}
+li{margin-bottom:7px}
+code{font-family:var(--mono);font-size:12.5px;background:color-mix(in srgb,var(--ink) 6%,transparent);
+  padding:1.5px 5px;border-radius:4px}
+
+.grid{display:grid;gap:12px;margin:20px 0}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:820px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.card h4{margin:0 0 4px;font-size:12px;font-weight:600;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.05em}
+.card .big{font-family:var(--mono);font-size:24px;font-weight:600;letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;line-height:1.2}
+.card .sub{font-size:12px;color:var(--muted);margin-top:4px}
+
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13.5px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
+  font-weight:600;background:color-mix(in srgb,var(--ink) 3%,transparent)}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+
+.chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;
+  border-radius:999px;line-height:1.5;white-space:nowrap}
+.ok{background:var(--ok-bg);color:var(--ok)}
+.warn{background:var(--warn-bg);color:var(--warn)}
+.bad{background:var(--bad-bg);color:var(--bad)}
+.info{background:color-mix(in srgb,var(--hydro) 14%,transparent);color:var(--hydro)}
+
+.callout{border-left:3px solid var(--accent);background:var(--surface);
+  padding:14px 18px;margin:20px 0;border-radius:0 6px 6px 0}
+.callout.warnB{border-left-color:var(--warn);background:var(--warn-bg)}
+.callout.badB{border-left-color:var(--bad);background:var(--bad-bg)}
+.callout p:last-child{margin-bottom:0}
+.callout .lbl{font-size:11px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.06em;margin-bottom:6px;display:block}
+.callout.warnB .lbl{color:var(--warn)}
+.callout.badB .lbl{color:var(--bad)}
+.callout:not(.warnB):not(.badB) .lbl{color:var(--accent)}
+
+pre{background:var(--navy);color:#DCE6EA;font-family:var(--mono);font-size:12.5px;
+  line-height:1.6;padding:16px 18px;border-radius:8px;overflow-x:auto;margin:18px 0}
+pre .c{color:#7E97A3}
+pre .g{color:#6FE3A8}
+pre .y{color:#F0C674}
+pre .r{color:#F08C86}
+pre .b{color:#8FCBEE}
+
+.tree{font-family:var(--mono);font-size:12.5px;line-height:1.85;background:var(--surface);
+  border:1px solid var(--line);border-radius:8px;padding:16px 20px;overflow-x:auto;margin:18px 0}
+.tree .d{color:var(--accent);font-weight:600}
+.tree .f{color:var(--ink)}
+.tree .cm{color:var(--muted)}
+
+footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);
+  font-size:12px;color:var(--muted);display:flex;justify-content:space-between;
+  flex-wrap:wrap;gap:10px}
+@media print{header.top{position:static}.themebtn{display:none}
+  h2{break-after:avoid}table{break-inside:avoid}pre{background:#f4f6f8;color:#111}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="26" height="30" viewBox="0 0 26 30" fill="none" aria-hidden="true">
+        <path d="M13 1 24 5.2v9.6c0 6.4-4.5 11.9-11 14.2C6.5 26.7 2 21.2 2 14.8V5.2L13 1Z"
+              stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M13 11.5v11M8.6 16.2 13 20l4.4-3.8" stroke="var(--accent)"
+              stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <span>HT-HydroTwin
+        <small>Hồ Hòa Trung · Đà Nẵng</small>
+      </span>
+    </div>
+    <button class="themebtn" id="tb" type="button">Sáng / Tối</button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Báo cáo tiến độ · Pha 0 &amp; Pha 1</p>
+    <h1>Audit dữ liệu gốc &amp; Xây dựng Engine Thủy văn</h1>
+    <p class="lede">
+      Toàn bộ dữ liệu nhúng trong hai file HTML cũ đã được bóc tách, và các công thức
+      thủy văn – thủy lực – tọa độ – CAP 1.2 đã được chuyển sang module TypeScript sạch.
+      Kết quả đối chiếu 1:1 với động cơ gốc: <strong>sai lệch bằng 0 tuyệt đối</strong>.
+    </p>
+    <div class="meta-row">
+      <span><b>115</b> test PASS</span>
+      <span><b>0</b> sai lệch số học</span>
+      <span><b>0</b> lỗi TypeScript</span>
+      <span><b>22 MB</b> asset bóc được</span>
+    </div>
+  </section>
+
+  <h2><span class="num">01 — PHÁT HIỆN CỐT LÕI</span>Hai file HTML là bản mẫu trống</h2>
+
+  <p>
+    Đây là phát hiện quan trọng nhất và nó thay đổi cách tiếp cận cả dự án.
+    Cả hai file HTML chứa một khối <code>&lt;script id="core" type="application/json"&gt;</code>
+    rất lớn (5,9 MB và 8,6 MB) — nhưng <strong>toàn bộ phần thông số kỹ thuật trong đó đều rỗng</strong>:
+  </p>
+
+<pre><span class="c">// Khối core của file (1) — nguyên văn</span>
+"lv": { <span class="r">"MNDBT": null, "nguong": null, "dinh": null, "tcs": null,
+         "MNC": null, "MNLTK": null, "MNLKT": null, "MNPMF": null</span> },
+"dac_trung": <span class="r">[]</span>,        <span class="c">// bảng đặc trưng: rỗng</span>
+"v02": { "zfv": { <span class="r">"Z": [], "F": [], "V": []</span> },   <span class="c">// bảng Z–F–V: rỗng</span>
+         "lu": <span class="r">{}</span>, "mn": <span class="r">null</span>, "p85": <span class="r">null</span>, "gis": <span class="r">null</span> },
+"MT": <span class="r">[]</span>, "TP": <span class="r">[]</span>, "inv": <span class="r">[]</span>, "fc": <span class="r">null</span>, "era": <span class="r">null</span></pre>
+
+  <p>
+    Hàm <code>hasData()</code> của bản gốc kiểm tra đúng những trường này, nên khi mở file,
+    ứng dụng rơi vào chế độ <em>“mẫu trống”</em> và hiển thị
+    <code>“Chưa nạp công trình”</code>. Nói cách khác: <strong>công thức có đủ, số liệu thì không</strong>.
+  </p>
+
+  <div class="callout warnB">
+    <span class="lbl">Hệ quả &amp; cách xử lý</span>
+    <p>
+      Không thể “trích xuất” thông số từ HTML vì chúng không tồn tại ở đó. Nhưng
+      <code>./website/Du lieu Web/</code> chứa 9 báo cáo PDF và 1 sổ Excel thực đo —
+      <strong>đó mới là nguồn số liệu thật</strong>. Toàn bộ thông số trong
+      <code>data/recovered-parameters.json</code> được phục dựng từ đây, mỗi con số gắn
+      tên file + số trang, không suy đoán.
+    </p>
+  </div>
+
+  <p>
+    Cũng cần lưu ý: file <code>HoaTrung-Twin_DiaHinh.html</code> (không có số “(1)”)
+    <strong>đầy đủ hơn</strong> file <code>(1)</code> — nó có thêm mô hình BIM Revit
+    (231.165 tam giác) và ảnh trực giao UAV. Đây là bản được chọn làm nguồn chính.
+  </p>
+
+  <h2><span class="num">02 — KẾT QUẢ</span>Dữ liệu đã trích xuất được</h2>
+
+  <div class="grid g4">
+    <div class="card"><h4>Lưới địa hình</h4><div class="big">4</div>
+      <div class="sub">2023 · 2025 · 2026 · đập 2026</div></div>
+    <div class="card"><h4>Mô hình BIM</h4><div class="big">1.172</div>
+      <div class="sub">cấu kiện · 231.165 tam giác</div></div>
+    <div class="card"><h4>Chuỗi quan trắc</h4><div class="big">13.150</div>
+      <div class="sub">ngày · 1990-01-01 → 2026-01-01</div></div>
+    <div class="card"><h4>Tài liệu PDF</h4><div class="big">9</div>
+      <div class="sub">báo cáo kỹ thuật gốc</div></div>
+  </div>
+
+  <h3>Lưới địa hình (DEM)</h3>
+  <table>
+    <thead><tr><th>Lưới</th><th>Kích thước</th><th>Bước</th><th>Cao độ (m)</th><th>Giải mã</th></tr></thead>
+    <tbody>
+      <tr><td>2023</td><td class="n">1545 × 1493</td><td class="n">2,0 m</td><td class="n">18,05 … 259,00</td><td><span class="chip ok">khớp zmin/zmax</span></td></tr>
+      <tr><td>2025</td><td class="n">1006 × 577</td><td class="n">2,0 m</td><td class="n">14,37 … 110,44</td><td><span class="chip ok">khớp</span></td></tr>
+      <tr><td>2026</td><td class="n">1036 × 1098</td><td class="n">2,0 m</td><td class="n">17,27 … 127,84</td><td><span class="chip ok">khớp</span></td></tr>
+      <tr><td>Đập 2026</td><td class="n">598 × 2052</td><td class="n">0,5 m</td><td class="n">23,11 … 71,80</td><td><span class="chip ok">khớp</span></td></tr>
+    </tbody>
+  </table>
+  <p>
+    Mỗi lưới đi kèm 4 file: DEM int16 nén delta-theo-hàng, mặt nạ hồ (1 bit/ô),
+    mã nguồn ô (uint8) và ảnh màu RGB. Thuật toán giải mã được kiểm chứng bằng cách
+    so cao độ min/max giải ra với giá trị khai báo trong chính dữ liệu — <strong>khớp tuyệt đối</strong>.
+  </p>
+
+  <h3>Thông số công trình (phục dựng từ PDF)</h3>
+  <table>
+    <thead><tr><th>Thông số</th><th>Giá trị</th><th>Nguồn</th></tr></thead>
+    <tbody>
+      <tr><td>Mực nước chết (MNC)</td><td class="n">+26,50 m</td><td>BCATD tr.15</td></tr>
+      <tr><td>Mực nước dâng bình thường (MNDBT)</td><td class="n">+41,10 m</td><td>BCATD tr.15</td></tr>
+      <tr><td>Mực nước lũ thiết kế P=1% (MNLTK)</td><td class="n">+43,34 m</td><td>BCATD tr.15</td></tr>
+      <tr><td>Mực nước lũ kiểm tra P=0,2% (MNLKT)</td><td class="n">+43,64 m</td><td>BCATD Bảng 2.7</td></tr>
+      <tr><td>Mực nước lũ cực hạn PMF</td><td class="n">+44,70 m</td><td>BCATD Bảng 2.7</td></tr>
+      <tr><td>Cao trình đỉnh đập</td><td class="n">+44,50 m</td><td>BCATD tr.15</td></tr>
+      <tr><td>Cao trình đỉnh tường chắn sóng</td><td class="n">+45,30 m</td><td>BCATD tr.15</td></tr>
+      <tr><td>Tràn chính (hiện trạng BIM)</td><td class="n">B = 40 m · m = 0,387</td><td>bim.flow</td></tr>
+      <tr><td>Tràn sự cố</td><td class="n">B = 47 m @ +42,50 m</td><td>BCATD §3.4</td></tr>
+      <tr><td>Cống lấy nước</td><td class="n">1,5 × 1,5 m · Q = 1,7 m³/s</td><td>BCATD tr.15</td></tr>
+      <tr><td>Diện tích lưu vực</td><td class="n">16,5 km²</td><td>BCATD tr.15</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">03 — KIỂM CHỨNG</span>Sai lệch đối chiếu bằng 0 tuyệt đối</h2>
+
+  <p>
+    Động cơ gốc <code>HTSIM</code> được bóc <strong>nguyên văn</strong> ra
+    <code>legacy-engine.cjs</code> (kèm SHA-256 để truy vết), rồi so từng giá trị với module
+    TypeScript mới trên một lưới quét dày.
+  </p>
+
+<pre><span class="c">// Đo trực tiếp, không chỉ kiểm tra ngưỡng</span>
+→ Sai lệch lớn nhất (nội suy):        <span class="g">0.000e+0</span>
+→ Sai lệch lớn nhất (điều tiết):      <span class="g">0.000e+0</span>
+→ Sai lệch lớn nhất (cân bằng nước):  <span class="g">0.000e+0</span>
+→ Kiểm soát: nhiễu cố ý 1e-11 <span class="y">bị phát hiện</span> <span class="c">(bộ đo hoạt động đúng)</span></pre>
+
+  <div class="callout">
+    <span class="lbl">Vì sao đáng tin</span>
+    <p>
+      Một kết quả “bằng 0” chỉ có nghĩa nếu bộ đo thật sự phát hiện được sai lệch. Test cuối
+      cố ý thêm một nhiễu 1e-11 vào kết quả và xác nhận bộ đo ghi nhận được — nên con số
+      0.000e+0 ở trên là <strong>kết quả thật</strong>, không phải bộ đo hỏng.
+    </p>
+  </div>
+
+  <p>Phạm vi đối chiếu:</p>
+  <table>
+    <thead><tr><th>Nhóm</th><th>Phạm vi</th><th>Kết quả</th></tr></thead>
+    <tbody>
+      <tr><td>Nội suy Z–F–V</td><td>area / vol / zOf / qTran trên toàn dải 18–47 m + ngoại suy</td><td><span class="chip ok">0 sai lệch</span></td></tr>
+      <tr><td>Mưa thiết kế</td><td>design(P) với 9 giá trị P, kiểm tra bảo toàn tổng lượng</td><td><span class="chip ok">0 sai lệch</span></td></tr>
+      <tr><td>Điều tiết lũ</td><td>P1 · P02 · PMF · P10 × (kq 1,0 / 1,6) × (cống đóng / mở)</td><td><span class="chip ok">0 sai lệch</span></td></tr>
+      <tr><td>Mưa – dòng chảy</td><td>4 mức mưa · chuỗi dự báo · bước 3 h · Z₀ = MNC</td><td><span class="chip ok">0 sai lệch</span></td></tr>
+      <tr><td>Cân bằng nước</td><td>5 mực nước × 3 tháng bắt đầu × 12 tháng × 8 trường</td><td><span class="chip ok">0 sai lệch</span></td></tr>
+      <tr><td>Lưới kịch bản</td><td>105 ô (15 P × 7 Z₀) · surrogate · RMSE</td><td><span class="chip ok">0 sai lệch</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">04 — KIỂM CHỨNG ĐỘC LẬP</span>Engine tái lập số công bố trong hồ sơ</h2>
+
+  <p>
+    Bằng chứng mạnh nhất rằng bộ tham số phục dựng là đúng: chạy chính động cơ đó với số liệu
+    phục dựng rồi so với con số đã công bố trong báo cáo 2014. Sáu phép kiểm chứng độc lập:
+  </p>
+
+  <table>
+    <thead><tr><th>Kịch bản</th><th>Tính ra</th><th>Công bố</th><th>Lệch</th><th>Đánh giá</th></tr></thead>
+    <tbody>
+      <tr><td>Mực nước đỉnh lũ P=1%</td><td class="n">43,265 m</td><td class="n">43,34 m</td><td class="n">−0,075</td><td><span class="chip ok">khớp</span></td></tr>
+      <tr><td>Mực nước đỉnh lũ P=0,2%</td><td class="n">43,626 m</td><td class="n">43,64 m</td><td class="n">−0,014</td><td><span class="chip ok">khớp</span></td></tr>
+      <tr><td>Dung tích tại MNC 26,50 m</td><td class="n">0,3406 tr.m³</td><td class="n">0,34 tr.m³</td><td class="n">+0,0006</td><td><span class="chip ok">khớp</span></td></tr>
+      <tr><td>Dung tích tại MNDBT 41,10 m</td><td class="n">11,0078 tr.m³</td><td class="n">11,01 tr.m³</td><td class="n">−0,0022</td><td><span class="chip ok">khớp</span></td></tr>
+      <tr><td>Xả tràn tại H = 2,16 m</td><td class="n">217,67 m³/s</td><td class="n">216,5 m³/s</td><td class="n">+0,5 %</td><td><span class="chip ok">khớp</span></td></tr>
+      <tr><td>Xả tràn tại H = 2,52 m</td><td class="n">274,30 m³/s</td><td class="n">273,1 m³/s</td><td class="n">+0,4 %</td><td><span class="chip ok">khớp</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">05 — QUY ĐỔI TỌA ĐỘ</span>VN-2000 kiểm chứng bằng chính dữ liệu gốc</h2>
+
+  <p>
+    Module <code>vn2000.ts</code> cài đặt phép chiếu Transverse Mercator ngược (EPSG:5899,
+    kinh tuyến trục 107°45′) kết hợp biến đổi Helmert 7 tham số. Cách kiểm chứng: lấy bốn góc
+    lưới DEM 2023 trong hệ VN-2000, quy đổi sang WGS84, rồi so với vùng bao WGS84 mà
+    <em>chính file gốc đã khai báo</em>.
+  </p>
+
+  <div class="grid g3">
+    <div class="card"><h4>Góc Tây–Nam</h4><div class="big">5,6 m</div>
+      <div class="sub">lệch Bắc so với khai báo</div></div>
+    <div class="card"><h4>Góc Tây–Nam</h4><div class="big">1,7 m</div>
+      <div class="sub">lệch Đông so với khai báo</div></div>
+    <div class="card"><h4>Bốn góc</h4><div class="big">✓</div>
+      <div class="sub">đều nằm trong vùng bao</div></div>
+  </div>
+
+  <p>
+    Sai số vài mét là bình thường với phép biến đổi đạt độ 7 tham số giữa hai hệ cao độ.
+    Đáng chú ý: nếu dùng bộ tham số Helmert “chiều thuận” thông dụng, kết quả lệch tới
+    <strong>233 m</strong> — nên bộ tham số đang dùng đã được xác định đúng chiều bằng thực nghiệm.
+  </p>
+
+  <h2><span class="num">06 — PHÁT HIỆN HỌC THUẬT</span>Mô hình gốc thiếu tràn sự cố</h2>
+
+  <div class="callout badB">
+    <span class="lbl">Vấn đề</span>
+    <p>
+      Chạy kịch bản PMF chỉ với tràn chính cho mực nước đỉnh <strong>45,16 m</strong> —
+      vượt cao trình đỉnh đập 44,50 m tới 0,66 m. Một kết quả như vậy là phi vật lý.
+    </p>
+  </div>
+
+  <p>
+    Nguyên nhân nằm ở bản thân động cơ gốc: nó chỉ mô hình <em>một</em> ngưỡng tràn
+    (ba tham số <code>sill</code>, <code>B</code>, <code>m</code>). Nhưng BCATD §3.4 ghi rõ hồ
+    Hòa Trung có <strong>hai</strong> hạng mục tháo lũ — tràn chính và <strong>tràn sự cố</strong>
+    B = 47 m tại +42,50 m ở vai phải. Báo cáo công bố MNPMF = 44,70 m chính là vì đã tính cả hai.
+  </p>
+
+  <table>
+    <thead><tr><th>Mô hình</th><th>Mực nước PMF</th><th>So với công bố 44,70 m</th></tr></thead>
+    <tbody>
+      <tr><td>Một tràn (bản gốc)</td><td class="n">45,16 m</td><td class="n">+0,46 m <span class="chip bad">vượt đỉnh đập</span></td></tr>
+      <tr><td>Hai tràn (module mở rộng)</td><td class="n">44,72 m</td><td class="n">+0,016 m <span class="chip ok">khớp</span></td></tr>
+    </tbody>
+  </table>
+
+  <p>
+    Cách xử lý giữ đúng hai nguyên tắc: <strong>(1)</strong> động cơ gốc được giữ nguyên văn
+    để bảo toàn khả năng đối chiếu 1:1; <strong>(2)</strong> module
+    <code>emergencySpillway.ts</code> bổ sung tràn hai bậc, ghi rõ trong mã là
+    <em>nằm ngoài phạm vi bản gốc</em>. Mực nước đỉnh — đại lượng quyết định an toàn đập —
+    khớp công bố tới 1,6 cm.
+  </p>
+
+  <div class="callout warnB">
+    <span class="lbl">Giới hạn đã biết, đã ghi rõ</span>
+    <p>
+      Lưu lượng xả phân bổ giữa hai tràn của mô hình <em>không</em> khớp tuyệt đối bảng 2.7
+      (mô hình cho tổng ~737 m³/s so với 566,7 m³/s công bố). Nguyên nhân: sơ đồ điều tiết
+      của bản gốc là mô hình hồ chứa tuyến tính đơn giản, không phải mô hình thủy lực đầy đủ
+      mà báo cáo dùng. Đây là hạn chế của chính bản gốc, đã ghi vào sổ mâu thuẫn MT-08.
+    </p>
+  </div>
+
+  <h2><span class="num">07 — MINH BẠCH</span>Sổ mâu thuẫn dữ liệu (8 mục)</h2>
+
+  <p>Không có mâu thuẫn nào bị che giấu hay tự ý “sửa”. Tất cả được bảo toàn nguyên trạng:</p>
+
+  <table>
+    <thead><tr><th>Mã</th><th>Nội dung</th><th>Xử lý</th><th>Trạng thái</th></tr></thead>
+    <tbody>
+      <tr><td class="n">MT-01</td><td>Bảng Z–F–V tại Z=37: F in là 0,1057 nhưng theo quy luật phải ≈1,1057</td><td>Giữ nguyên văn, không tự sửa</td><td><span class="chip warn">Mở</span></td></tr>
+      <tr><td class="n">MT-02</td><td>MNDGC trùng MNLTK (cùng 43,34 m)</td><td>Dùng đúng như tài liệu</td><td><span class="chip info">Một phần</span></td></tr>
+      <tr><td class="n">MT-03</td><td>Chiều dài đỉnh đập: 870 m (BCATD) vs 896,64 m (BCCT)</td><td>Dùng 870 m, nêu rõ nguồn</td><td><span class="chip warn">Mở</span></td></tr>
+      <tr><td class="n">MT-04</td><td>Cao trình bùn cát: 21,85 m vs 24,52 m giữa hai báo cáo</td><td>Hiển thị cả hai kèm nguồn</td><td><span class="chip warn">Mở</span></td></tr>
+      <tr><td class="n">MT-05</td><td>MNDGC trong Excel 43,30 m vs báo cáo 43,34 m</td><td>Dùng 43,34 m cho ngưỡng</td><td><span class="chip warn">Mở</span></td></tr>
+      <tr><td class="n">MT-06</td><td>Bề rộng tràn: B=30 m (2014) vs B=40 m (BIM 2026)</td><td>Engine dùng B=40 m hiện trạng</td><td><span class="chip warn">Mở</span></td></tr>
+      <tr><td class="n">MT-07</td><td>16/36 sheet năm trong Excel có tiêu đề lệch tên sheet</td><td>Dùng sheet “Đồ thị” liên tục thay thế</td><td><span class="chip ok">Đã xử lý</span></td></tr>
+      <tr><td class="n">MT-08</td><td>Động cơ gốc thiếu tràn sự cố</td><td>Module mở rộng hai bậc, tách bạch</td><td><span class="chip warn">Mở</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Khoảng trống dữ liệu — khai báo thẳng</h3>
+  <ul>
+    <li><strong>Mưa ERA5</strong> và <strong>dự báo Open-Meteo</strong>: là dữ liệu động, không có trong bản tĩnh. Cần truy vấn trực tuyến ở pha sau.</li>
+    <li><strong>Sổ mâu thuẫn / đặc trưng / kiểm kê</strong> (MT, TP, dac_trung, inv): bản gốc để rỗng, không thể bịa.</li>
+    <li><strong>Lưới GIS polyline</strong> (tim đập, tim tràn): bản gốc để null. Có thể dựng lại từ DEM + BIM, nhưng phải ghi rõ là dựng lại chứ không phải số liệu nguyên văn.</li>
+    <li><strong>Số đọc 10 giếng quan trắc</strong>: chỉ có vị trí, chưa có chuỗi số đọc.</li>
+  </ul>
+
+  <h2><span class="num">08 — BÀN GIAO</span>Cấu trúc file đã tạo</h2>
+
+  <div class="tree">
+<span class="d">data/</span>
+  <span class="f">baseline-data.json</span>        <span class="cm">1,3 MB · dữ liệu nhúng nguyên trạng + xuất xứ SHA-256</span>
+  <span class="f">recovered-parameters.json</span>  <span class="cm">21 KB · thông số phục dựng, mỗi số có nguồn trang</span>
+  <span class="f">monitoring-levels.json</span>     <span class="cm">1,7 MB · 13.150 ngày mực nước 1990–2026, 0 lỗ hổng</span>
+  <span class="f">cms-content.json</span>            <span class="cm">seed cho Admin CMS (không ghi đè nếu đã có)</span>
+
+<span class="d">public/assets/</span>
+  <span class="d">terrain/</span>  <span class="cm">4 lưới × 4 file (DEM · mặt nạ · nguồn · ảnh RGB)</span>
+  <span class="d">bim/</span>      <span class="cm">lưới Revit int16 + bảng 1.172 cấu kiện</span>
+  <span class="d">orthophoto/</span> <span class="cm">ảnh trực giao tổng thể UAV (WebP)</span>
+
+<span class="d">src/lib/hydrology/</span>
+  <span class="f">interpolation.ts</span>   <span class="cm">nội suy Z–F–V · tràn · mưa thiết kế</span>
+  <span class="f">routing.ts</span>         <span class="cm">điều tiết lũ, cân bằng nước theo bước dt</span>
+  <span class="f">scenarios.ts</span>       <span class="cm">cân bằng nước tháng · thư viện kịch bản · surrogate</span>
+  <span class="f">vn2000.ts</span>          <span class="cm">TM ngược + Helmert 7 tham số · chiếu lên tim đập</span>
+  <span class="f">cap12.ts</span>            <span class="cm">bản tin CAP 1.2, khoá cứng Exercise/Unknown</span>
+  <span class="f">emergencySpillway.ts</span> <span class="cm">MỞ RỘNG: tràn hai bậc (ngoài phạm vi gốc)</span>
+  <span class="f">fixtures.ts</span>        <span class="cm">bộ tham số thật, dùng chung test + ứng dụng</span>
+  <span class="f">types.ts</span>           <span class="cm">hợp đồng kiểu dữ liệu</span>
+  <span class="f">legacy-engine.cjs</span> <span class="cm">NGUYÊN VĂN động cơ gốc — mốc đối chiếu</span>
+  <span class="f">*.test.ts</span>          <span class="cm">6 file kiểm thử</span>
+
+<span class="d">scripts/</span>
+  <span class="f">extract-legacy.mjs</span> <span class="cm">bóc HTML → data/ + public/assets/, idempotent</span>
+  <span class="f">parse-docs.py</span>       <span class="cm">bóc sổ Excel → monitoring-levels.json</span>
+  </div>
+
+  <h2><span class="num">09 — CỔNG KIỂM THỬ</span>Trạng thái xác nhận</h2>
+
+  <table>
+    <thead><tr><th>Bước</th><th>Lệnh</th><th>Kết quả</th></tr></thead>
+    <tbody>
+      <tr><td>TypeScript strict</td><td><code>npx tsc --noEmit</code></td><td><span class="chip ok">0 lỗi</span></td></tr>
+      <tr><td>Unit test</td><td><code>npm run test</code></td><td><span class="chip ok">115 / 115 PASS</span></td></tr>
+      <tr><td>Đối chiếu công thức</td><td><code>deviation.test.ts</code></td><td><span class="chip ok">0.000e+0</span></td></tr>
+      <tr><td>Bóc dữ liệu</td><td><code>npm run extract</code></td><td><span class="chip ok">idempotent</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <span class="lbl">Sẵn sàng Pha 2</span>
+    <p>
+      Engine đã hoàn tất và được kiểm chứng. Pha 2 có thể bắt đầu: dựng khung Next.js
+      (App Router, TypeScript strict, Tailwind), các phân hệ giao diện
+      (Tổng quan · 3D/BIM · WebGIS · Điều hành · Dữ liệu · Hạ du · Admin CMS) và nối vào
+      engine này. Cần lưu ý hai việc trước khi dựng UI:
+      <strong>(1)</strong> đọc <code>baseline-data.json</code> qua loader phía server, không
+      bundle 1,3 MB vào client; <strong>(2)</strong> các trường <code>MT</code>/<code>TP</code>/<code>inv</code>
+      rỗng trong bản gốc nên phần “Dữ liệu &amp; độ tin cậy” phải nạp từ
+      <code>recovered-parameters.json</code>, không đọc từ baseline.
+    </p>
+  </div>
+
+  <footer>
+    <span>HT-HydroTwin · Báo cáo Pha 0 &amp; 1</span>
+    <span>Hồ Hòa Trung · Đà Nẵng · Trường Đại học Thủy lợi</span>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var b=document.getElementById('tb');
+  var saved=null;
+  try{saved=localStorage.getItem('ht-theme');}catch(e){}
+  if(saved)document.documentElement.setAttribute('data-theme',saved);
+  b.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    var next=cur==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('ht-theme',next);}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

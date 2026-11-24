@@ -1,0 +1,180 @@
+{
+  "_provenance": {
+    "generator": "scripts/extract-legacy.mjs",
+    "source": "HoaTrung-Twin_DiaHinh_update.html",
+    "note": "Danh mục lớp WebGIS và preset trình xem 3D bóc từ mã JS của bản cập nhật."
+  },
+  "webgisLayers": [
+    {
+      "type": "header",
+      "label": "Ảnh và địa hình UAV (nằm sẵn trong tệp, xem được khi không có mạng)"
+    },
+    {
+      "type": "layer",
+      "name": "Ảnh trực giao UAV 31/10/2026",
+      "truth": "Thật",
+      "access": "Nội bộ",
+      "defaultOn": true
+    },
+    {
+      "type": "layer",
+      "name": "Địa hình: bóng đổ + màu theo cao độ",
+      "truth": "Thật",
+      "access": "Nội bộ",
+      "defaultOn": false
+    },
+    {
+      "type": "layer",
+      "name": "Đường đồng mức 1 m (đậm mỗi 5 m)",
+      "truth": "Thật",
+      "access": "Nội bộ",
+      "defaultOn": true
+    },
+    {
+      "type": "header",
+      "label": "Địa hình 2023 (bóc địa hình, đo trước khi bay UAV)"
+    },
+    {
+      "type": "layer",
+      "name": "Địa hình 2023: bóng đổ + màu theo cao độ",
+      "truth": "Thật",
+      "access": "Nội bộ",
+      "defaultOn": false
+    },
+    {
+      "type": "layer",
+      "name": "Đường đồng mức 2023 (1 m, đậm mỗi 5 m)",
+      "truth": "Thật",
+      "access": "Nội bộ",
+      "defaultOn": false
+    },
+    {
+      "type": "header",
+      "label": "Mặt nước"
+    },
+    {
+      "type": "layer",
+      "name": "Chênh cao 2026 − 2023 (thân đập)",
+      "truth": "Thật",
+      "access": "Nội bộ",
+      "defaultOn": false
+    },
+    {
+      "type": "header",
+      "label": "Mực nước và vùng ngập lòng hồ"
+    },
+    {
+      "type": "layer",
+      "name": "Vùng ngập theo mực nước đang chọn",
+      "truth": "Mô phỏng",
+      "access": "Công khai",
+      "defaultOn": true
+    },
+    {
+      "type": "header",
+      "label": "Công trình đầu mối"
+    },
+    {
+      "type": "layer",
+      "name": "Mặt bằng công trình (từ mô hình 3D)",
+      "truth": "Thật",
+      "access": "Nội bộ",
+      "defaultOn": true
+    },
+    {
+      "type": "layer",
+      "name": "Tim đập và cọc lý trình",
+      "truth": "Thật",
+      "access": "Nội bộ",
+      "defaultOn": true
+    },
+    {
+      "type": "layer",
+      "name": "Tim tràn và trục cống",
+      "truth": "Thật",
+      "access": "Nội bộ",
+      "defaultOn": true
+    },
+    {
+      "type": "layer",
+      "name": "Mặt cắt ngang đang chọn (màn 3D)",
+      "truth": "Thật",
+      "access": "Nội bộ",
+      "defaultOn": true
+    },
+    {
+      "type": "layer",
+      "name": "Thiết bị quan trắc (thiết kế 2026)",
+      "truth": "Thật",
+      "access": "Nội bộ",
+      "defaultOn": false
+    },
+    {
+      "type": "layer",
+      "name": "Nhãn công trình (bản vẽ)",
+      "truth": "Thật",
+      "access": "Nội bộ",
+      "defaultOn": true
+    },
+    {
+      "type": "header",
+      "label": "Tham khảo"
+    },
+    {
+      "type": "layer",
+      "name": "Điểm lấy dự báo mưa",
+      "truth": "Thật",
+      "access": "Công khai",
+      "defaultOn": false
+    },
+    {
+      "type": "layer",
+      "name": "Mặt nước hồ giải đoán ảnh vệ tinh (v0.1)",
+      "truth": "Minh họa",
+      "access": "Công khai",
+      "defaultOn": false
+    },
+    {
+      "type": "layer",
+      "name": "Vùng hạ du, bản đồ ngập",
+      "truth": "Chưa có",
+      "access": "Công khai",
+      "defaultOn": false
+    }
+  ],
+  "presets": {
+    "cameras": [
+      "Toàn hồ",
+      "Đập đất",
+      "Cống + tháp van",
+      "Tràn xả lũ",
+      "Kênh hạ lưu",
+      "Nhà quản lý"
+    ],
+    "lighting": [
+      "Sáng sớm",
+      "Ban ngày",
+      "Hoàng hôn",
+      "Đêm"
+    ],
+    "sections": [
+      "Tổng thể",
+      "Mặt cắt ngang đập",
+      "Dọc tim đập",
+      "Dọc tràn",
+      "Dọc cống"
+    ],
+    "viewModes": [
+      "Xray"
+    ],
+    "cameraGrid": [
+      "2×2",
+      "3×3"
+    ],
+    "flood": [
+      "P=1%",
+      "P=0,2%",
+      "PMF"
+    ]
+  }
+}

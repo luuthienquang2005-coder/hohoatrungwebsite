@@ -1,0 +1,1055 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   HT-HydroTwin — "Spatial Hydro-Command Twin" Design System
+   ----------------------------------------------------------------------------
+   Mặc định: DARK COMMAND MODE (#060B14 → #0B1526) cho trình diễn 3D, vệ tinh,
+   hội đồng. Chế độ phụ: LIGHT AUDITORIUM MODE (#ECF2F7) cho máy chiếu hội trường.
+   Mọi số liệu kỹ thuật dùng .num (mono + tabular-nums).
+   ========================================================================= */
+
+/* ------------------------------- DARK (mặc định) -------------------------- */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --canvas: #060b14;
+  --canvas-2: #0b1526;
+  --canvas-3: #0e1b2e;
+  --canvas-deep: #04080f;
+
+  --surface: rgba(12, 21, 36, 0.74);
+  --surface-solid: #0c1524;
+  --surface-2: rgba(9, 16, 28, 0.62);
+  --surface-3: rgba(16, 29, 48, 0.88);
+
+  --line: rgba(56, 189, 248, 0.16);
+  --line-strong: rgba(56, 189, 248, 0.32);
+  --line-soft: rgba(148, 197, 231, 0.1);
+
+  /* Màu chữ đạt WCAG AA trên nền #0B1322 */
+  --ink: #f1f5f9;
+  --muted: #cbd5e1;
+  --faint: #94a3b8;
+
+  --accent: #06b6d4;
+  --accent-2: #38bdf8;
+  --accent-hover: #22d3ee;
+  --accent-soft: rgba(6, 182, 212, 0.12);
+  /* Màu accent dùng làm CHỮ nhỏ (đạt AA trên nền card tối). */
+  --accent-ink: #5eead4;
+  --accent-glow: rgba(56, 189, 248, 0.38);
+
+  --ok: #10b981;
+  --ok-bg: rgba(16, 185, 129, 0.12);
+  --warn: #f59e0b;
+  --warn-bg: rgba(245, 158, 11, 0.13);
+  --bad: #ef4444;
+  --bad-bg: rgba(239, 68, 68, 0.13);
+  --hydro: #38bdf8;
+  --hydro-bg: rgba(56, 189, 248, 0.1);
+  /* --bim dùng cho chữ nhãn nhỏ trên nền tối → sáng hơn màu thương hiệu thuần. */
+  --bim: #818cf8;
+  --bim-strong: #6366f1;
+  --bim-bg: rgba(99, 102, 241, 0.16);
+
+  --navy: #071120;
+  --navy-soft: #0c1a2c;
+
+  --side-bg-1: rgba(8, 17, 30, 0.96);
+  --side-bg-2: rgba(5, 11, 20, 0.98);
+  --side-ink: #f1f5f9;
+  --side-muted: #c3d5e4;
+  --side-faint: #9db3c6;
+  --side-active-ink: #ffffff;
+  --side-line: rgba(56, 189, 248, 0.14);
+  --side-hover: rgba(56, 189, 248, 0.08);
+
+  --surface-card: rgba(10, 19, 33, 0.9);
+  --surface-table-head: #101d30;
+  --bg-app: var(--canvas);
+  --bg-surface: var(--surface-card);
+  --bg-elevated: rgba(16, 29, 48, 0.96);
+  --text-primary: var(--ink);
+  --text-secondary: var(--muted);
+  --text-muted: var(--faint);
+  --border-subtle: var(--line);
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 18px;
+
+  /* Blur chỉ dùng cho lớp nổi; card thường dùng nền bán trong suốt. */
+  --glass-blur: blur(10px) saturate(150%);
+  --hud-blur: blur(12px) saturate(150%);
+  --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+  --shadow-lift: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 24px 60px -20px rgba(0, 0, 0, 0.72);
+  --shadow-glow: 0 0 0 1px rgba(56, 189, 248, 0.18), 0 0 32px -6px rgba(6, 182, 212, 0.28);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --topbar-bg: rgba(7, 14, 26, 0.9);
+  --drawer-bg: linear-gradient(180deg, rgba(10, 19, 33, 0.98), rgba(6, 12, 22, 0.99));
+  --on-accent: #04121c;
+  --grid-line: rgba(86, 160, 208, 0.05);
+  --contour-line: rgba(86, 160, 208, 0.08);
+}
+
+/* ------------------------------- LIGHT (hội trường) ----------------------- */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --canvas: #f0f5fa;
+  --canvas-2: #e6eef6;
+  --canvas-3: #f9fcfe;
+  --canvas-deep: #dde8f2;
+
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-solid: #ffffff;
+  --surface-2: rgba(247, 251, 254, 0.9);
+  --surface-3: rgba(255, 255, 255, 0.96);
+
+  --line: #d3dfea;
+  --line-strong: #aec4d6;
+  --line-soft: #e4ecf3;
+
+  --ink: #0f172a;
+  --muted: #334155;
+  --faint: #475569;
+
+  --accent: #0284c7;
+  --accent-2: #0e7490;
+  --accent-hover: #0369a1;
+  --accent-soft: rgba(2, 132, 199, 0.09);
+  /* Màu accent dùng làm CHỮ nhỏ (đạt AA trên nền trắng). */
+  --accent-ink: #0369a1;
+  --accent-glow: rgba(2, 132, 199, 0.22);
+
+  --ok: #0f766e;
+  --ok-bg: #e5f6f2;
+  --warn: #b45309;
+  --warn-bg: #fdf1de;
+  --bad: #b91c1c;
+  --bad-bg: #fdeaea;
+  --hydro: #0369a1;
+  --hydro-bg: #e6f1f9;
+  --bim: #4f46e5;
+  --bim-strong: #4338ca;
+  --bim-bg: #eceafd;
+
+  --navy: #0b2135;
+  --navy-soft: #12314b;
+
+  /* Sidebar chế độ sáng: navy đậm, chữ sáng — tương phản rõ với nền sáng. */
+  --side-bg-1: #0b2135;
+  --side-bg-2: #071726;
+  --side-ink: #f1f5f9;
+  --side-muted: #c3d5e4;
+  --side-faint: #a3b8ca;
+  --side-active-ink: #ffffff;
+  --side-line: rgba(148, 197, 231, 0.18);
+  --side-hover: rgba(56, 189, 248, 0.1);
+
+  --surface-card: #ffffff;
+  --surface-table-head: #eef4fa;
+  --bg-app: var(--canvas);
+  --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --border-subtle: #cbd5e1;
+
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px -16px rgba(15, 23, 42, 0.28);
+  --shadow-lift: 0 2px 6px rgba(15, 23, 42, 0.07), 0 24px 60px -24px rgba(15, 23, 42, 0.35);
+  --shadow-glow: 0 0 0 1px rgba(2, 132, 199, 0.16), 0 0 28px -8px rgba(2, 132, 199, 0.22);
+
+  --topbar-bg: rgba(255, 255, 255, 0.92);
+  --drawer-bg: linear-gradient(180deg, #ffffff, #f7fbff);
+  --on-accent: #04121c;
+  --grid-line: rgba(2, 132, 199, 0.055);
+  --contour-line: rgba(2, 132, 199, 0.085);
+}
+
+/* ------------------------------- Base ------------------------------------- */
+* {
+  border-color: var(--line);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-body), Inter, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+}
+
+/* Nền không gian: gradient khí quyển + lưới tọa độ mờ (thay nền xám cũ). */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 85% 60% at 72% -12%, rgba(12, 74, 110, 0.55), transparent 62%),
+    radial-gradient(ellipse 55% 45% at 0% 102%, rgba(8, 47, 73, 0.4), transparent 64%),
+    radial-gradient(ellipse 40% 30% at 100% 70%, rgba(30, 64, 175, 0.16), transparent 70%),
+    linear-gradient(180deg, var(--canvas) 0%, var(--canvas-2) 58%, var(--canvas) 100%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 35%, transparent 78%);
+}
+
+:root[data-theme="light"] body::before {
+  background:
+    radial-gradient(ellipse 80% 55% at 75% -10%, rgba(186, 224, 245, 0.75), transparent 62%),
+    radial-gradient(ellipse 55% 45% at 0% 100%, rgba(214, 232, 245, 0.8), transparent 60%),
+    linear-gradient(180deg, #f4f9fc 0%, var(--canvas) 55%, #e8f1f8 100%);
+}
+
+:root[data-theme="light"] body::after {
+  opacity: 0.8;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display), Inter, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  font-weight: 650;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 32%, transparent);
+  color: var(--ink);
+}
+
+/* Số liệu kỹ thuật: luôn mono + tabular */
+.num {
+  font-family: var(--font-mono), ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "zero" 1;
+  letter-spacing: -0.01em;
+}
+
+/* ================================ Surfaces =============================== */
+
+.surface {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+/* Card thường: KHÔNG backdrop-blur (điểm nóng hiệu năng — hàng chục card/trang). */
+.card {
+  background: var(--surface-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 17px 18px;
+  transition:
+    border-color 180ms var(--ease),
+    box-shadow 180ms var(--ease),
+    transform 180ms var(--ease);
+}
+
+.card:hover {
+  border-color: color-mix(in srgb, var(--accent) 32%, var(--line));
+  box-shadow: var(--shadow-lift);
+}
+
+/* Viền sáng theo con trỏ — CSS thuần, chỉ đổi biến vị trí, không layout. */
+.sheen {
+  position: relative;
+}
+.sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms var(--ease);
+  background: radial-gradient(
+    220px circle at var(--sheen-x, 50%) var(--sheen-y, 0%),
+    color-mix(in srgb, var(--accent) 15%, transparent),
+    transparent 70%
+  );
+}
+.sheen:hover::before {
+  opacity: 1;
+}
+
+.card-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.card-h h2,
+.card-h h3 {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.card-h .sub {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.glass {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+.glass-strong {
+  background: linear-gradient(160deg, rgba(18, 33, 54, 0.96), rgba(9, 17, 30, 0.95));
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lift);
+}
+
+:root[data-theme="light"] .glass-strong {
+  background: #ffffff;
+}
+
+.hud {
+  background: rgba(9, 17, 30, 0.86);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lift);
+  backdrop-filter: var(--hud-blur);
+  -webkit-backdrop-filter: var(--hud-blur);
+}
+
+:root[data-theme="light"] .hud {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+/* Panel nằm TRÊN ảnh nền tối (Hero) — luôn tối ở cả 2 chế độ để chữ sáng đọc được. */
+.hud.hero-card,
+:root[data-theme="light"] .hud.hero-card {
+  background: rgba(5, 12, 22, 0.82);
+  border-color: rgba(56, 189, 248, 0.32);
+  color: #f1f5f9;
+}
+.hud.hero-card .mono-label {
+  color: #b7cad9;
+}
+.hud.hero-card .faint {
+  color: #b7cad9;
+}
+.hud.hero-card .muted {
+  color: #c2d6e4;
+}
+
+.glow-edge {
+  position: relative;
+}
+.glow-edge::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.55), transparent 38%, transparent 62%, rgba(6, 182, 212, 0.4));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.hairline {
+  height: 1px;
+  background: var(--line);
+  border: 0;
+  margin: 0;
+}
+
+/* ================================= Chips ================================= */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+.chip-ok {
+  background: var(--ok-bg);
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 30%, transparent);
+}
+.chip-warn {
+  background: var(--warn-bg);
+  color: var(--warn);
+  border-color: color-mix(in srgb, var(--warn) 32%, transparent);
+}
+.chip-bad {
+  background: var(--bad-bg);
+  color: var(--bad);
+  border-color: color-mix(in srgb, var(--bad) 32%, transparent);
+}
+.chip-info {
+  background: var(--hydro-bg);
+  color: var(--hydro);
+  border-color: color-mix(in srgb, var(--hydro) 30%, transparent);
+}
+.chip-neutral {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  color: var(--muted);
+  border-color: var(--line);
+}
+.chip-bim {
+  background: var(--bim-bg);
+  color: var(--bim);
+  border-color: color-mix(in srgb, var(--bim) 32%, transparent);
+}
+
+/* ================================= Nút =================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 550;
+  line-height: 1.4;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: color-mix(in srgb, var(--surface-solid) 72%, transparent);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--ease),
+    border-color 160ms var(--ease),
+    color 160ms var(--ease),
+    box-shadow 160ms var(--ease),
+    transform 160ms var(--ease);
+  white-space: nowrap;
+}
+.btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-2);
+}
+.btn:active {
+  transform: scale(0.985);
+}
+.btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border-color: transparent;
+  color: #04121c;
+  font-weight: 700;
+  box-shadow: 0 6px 24px -10px var(--accent-glow);
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--accent-hover), var(--accent-2));
+  color: #04121c;
+  box-shadow: 0 8px 30px -8px var(--accent-glow);
+}
+.btn-ghost {
+  border-color: transparent;
+  background: transparent;
+  backdrop-filter: none;
+}
+.btn-ghost:hover {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  border-color: transparent;
+  box-shadow: none;
+}
+.btn-sm {
+  font-size: 11.5px;
+  padding: 3px 9px;
+}
+.btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.btn:disabled:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+/* Nút trình diễn: nền gradient đậm → chữ sáng CỐ ĐỊNH ở cả 2 chế độ
+   (trước đây dùng var(--accent-2) nên chế độ Sáng thành chữ xanh đậm trên nền xanh). */
+.btn-command {
+  position: relative;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--accent) 82%, #04121c), color-mix(in srgb, var(--bim) 72%, #04121c))
+      padding-box,
+    linear-gradient(120deg, var(--accent), var(--bim), var(--accent-2)) border-box;
+  color: #f0fbff;
+  font-weight: 650;
+  text-shadow: 0 1px 2px rgba(2, 8, 16, 0.45);
+}
+.btn-command:hover {
+  color: #ffffff;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--accent) 92%, #04121c), color-mix(in srgb, var(--bim) 82%, #04121c))
+      padding-box,
+    linear-gradient(120deg, var(--accent-hover), var(--bim), var(--accent-2)) border-box;
+  box-shadow: 0 0 28px -8px var(--accent-glow);
+}
+
+/* =============================== Nhập liệu =============================== */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.field > span {
+  font-weight: 550;
+}
+.input,
+.select {
+  font: inherit;
+  font-size: 12.5px;
+  font-family: var(--font-mono), monospace;
+  font-variant-numeric: tabular-nums;
+  padding: 7px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--surface-solid) 80%, transparent);
+  color: var(--ink);
+  width: 100%;
+  transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
+}
+.input:focus,
+.select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.select {
+  font-family: var(--font-body), sans-serif;
+  cursor: pointer;
+}
+
+/* Thanh trượt kỹ thuật */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  opacity: 0.65;
+  border-radius: 2px;
+}
+input[type="range"]::-moz-range-track {
+  height: 3px;
+  background: var(--line-strong);
+  border-radius: 2px;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--surface-solid);
+  border: 2px solid var(--accent);
+  margin-top: -5.5px;
+  box-shadow: 0 0 12px -2px var(--accent-glow);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--surface-solid);
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 12px -2px var(--accent-glow);
+}
+input[type="range"]:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+/* ================================= Bảng ================================== */
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.tbl th {
+  text-align: left;
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--surface-table-head);
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.tbl td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+}
+.tbl tbody tr:last-child td {
+  border-bottom: none;
+}
+.tbl tbody tr {
+  transition: background-color 120ms var(--ease);
+}
+.tbl tbody tr:hover td {
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+.tbl .num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ================================ Cuộn ================================== */
+.scroll {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+.scroll::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+.scroll::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 5px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Bảng rộng: cuộn ngang mượt, cột đầu sticky nhẹ. */
+.tbl-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+.tbl-wrap::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+.tbl-wrap::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 4px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.tbl-wrap .tbl {
+  min-width: 520px;
+}
+.tbl-sticky-1 th:first-child,
+.tbl-sticky-1 td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--surface-table-head);
+}
+.tbl-sticky-1 td:first-child {
+  background: var(--surface-card);
+}
+.tbl-sticky-1 tbody tr:hover td:first-child {
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface-card));
+}
+
+/* Panel nổi không vượt khung nhìn */
+.hud-panel {
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.min-w-0 {
+  min-width: 0;
+}
+
+/* =============================== Tiện ích =============================== */
+.muted {
+  color: var(--muted);
+}
+.faint {
+  color: var(--faint);
+}
+.tiny {
+  font-size: 11px;
+}
+.mono-label {
+  font-family: var(--font-mono), monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.grid-lines {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.contour-bg {
+  background-image:
+    repeating-radial-gradient(
+      circle at 30% 20%,
+      transparent 0 46px,
+      var(--contour-line) 46px 47px
+    ),
+    repeating-radial-gradient(
+      circle at 78% 66%,
+      transparent 0 58px,
+      var(--contour-line) 58px 59px
+    );
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus ring nhất quán */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ============================== Animation =============================== */
+/* Nhịp telemetry: chỉ animate transform + opacity (GPU), không animate box-shadow. */
+@keyframes ht-pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.pulse-ring {
+  position: relative;
+}
+.pulse-ring::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  animation: ht-pulse-ring 2.4s var(--ease) infinite;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+@keyframes ht-scan {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+.scan-line {
+  position: relative;
+  overflow: hidden;
+}
+.scan-line::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 28%;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 22%, transparent), transparent);
+  animation: ht-scan 5.5s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes ht-flow {
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+.flow-dash {
+  stroke-dasharray: 5 9;
+  animation: ht-flow 3.2s linear infinite;
+}
+
+@keyframes ht-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+.float-slow {
+  animation: ht-float 7s ease-in-out infinite;
+}
+
+@keyframes ht-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin {
+  animation: ht-spin 900ms linear infinite;
+}
+
+@keyframes ht-wave-shift {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+.wave-shift {
+  animation: ht-wave-shift 9s linear infinite;
+}
+
+@keyframes ht-glow-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.glow-breathe {
+  animation: ht-glow-breathe 4.5s ease-in-out infinite;
+}
+
+/* Chuyển sáng/tối mượt, nhưng KHÔNG áp transition lên mọi thứ */
+html.theme-anim body,
+html.theme-anim .surface,
+html.theme-anim .card,
+html.theme-anim .glass {
+  transition:
+    background-color 240ms var(--ease),
+    border-color 240ms var(--ease),
+    color 240ms var(--ease);
+}
+
+/* Tôn trọng giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Đang trình diễn → chừa chỗ cho thanh điều khiển nổi ở đáy */
+body.presenting #main {
+  padding-bottom: 150px !important;
+}
+
+/* In ấn: bỏ nền, giữ đường kẻ */
+@media print {
+  body {
+    background: #fff;
+    color: #111;
+  }
+  body::before,
+  body::after {
+    display: none;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .card,
+  .surface,
+  .glass {
+    box-shadow: none;
+    border-color: #bbb;
+    background: #fff;
+    backdrop-filter: none;
+  }
+}
+
+/* ---------------------------- Leaflet (WebGIS) --------------------------- */
+.leaflet-container {
+  background: var(--canvas-deep);
+  font-family: var(--font-body), system-ui, sans-serif;
+  outline: none;
+}
+.leaflet-control-zoom a {
+  background: var(--surface-solid) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+.leaflet-control-attribution {
+  background: color-mix(in srgb, var(--surface-solid) 82%, transparent) !important;
+  color: var(--muted) !important;
+  font-size: 9.5px !important;
+}
+.leaflet-control-attribution a {
+  color: var(--accent) !important;
+}
+.leaflet-tooltip {
+  background: var(--surface-solid);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow);
+  font-size: 10.5px;
+  padding: 3px 6px;
+}
+.leaflet-tooltip-top:before {
+  border-top-color: var(--line-strong);
+}
+
+/* Lưới responsive cho các khối hai/ba cột */
+@media (max-width: 980px) {
+  .hero-grid,
+  .ops-grid,
+  .gis-grid,
+  .admin-grid,
+  .two-grid,
+  .three-grid,
+  .four-grid {
+    /* minmax(0,1fr) — không để nội dung rộng (pre XML, bảng) đẩy track ra ngoài. */
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .hero-grid > *,
+  .ops-grid > *,
+  .gis-grid > *,
+  .admin-grid > *,
+  .two-grid > *,
+  .three-grid > *,
+  .four-grid > * {
+    min-width: 0 !important;
+    max-width: 100%;
+  }
+}
+
+/* -------- Ứng xử màn hình hẹp -------- */
+@media (max-width: 1023px) {
+  .tbl {
+    min-width: 520px;
+  }
+}
+@media (max-width: 640px) {
+  main {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+  .tbl {
+    min-width: 460px;
+  }
+  .card {
+    padding: 13px;
+  }
+}
+
+/* Laptop 1280/1366: giảm nhịp dọc. */
+@media (max-width: 1400px) and (min-width: 981px) {
+  .card {
+    padding: 15px 16px;
+  }
+}
+
+/* -------- Topbar trên màn hình hẹp -------- */
+@media (max-width: 900px) {
+  .topbar-sub,
+  .topbar-status,
+  .topbar-year,
+  .topbar-admin {
+    display: none !important;
+  }
+}
+@media (max-width: 600px) {
+  .topbar-label {
+    display: none !important;
+  }
+}
