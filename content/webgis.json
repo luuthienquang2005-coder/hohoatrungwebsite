@@ -1,0 +1,52 @@
+{
+  "tieu_de": "WebGIS",
+  "lop_nen": [
+    {
+      "khoa": "esri",
+      "nhan": "Ảnh vệ tinh Esri",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      "max_zoom": 19,
+      "ghi_cong": "© Esri",
+      "mac_dinh": true
+    },
+    {
+      "khoa": "osm",
+      "nhan": "OpenStreetMap",
+      "url": "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+      "max_zoom": 19,
+      "ghi_cong": "© OpenStreetMap",
+      "mac_dinh": false
+    }
+  ],
+  "lop_phu": [
+    {
+      "khoa": "dt2023-anh",
+      "nhan": "Địa hình năm 2023 – ảnh màu",
+      "nguon": "2023.map.anh",
+      "do_duc": 100,
+      "bat": true
+    },
+    {
+      "khoa": "dt2023-cao",
+      "nhan": "Địa hình năm 2023 – cao độ, đồng mức 5 m",
+      "nguon": "2023.map.cao",
+      "do_duc": 85,
+      "bat": false
+    }
+  ],
+  "ghi_cong": "Ảnh nền © Esri, © OpenStreetMap",
+  "crs_band": "Hiển thị WGS84 (EPSG:4326). Nền © Esri, © OpenStreetMap.",
+  "thong_bao_mat_mang": "Chưa tải được bản đồ nền. Ảnh vệ tinh/OpenStreetMap cần kết nối Internet. Lớp địa hình trong files vẫn hiển thị bình thường.",
+  "cong_cu": {
+    "do_dai": "Đo chiều dài",
+    "do_dien_tich": "Đo diện tích",
+    "trac_doc": "Trắc dọc địa hình",
+    "xuat_geojson": "Xuất GeoJSON"
+  },
+  "nhan": {
+    "lop_du_lieu": "Lớp dữ liệu và công cụ",
+    "cong_cu": "Công cụ",
+    "doc_toa_do": "Rê chuột trên bản đồ để đọc tọa độ và cao độ",
+    "khong_ro": "—"
+  }
+}

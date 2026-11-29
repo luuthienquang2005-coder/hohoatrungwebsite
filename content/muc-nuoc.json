@@ -1,0 +1,120 @@
+{
+  "tieu_de": "Mực nước thực đo của hồ",
+  "nguon_so_do": "MN_HoaTrung_1990-2025_HD_Full.xls (sổ đo mực nước 1990–2025, 07h00 hằng ngày)",
+  "quy_tac_nam_thieu": "năm thiếu: r.n < r.len*0.9 (không tính vào lớn nhất/nhỏ nhất/trung bình)",
+  "duong_tham_chieu": [
+    {
+      "k": "mndgc",
+      "z": 43.3,
+      "t": "MNDGC +43,30",
+      "c": "--mnGC",
+      "d": [
+        6,
+        4
+      ],
+      "all": 1
+    },
+    {
+      "k": "mndbt",
+      "z": 41.1,
+      "t": "MNDBT +41,10",
+      "c": "--mnBT",
+      "d": []
+    },
+    {
+      "k": "mnc",
+      "z": 26.5,
+      "t": "MNC +26,50",
+      "c": "--mnC",
+      "d": []
+    },
+    {
+      "k": "day",
+      "z": 22,
+      "t": "Đáy +22,00",
+      "c": "--mnDay",
+      "d": []
+    }
+  ],
+  "truc": {
+    "zmin": 20,
+    "zmax": 46
+  },
+  "thang_mau_nhiet": [
+    [
+      22,
+      "#8e1b1b"
+    ],
+    [
+      26.5,
+      "#e8833a"
+    ],
+    [
+      28,
+      "#f3d48a"
+    ],
+    [
+      33,
+      "#a9d3e6"
+    ],
+    [
+      38,
+      "#4b97c9"
+    ],
+    [
+      41.1,
+      "#174f86"
+    ],
+    [
+      42.5,
+      "#5b2a86"
+    ],
+    [
+      44.7,
+      "#2a0f45"
+    ]
+  ],
+  "mau": {
+    "muc_nuoc": "var(--mnLine)",
+    "mndbt": "var(--mnBT)",
+    "mnc": "var(--mnC)",
+    "day": "var(--mnDay)",
+    "mndgc": "var(--mnGC)"
+  },
+  "che_do": {
+    "theo_nam": "Theo năm",
+    "toan_chuoi": "Toàn chuỗi 1990–2025",
+    "so_sanh": "So sánh thông số mực nước"
+  },
+  "kpi": {
+    "cao_nhat": "Cao nhất",
+    "thap_nhat": "Thấp nhất",
+    "ngay_duoi_mnc": "Ngày dưới MNC",
+    "ngay_tren_mndbt": "Ngày trên MNDBT",
+    "cuoi_ky": "Cuối kỳ so với đầu kỳ",
+    "ngay_thieu": "Ngày thiếu số liệu",
+    "vuot_mndbt": "vượt MNDBT",
+    "duoi_mnc": "dưới MNC",
+    "don_vi_ngay": "ngày"
+  },
+  "nam_mac_dinh": 2025,
+  "thong_ke": {
+    "max": {
+      "t": "cao nhất mỗi năm",
+      "l": "Mực nước cao nhất"
+    },
+    "min": {
+      "t": "thấp nhất mỗi năm",
+      "l": "Mực nước thấp nhất"
+    },
+    "avg": {
+      "t": "trung bình mỗi năm",
+      "l": "Mực nước trung bình"
+    }
+  },
+  "nghi_van": {
+    "bat": true,
+    "nhan": "Nghi vấn",
+    "ghi_chu": "Điểm nhảy bất thường 1 ngày so với hai ngày kề (chênh > 3 m): dữ liệu giữ nguyên, chỉ đánh dấu để đối chiếu sổ đo gốc (D6)."
+  }
+}

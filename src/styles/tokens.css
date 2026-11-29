@@ -1,0 +1,327 @@
+/**
+ * tokens.css — hệ thiết kế HT-HydroTwin (CLAUDE.md §7).
+ *
+ * Hai chủ đề: "Bản vẽ" (sáng) và "Hồ sâu" (tối), cộng chế độ máy chiếu (data-projector="1").
+ * Màu ngữ nghĩa thống nhất toàn site: đỉnh đập/tường chắn sóng, MNDGC, MNDBT, MNC,
+ * Q đến, Q xả, Z hồ, thang độ sâu nước WS của bản gốc.
+ *
+ * Quy ước: mọi giá trị dùng qua `var(--ten)`. Không viết mã màu trực tiếp trong component.
+ * Mọi cặp chữ/nền phải đạt WCAG 2.2 AA — kiểm bằng `npm run check:contrast`.
+ */
+
+:root {
+  /* ---------- chủ đề sáng "Bản vẽ" ---------- */
+  --bg: #eef3f6;
+  --surface: #ffffff;
+  --surface-2: #f6f9fb;
+  --surface-3: #e8eff4;
+  --line: #c3d2de;
+  --line-strong: #6f8797;
+  --ink: #0c2340;
+  --ink-2: #4a5f73;
+  --ink-3: #5c7186;
+  --accent: #1a5f9f;
+  --accent-soft: #dfeaf5;
+  --accent-ink: #ffffff;
+  --earth: #7a5a4e;
+  --earth-soft: #efe6e1;
+
+  /* trạng thái */
+  --ok: #1d6b3a;
+  --warn: #8a5a06;
+  --bad: #a01f28;
+  --ok-soft: #e2f1e6;
+  --warn-soft: #fdf1d8;
+  --bad-soft: #fbe4e5;
+
+  /* ---------- màu ngữ nghĩa cao trình / thủy văn ---------- */
+  --c-tuong: #6b2b2b;        /* tường chắn sóng — đỏ thẫm */
+  --c-dinh: #8d3b2f;         /* đỉnh đập */
+  --c-mndgc: #9c4a0a;        /* MNDGC — cam đất (đủ 4,5:1 trên nền sáng) */
+  --c-mndbt: #23673a;        /* MNDBT — xanh lục */
+  --c-mnc: #5b3a86;          /* MNC — tím */
+  --c-day: #6b5a48;
+  --c-nguong-cong: #3f5a66;
+
+  --c-qden: #1f5fa8;         /* Q đến — xanh dương */
+  --c-qxa: #9b4a0a;          /* Q xả — cam đất (đủ 4,5:1 cả trên nền trang) */
+  --c-zho: #14696e;          /* Z hồ — xanh ngọc */
+  --c-mnline: #1a5f9f;
+
+  /* biến gốc của bản gốc (giữ tên để port biểu đồ dễ đối chiếu) */
+  --mnLine: var(--c-mnline);
+  --mnBT: var(--c-mndbt);
+  --mnC: var(--c-mnc);
+  --mnDay: var(--c-day);
+  --mnGC: var(--c-mndgc);
+  --mcTcs: var(--c-tuong);
+  --mcDinh: var(--c-dinh);
+  --mcLkt: var(--c-mndgc);
+  --mcDgc: var(--c-mndgc);
+  --mcBt: var(--c-mndbt);
+  --mcMnc: var(--c-mnc);
+  --flQi: var(--c-qden);
+  --flQo: var(--c-qxa);
+  --flZ: var(--c-zho);
+
+  /* ---------- chữ ---------- */
+  --font-ui: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Barlow Semi Condensed', 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  --fs-0: 0.75rem;   /* 12 */
+  --fs-1: 0.8125rem; /* 13 */
+  --fs-2: 0.875rem;  /* 14 */
+  --fs-3: 1rem;      /* 16 */
+  --fs-4: 1.25rem;   /* 20 */
+  --fs-5: 1.5625rem; /* 25 */
+  --fs-6: 1.953rem;  /* 31.25 */
+  --fs-7: 2.441rem;  /* 39 */
+  --fs-8: 3.052rem;  /* 48.8 */
+
+  --lh-tight: 1.2;
+  --lh-normal: 1.55;
+  --measure: 75ch;
+
+  /* ---------- khoảng cách, bán kính, bóng ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+
+  --r-1: 3px;
+  --r-2: 6px;
+  --r-3: 10px;
+  --r-pill: 999px;
+
+  --shadow-1: 0 1px 2px rgb(12 35 64 / 0.06);
+  --shadow-2: 0 4px 16px rgb(12 35 64 / 0.10);
+  --shadow-3: 0 12px 32px rgb(12 35 64 / 0.16);
+
+  /* ---------- bố cục ---------- */
+  --sidebar-w: 216px;
+  --topbar-h: 48px;
+  --panel-w: 330px;
+
+  --focus-ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+  --dur-fast: 150ms;
+  --dur-mid: 220ms;
+  --dur-slow: 300ms;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  color-scheme: light;
+}
+
+/* ---------- chủ đề tối "Hồ sâu" ---------- */
+:root[data-theme='dark'] {
+  --bg: #051427;
+  --surface: #0a2140;
+  --surface-2: #0d294c;
+  --surface-3: #12345c;
+  --line: #1f3d62;
+  --line-strong: #4b6f95;
+  --ink: #e6f0f7;
+  --ink-2: #9fb6ca;
+  --ink-3: #7f97ad;
+  --accent: #5fb9cd;
+  --accent-soft: #103a52;
+  --accent-ink: #04202c;
+  --earth: #c9a27e;
+  --earth-soft: #2a2622;
+
+  --ok: #6fd394;
+  --warn: #f0bf5e;
+  --bad: #ff8d94;
+  --ok-soft: #10301f;
+  --warn-soft: #33260c;
+  --bad-soft: #3a1418;
+
+  --c-tuong: #f0a0a0;
+  --c-dinh: #ef9f86;
+  --c-mndgc: #f3a860;
+  --c-mndbt: #7ad39a;
+  --c-mnc: #b79bea;
+  --c-day: #b8a894;
+  --c-nguong-cong: #9dbcc9;
+
+  --c-qden: #78b4f0;
+  --c-qxa: #f4a35f;
+  --c-zho: #66d2d8;
+  --c-mnline: #78b4f0;
+
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-2: 0 4px 16px rgb(0 0 0 / 0.5);
+  --shadow-3: 0 12px 32px rgb(0 0 0 / 0.6);
+  --focus-ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+
+  color-scheme: dark;
+}
+
+/**
+ * Chế độ máy chiếu: tăng tương phản, chữ +14 %, nét đậm hơn, panel đặc (không trong suốt).
+ * Áp bằng `data-projector="1"` trên <html> (bật/tắt bằng nút hoặc phím tắt).
+ */
+:root[data-projector='1'] {
+  --surface: #ffffff;
+  --surface-2: #f2f6f9;
+  --fs-0: 0.84rem;
+  --fs-1: 0.92rem;
+  --fs-2: 1rem;
+  --fs-3: 1.14rem;
+  --fs-4: 1.44rem;
+  --fs-5: 1.8rem;
+  --fs-6: 2.25rem;
+  --lh-normal: 1.6;
+  --line-strong: #52697b;
+}
+
+:root[data-projector='1'][data-theme='dark'] {
+  --surface: #0a2140;
+  --surface-2: #0d294c;
+  --ink: #f2f8fc;
+  --ink-2: #c3d6e4;
+  --line: #2b4f78;
+  --line-strong: #4d7cae;
+}
+
+/* ---------- cơ sở ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--fs-2);
+  line-height: var(--lh-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  color: var(--ink);
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--fs-7);
+}
+h2 {
+  font-size: var(--fs-5);
+}
+h3 {
+  font-size: var(--fs-4);
+}
+h4 {
+  font-size: var(--fs-3);
+}
+
+p {
+  max-width: var(--measure);
+  margin: 0 0 var(--sp-3);
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 2px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+code,
+kbd,
+.mono,
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* focus rõ ràng, không phụ thuộc màu nền */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--r-1);
+}
+
+/* vùng chạm tối thiểu trên thiết bị cảm ứng */
+@media (pointer: coarse) {
+  :where(button, [role='button'], a.btn) {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* tôn trọng giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:root[data-reduce-motion='1'] *,
+:root[data-reduce-motion='1'] *::before,
+:root[data-reduce-motion='1'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* chỉ hiện cho trình đọc màn hình */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* bỏ qua tới nội dung chính — hiện khi focus */
+.skip-link {
+  position: absolute;
+  left: var(--sp-3);
+  top: var(--sp-3);
+  z-index: 100;
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-2);
+  transform: translateY(-200%);
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}

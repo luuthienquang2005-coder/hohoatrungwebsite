@@ -1,0 +1,69 @@
+{
+  "tieu_de": "Kịch bản trình chiếu",
+  "nap_truoc": {
+    "bat": true,
+    "nhan": "Đang nạp trước dữ liệu của kịch bản…"
+  },
+  "canh": [
+    {
+      "id": "c01",
+      "man": "gioithieu",
+      "tham_so": {},
+      "tieu_de": "Hồ chứa nước Hòa Trung",
+      "chu_thich": "",
+      "thoi_luong_s": 12
+    },
+    {
+      "id": "c02",
+      "man": "antoan",
+      "tham_so": {
+        "nam_dia_hinh": "2026",
+        "muc_nuoc": 41.1,
+        "tu_chay": false
+      },
+      "tieu_de": "Địa hình 3D năm 2026",
+      "chu_thich": "",
+      "thoi_luong_s": 15
+    },
+    {
+      "id": "c03",
+      "man": "ct3d",
+      "tham_so": {
+        "hang_muc": "dap",
+        "thoi_diem": "ngay"
+      },
+      "tieu_de": "Công trình 3D — Đập đất",
+      "chu_thich": "",
+      "thoi_luong_s": 15
+    },
+    {
+      "id": "c04",
+      "man": "mucnuoc",
+      "tham_so": {
+        "muc_nuoc": 41.1
+      },
+      "tieu_de": "Quan hệ Z~F~V lòng hồ",
+      "chu_thich": "",
+      "thoi_luong_s": 15
+    },
+    {
+      "id": "c05",
+      "man": "mophonglu",
+      "tham_so": {
+        "tran_lu": "p1",
+        "tu_chay": true
+      },
+      "tieu_de": "Mô phỏng lũ — Lũ thiết kế P=1%",
+      "chu_thich": "",
+      "thoi_luong_s": 15
+    },
+    {
+      "id": "c06",
+      "man": "dulieu",
+      "tham_so": {},
+      "tieu_de": "Dữ liệu & độ tin cậy",
+      "chu_thich": "",
+      "thoi_luong_s": 12
+    }
+  ]
+}

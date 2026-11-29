@@ -1,0 +1,455 @@
+{
+  "_ghi_chu": "D9: trường cao_trinh_tran (45,30) là cao trình giới hạn giữ nước khi loang, KHÔNG phải ngưỡng tràn (41,10). Mọi siêu dữ liệu lấy nguyên văn từ core.slim.json → terrains[].",
+  "bo": [
+    {
+      "id": "2023",
+      "ten": "Địa hình năm 2023",
+      "crs": "VN-2000 / TM-3 107°45′ (EPSG:5899)",
+      "nx": 1545,
+      "ny": 1493,
+      "dx": 2,
+      "E0": 530023,
+      "N0": 1780023,
+      "z": {
+        "duong_dan": "./data/terrain/2023/z.bin.gz",
+        "sha256": "62538d2b79f984e4a0cf24a87b94728897a1fe61407e7e78335182cad46a788b",
+        "bytes": 1375028
+      },
+      "src": {
+        "duong_dan": "./data/terrain/2023/src.bin.gz",
+        "sha256": "2e3c4f0ad1a9e34e64b5724ee256f855803f30aa37c559ae2da8f35cf829095d",
+        "bytes": 75851
+      },
+      "ho": {
+        "duong_dan": "./data/terrain/2023/ho.bin.gz",
+        "sha256": "9d80b3a683881c63d87ac953cd3125ec4cd2657a61663750f0901c57f2228242",
+        "bytes": 13801
+      },
+      "rgb": {
+        "duong_dan": "./data/terrain/2023/rgb.jpg",
+        "sha256": "7b2cb85ab7e2474ae92518afcddc90d6538532d95b8ee5dba72bbebfe9b80025",
+        "bytes": 536061
+      },
+      "wl_bay": 37.46,
+      "zmin": 18.05,
+      "zmax": 259.01,
+      "cao_trinh_tran": 45.3,
+      "dz": 0.7,
+      "bounds": [
+        [
+          16.067183288115185,
+          108.03242702811758
+        ],
+        [
+          16.094210101637522,
+          108.06135077982997
+        ]
+      ],
+      "nguon": [
+        {
+          "k": "Trên cạn",
+          "f": "Boc_dia_hinh_da_nan.las",
+          "ghi": "317,2 triệu điểm có màu RGB, gộp trung bình theo ô 2 m"
+        },
+        {
+          "k": "Dưới nước",
+          "f": "Bathy-HoHoaTrung.las",
+          "ghi": "17,2 triệu điểm đo sâu, gộp trung bình theo ô 2 m"
+        },
+        {
+          "k": "Ghép",
+          "f": "",
+          "ghi": "Ô có cả hai: dùng số trên cạn, trừ ô trên cạn chỉ là mặt nước lúc bay hoặc nhiễu (lệch đáy > 1 m) thì dùng đo sâu. Khe hở kín được nội suy. Cao độ đã cộng +0,70 m so với file gốc để về hệ cao độ thuyết minh."
+        }
+      ],
+      "nhom": "toan_ho",
+      "map": {
+        "anh": {
+          "duong_dan": "./data/terrain/2023/map-anh.webp",
+          "sha256": "0443f0a887de93e216089f0235120d05bf141f611a1f4432d44bf75d1faf7e90",
+          "bytes": 300170
+        },
+        "cao": {
+          "duong_dan": "./data/terrain/2023/map-cao.webp",
+          "sha256": "ed6a001b5473676808e4c677c2599ece48b46c15daf04a5d0702e37486cbfb4d",
+          "bytes": 260458
+        },
+        "bounds": [
+          [
+            16.067174943451626,
+            108.03242809059306
+          ],
+          [
+            16.09420930149864,
+            108.06135362115224
+          ]
+        ],
+        "ghi": "Ảnh nắn từ VN-2000 / TM-3 107°45′ sang WGS84 bằng 7 tham số Bộ TN&MT, lưới 2 m"
+      }
+    },
+    {
+      "id": "2025",
+      "ten": "Địa hình năm 2025",
+      "crs": "VN-2000 / TM-3 107°45′ (EPSG:5899)",
+      "nx": 1006,
+      "ny": 577,
+      "dx": 2,
+      "E0": 531221,
+      "N0": 1779293,
+      "z": {
+        "duong_dan": "./data/terrain/2025/z.bin.gz",
+        "sha256": "c5f6f3d5934848a17791754ee8d878282989d10c849619a2c6512848278f8929",
+        "bytes": 408750
+      },
+      "src": {
+        "duong_dan": "./data/terrain/2025/src.bin.gz",
+        "sha256": "6173a0331206ebfe5a04ec7b4320aff370b4b426b122bf9200c85709baa55bbe",
+        "bytes": 9497
+      },
+      "ho": {
+        "duong_dan": "./data/terrain/2025/ho.bin.gz",
+        "sha256": "72b98769ad89ecbfb0ae0b3a5b88ebd2e4dff76b13507791b5d217641d12359a",
+        "bytes": 2921
+      },
+      "rgb": {
+        "duong_dan": "./data/terrain/2025/rgb.jpg",
+        "sha256": "41e3a533e81f9cc6b8de5e681bbad400afe973da7edfe6550f4c578b4cc2bd9a",
+        "bytes": 110743
+      },
+      "wl_bay": 38.97,
+      "zmin": 14.37,
+      "zmax": 110.44,
+      "cao_trinh_tran": 45.3,
+      "dz": 0.7,
+      "bounds": [
+        [
+          16.077141055071014,
+          108.04364007234814
+        ],
+        [
+          16.08759690325307,
+          108.06246248778689
+        ]
+      ],
+      "nguon": [
+        {
+          "k": "Trên cạn",
+          "f": "Point cloud 2025 HT.las",
+          "ghi": "UAV năm 2025, 117,4 triệu điểm có màu RGB, gộp trung bình theo ô 2 m; bỏ 6.014 điểm nhiễu ngoài khoảng +12…+140 m. Vùng bay phủ nửa phía Bắc hồ (khu đập, tràn)."
+        },
+        {
+          "k": "Dưới nước",
+          "f": "Bathy-HoHoaTrung.las",
+          "ghi": "17,2 triệu điểm đo sâu (bộ đo sâu hiện có), gộp trung bình theo ô 2 m"
+        },
+        {
+          "k": "Ghép",
+          "f": "",
+          "ghi": "Như năm 2023 và 2026 (đã cộng +0,70 m về hệ cao độ thuyết minh). So với năm 2026 trên vùng phẳng ổn định chênh trung vị −0,11 m – cùng hệ cao độ."
+        }
+      ],
+      "nhom": "toan_ho",
+      "map": null
+    },
+    {
+      "id": "2026",
+      "ten": "Địa hình năm 2026",
+      "crs": "VN-2000 / TM-3 107°45′ (EPSG:5899)",
+      "nx": 1036,
+      "ny": 1098,
+      "dx": 2,
+      "E0": 531083,
+      "N0": 1779343,
+      "z": {
+        "duong_dan": "./data/terrain/2026/z.bin.gz",
+        "sha256": "3ece0c340dda76987f373004498dfe589980366e2f321e496a77ead4f0990058",
+        "bytes": 732560
+      },
+      "src": {
+        "duong_dan": "./data/terrain/2026/src.bin.gz",
+        "sha256": "e81639aaa6f551a79edac1bb85d981832b77b0ace76ed4f34e326416c1e07240",
+        "bytes": 17006
+      },
+      "ho": {
+        "duong_dan": "./data/terrain/2026/ho.bin.gz",
+        "sha256": "96ed4c04bcc40c15f25f939cc4109e70415ad8a9be30d64eb3b079a43a24046f",
+        "bytes": 7297
+      },
+      "rgb": {
+        "duong_dan": "./data/terrain/2026/rgb.jpg",
+        "sha256": "91bbda0c7f9b2e5609d45a5540a5451e7640aed93f6262b0b3ffa684a125133a",
+        "bytes": 223384
+      },
+      "wl_bay": 37.15,
+      "zmin": 17.27,
+      "zmax": 127.84,
+      "cao_trinh_tran": 45.3,
+      "dz": 0.7,
+      "bounds": [
+        [
+          16.068176861480186,
+          108.04233661435642
+        ],
+        [
+          16.088050600198752,
+          108.06173408461154
+        ]
+      ],
+      "nguon": [
+        {
+          "k": "Trên cạn",
+          "f": "Point_Cloud_FullHT.las",
+          "ghi": "UAV bay 31/10/2026, 222,7 triệu điểm có màu RGB (Agisoft, 10 điểm khống chế HT1–HT10, RMSE 3 mm), gộp trung bình theo ô 2 m; bỏ 11.311 điểm nhiễu ngoài khoảng +12…+140 m"
+        },
+        {
+          "k": "Dưới nước",
+          "f": "Bathy-HoHoaTrung.las",
+          "ghi": "17,2 triệu điểm đo sâu (bộ đo sâu hiện có), gộp trung bình theo ô 2 m"
+        },
+        {
+          "k": "Ghép",
+          "f": "",
+          "ghi": "Như năm 2023 (đã cộng +0,70 m về hệ cao độ thuyết minh); thêm: ô trong lòng hồ có dưới 40 điểm UAV (nhiễu trên mặt nước) dùng đo sâu. So với năm 2023 trên vùng phẳng ổn định chênh trung vị +0,05 m – cùng hệ cao độ."
+        }
+      ],
+      "nhom": "toan_ho",
+      "map": null
+    },
+    {
+      "id": "dap2026",
+      "ten": "Đập đất năm 2026",
+      "crs": "VN-2000 / TM-3 107°45′ (EPSG:5899)",
+      "nx": 598,
+      "ny": 2052,
+      "dx": 0.5,
+      "E0": 532738.25,
+      "N0": 1779093.75,
+      "z": {
+        "duong_dan": "./data/terrain/dap2026/z.bin.gz",
+        "sha256": "31606e809f849d6b4616d797173caa545777496027684a31dce4019fa92314ed",
+        "bytes": 605613
+      },
+      "src": {
+        "duong_dan": "./data/terrain/dap2026/src.bin.gz",
+        "sha256": "10fc45038a681acf4f36864109868dc6ed11fcb1a6cb160c0d2d67186e498a91",
+        "bytes": 20083
+      },
+      "ho": {
+        "duong_dan": "./data/terrain/dap2026/ho.bin.gz",
+        "sha256": "b0810f041fe5861d82125af32976117803e8654934af996dc6fe5d0bf209484c",
+        "bytes": 4247
+      },
+      "rgb": {
+        "duong_dan": "./data/terrain/dap2026/rgb.jpg",
+        "sha256": "b5297511cf8f60d8d37e9e49db25040b7a20e067e40e5eb60c45f847fc1d1aba",
+        "bytes": 262139
+      },
+      "wl_bay": null,
+      "zmin": 23.11,
+      "zmax": 71.8,
+      "cao_trinh_tran": 45.3,
+      "dz": 0.7,
+      "bounds": [
+        [
+          16.076495188968916,
+          108.05783055566702
+        ],
+        [
+          16.085767107193906,
+          108.06063470446279
+        ]
+      ],
+      "nguon": [
+        {
+          "k": "Thân đập",
+          "f": "Point Cloud 50m.las",
+          "ghi": "UAV bay 54 m (GSD 1,5 cm, Agisoft, 3 điểm khống chế, sai số 4,3 cm), 66,2 triệu điểm có màu RGB, gộp trung bình theo ô 0,5 m; bỏ 1,71 triệu điểm nhiễu ngoài khoảng +15…+80 m (chủ yếu trên mặt nước)"
+        },
+        {
+          "k": "Nắn cao độ",
+          "f": "",
+          "ghi": "Mô hình bay 50 m chỉ có 3 điểm khống chế gần thẳng hàng dọc đập nên bị nghiêng ngang qua thân đập (mái thượng lưu cao hơn 3–4 m, chân hạ lưu thấp hơn 6–10 m so với Địa hình năm 2026). Đã nắn bằng mặt hiệu chỉnh bậc 2 khớp theo Địa hình năm 2026 (10 điểm khống chế); sau nắn chênh trung vị +0.27 m, sai lệch trung vị tuyệt đối 0.38 m."
+        },
+        {
+          "k": "Phạm vi",
+          "f": "",
+          "ghi": "Hiển thị đúng vùng phủ của point cloud, không ghép đo sâu; chỉ lấp lỗ trống nhỏ (< 100 m²) bên trong và bỏ điểm nhiễu lác đác trên mặt nước. Ranh lòng hồ (để giữ nước) lấy theo Địa hình năm 2026. Cao độ đã cộng +0,70 m về hệ cao độ thuyết minh."
+        }
+      ],
+      "nhom": "dap",
+      "map": null
+    }
+  ],
+  "mac_dinh": "2026",
+  "thang_mau": {
+    "HY_cao_do": [
+      [
+        -1000000000,
+        [
+          70,
+          92,
+          96
+        ]
+      ],
+      [
+        22,
+        [
+          84,
+          104,
+          98
+        ]
+      ],
+      [
+        30,
+        [
+          64,
+          140,
+          80
+        ]
+      ],
+      [
+        40,
+        [
+          120,
+          176,
+          92
+        ]
+      ],
+      [
+        55,
+        [
+          200,
+          206,
+          118
+        ]
+      ],
+      [
+        70,
+        [
+          214,
+          170,
+          96
+        ]
+      ],
+      [
+        90,
+        [
+          170,
+          116,
+          74
+        ]
+      ],
+      [
+        115,
+        [
+          150,
+          140,
+          130
+        ]
+      ],
+      [
+        150,
+        [
+          236,
+          234,
+          230
+        ]
+      ],
+      [
+        1000000000,
+        [
+          250,
+          250,
+          250
+        ]
+      ]
+    ],
+    "WS_do_sau_nuoc": [
+      [
+        0,
+        [
+          150,
+          215,
+          215,
+          120
+        ]
+      ],
+      [
+        2,
+        [
+          95,
+          185,
+          205,
+          160
+        ]
+      ],
+      [
+        5,
+        [
+          50,
+          145,
+          190,
+          190
+        ]
+      ],
+      [
+        10,
+        [
+          25,
+          95,
+          160,
+          215
+        ]
+      ],
+      [
+        15,
+        [
+          14,
+          62,
+          125,
+          232
+        ]
+      ],
+      [
+        20,
+        [
+          8,
+          38,
+          92,
+          242
+        ]
+      ]
+    ],
+    "hillshade": {
+      "azimuth_deg": 315,
+      "altitude_deg": 45
+    },
+    "contour_major_every": "5 × bước đồng mức"
+  },
+  "thanh_truot": {
+    "min": 0,
+    "max": 60,
+    "step": 0.05
+  },
+  "mau_tuyen_mat_cat": {
+    "2023": "#8e44ad",
+    "2025": "#e67e22",
+    "2026": "#c0392b",
+    "dap2026": "#1f6feb",
+    "dang_xem": "#2f7d32"
+  },
+  "nhan": {
+    "cao_trinh_tran": "Giới hạn giữ nước khi loang",
+    "muc_nuoc_ho": "Mực nước hồ",
+    "dien_tich": "Diện tích mặt hồ F",
+    "dung_tich": "Dung tích W",
+    "anh_mau": "Ảnh màu",
+    "cao_do": "Cao độ",
+    "dong_muc": "Đường đồng mức",
+    "phong_dai_dung": "Phóng đại đứng",
+    "do_chi_tiet_luoi": "Độ chi tiết lưới",
+    "mat_cat_dia_hinh": "Mặt cắt địa hình",
+    "diem_chon": "Điểm chọn",
+    "nguon_du_lieu": "Nguồn dữ liệu"
+  }
+}

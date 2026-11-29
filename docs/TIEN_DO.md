@@ -8,7 +8,7 @@
 | # | Giai đoạn | Trạng thái | Ngày | Ghi chú |
 |---|---|---|---|---|
 | 0 | Khảo sát và xác nhận | ✅ Xong | 2026-11-29 | Tách + kiểm `reference/` 43 file; chụp 8 màn × 2 chủ đề (32 ảnh); kiểm 30+ con số của tài liệu phân tích; D1–D11 đã chốt trong `QUYET_DINH.md`; commit khởi tạo. |
-| 1 | Khung dự án, hệ thiết kế, nội dung | 🔄 Lập kế hoạch | — | Vite + React + TS strict, Tailwind v4, Radix, zod, `shared/`, `tools/seed-content.mjs`, tokens + `/#/_ds`, khung ứng dụng, `npm run shots`. **Chờ chủ dự án duyệt kế hoạch.** |
+| 1 | Khung dự án, hệ thiết kế, nội dung | ✅ Xong | 2026-11-29 | Vite 8 + React 19 + TS 6 strict, Tailwind v4, Radix, zod, react-router 8 (HashRouter); `shared/` 14 schema; `tools/seed-content.mjs` tất định + 46 test đối chiếu; token 2 chủ đề + máy chiếu; 128 cặp màu đạt AA; khung sidebar/top bar/ngăn kéo/404/`_ds`; 145 ảnh ma trận; 18 e2e. |
 | 2 | Lõi tính toán (engine) + golden | ⏳ Chưa bắt đầu | — | Port nguyên văn phép tính sang `src/engine/`, Web Worker, test golden so `reference/golden/golden-values.json`. |
 | 3 | Trang Giới thiệu | ⏳ Chưa bắt đầu | — | — |
 | 4 | Điều tiết hồ + Mô phỏng lũ | ⏳ Chưa bắt đầu | — | Chờ D1, D2, D4, D5, D6. |
@@ -94,6 +94,29 @@ Xem mục c phía trên: §3.3 ánh sáng (TOD không đổi đèn), §3.2 vị 
 
 ### h) Commit
 `chore: khởi tạo dự án, tách dữ liệu gốc`.
+
+## Giai đoạn 1 — chi tiết (2026-11-29)
+
+### Chốt kỹ thuật (theo duyệt của chủ dự án)
+- **TypeScript 6.0.3** (không phải 7.0.2) vì `typescript-eslint@8.74` chỉ hỗ trợ `<6.1.0` — giữ được lint có kiểm kiểu.
+- **Chuyển hướng hash cũ**: `#gioithieu` → `#/gioithieu`, bí danh `#congtrinh` → `#/antoan`, `#dieuhanh` → `#/mucnuoc`.
+- **Font tự host** cả 3 họ; build phát sinh **16 file subset `vietnamese`** (đủ dấu) — đã kiểm trong `dist/assets`.
+
+### Đã làm
+- **Cấu hình**: `package.json` (đúng lệnh CLAUDE.md §13, lệnh chưa có chức năng in "chưa triển khai" và thoát 0), `vite.config.ts` (base `./`, plugin nội bộ `ht-content` phục vụ `/content` khi dev + chép vào `dist/content` khi build, `manualChunks` tách three/leaflet/radix/icons/motion), `tsconfig.*` (strict + `noUncheckedIndexedAccess`), `eslint.config.js`, `.prettierrc.json`, `playwright.config.ts`, `vitest.config.ts`.
+- **`shared/`**: 14 file schema zod + kiểu (primitives, site, ui, cao-trinh, gioi-thieu, dieu-tiet, muc-nuoc, mo-phong-lu, dia-hinh, cong-trinh-3d, webgis, du-lieu, so-mau-thuan, ha-du, trinh-chieu). `cao-trinh.json` có `ghi_de` theo module kèm mã xung đột (D1 ở biểu đồ mực nước = 43,26; D10 ở BIM).
+- **`tools/seed-content.mjs`**: `reference/` → `content/` (14 tệp) + `public/data/` (27 tệp, ~6,5 MB). Chép nhị phân **nguyên byte**, sha256 khớp `reference/manifest.json`; tính tất định (có `--check`). Đổi tên file cho dễ đọc: `terrain/2023/z.bin.gz`, `bim/b64.bin.gz`…
+- **Test**: 78 unit xanh — `seed.test.ts` (46: GTI, text, REF, LV, LIST, REP, Z~F~V, flData, mcData, mnData, siêu dữ liệu địa hình/BIM, sha256, tất định), `format.test.ts` (16: `vn/sgn/nhomNghin/toaDoVN2000/gioPhut`, gồm ca `toFixed` "lạ" của số thực nhị phân — giữ đúng bản gốc), `content-schema.test.ts` (16).
+- **Hệ thiết kế**: `tokens.css` (sáng "Bản vẽ"/tối "Hồ sâu"/máy chiếu, màu ngữ nghĩa cao trình), `fonts.css`, `app.css`, `tailwind.css`; trang `/#/_ds` (chỉ dev) có bảng màu, thang chữ, **chuỗi dấu "Ầ Ẫ Ậ Ẳ Ặ … ₫ ³ ² ⁶" ở 4 độ đậm × 3 họ**, nút/ô nhập/thanh trượt/tab/tooltip/bảng khung tên. `npm run check:contrast` → **128/128 cặp đạt AA** ở 4 chế độ.
+- **Khung ứng dụng**: `main.tsx` (nạp content, màn lỗi rõ ràng, router, chuyển hash cũ), `layout.tsx` (bỏ qua tới nội dung chính, focus khi đổi màn), `sidebar.tsx` (nhóm + mục con, nhớ mục con cuối, ngăn kéo < 1024 px, Esc/khoá cuộn), `topbar.tsx` (tên trang, tên hồ, chuyển nhanh nhóm, sáng/tối, toàn màn hình, nút Trình chiếu đang tắt), `cho.tsx`, `not-found.tsx`; chống chớp chủ đề bằng script đồng bộ trong `<head>`; store `theme`/`ui` (zustand); `useContent`/`useContentMany` không `setState` đồng bộ trong effect.
+- **Kiểm**: `npm run shots` → **145 ảnh** (9 màn × 8 khung × 2 chủ đề) vào `tests/visual/out/`, **không tràn ngang, không lỗi console**; e2e 18 xanh (mọi route, hash cũ, 404, chủ đề nhớ sau reload, ngăn kéo mobile, skip-link, axe không vi phạm nghiêm trọng).
+- **Lỗi tự phát hiện & sửa trong phiên**: tràn ngang top bar ở 360/390 px (thiếu `min-width:0`/`ellipsis`); "skip link" bị bỏ qua do focus `<main>` (StrictMode chạy effect 2 lần) → so sánh đường dẫn thay vì cờ; `@eslint/js` thiếu; `vite` chỉ nghe `localhost` (poll 127.0.0.1 thất bại); Playwright gọi `npm` khi PATH thiếu `node` → gọi thẳng `node node_modules/vite/bin/vite.js`; một lỗi thật trong `tools/extract-source.mjs` (`var i` khai hai lần).
+
+### Số liệu hiệu năng (giai đoạn 1)
+- JS khởi đầu **113,3 KB gzip** (`index-*.js` 364,87 KB thô) — dưới ngưỡng 250 KB của CLAUDE.md §8, dù chưa tách 3D/leaflet (chưa dùng). CSS 21 KB gzip.
+
+### Chưa làm (sang giai đoạn sau)
+- Nút "Trình chiếu" đang tắt (giai đoạn 9). Các màn khác đang là trang chờ.
 
 ---
 

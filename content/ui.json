@@ -1,0 +1,55 @@
+{
+  "chung": {
+    "dong": "Đóng",
+    "huy": "Hủy",
+    "dong_y": "Đồng ý",
+    "dong_lai": "Đóng lại",
+    "quay_lai": "Quay lại",
+    "xem_them": "Xem thêm",
+    "da_sao_chep": "Đã sao chép",
+    "sao_chep": "Sao chép",
+    "tai_xuong": "Tải xuống",
+    "in": "In",
+    "toan_man_hinh": "Toàn màn hình",
+    "thoat_toan_man_hinh": "Thoát toàn màn hình",
+    "sang": "Sáng",
+    "toi": "Tối",
+    "doi_chu_de": "Đổi giao diện sáng/tối",
+    "trinh_chieu": "Trình chiếu",
+    "mo_menu": "Mở menu",
+    "dong_menu": "Đóng menu"
+  },
+  "trang_thai": {
+    "dang_tai": "Đang tải…",
+    "dang_giai_nen_dia_hinh": "Đang giải nén địa hình…",
+    "dang_dung_luoi": "Đang dựng lưới…",
+    "dang_giai_nen_mo_hinh": "Đang giải nén mô hình…",
+    "dang_chuan_bi": "Đang chuẩn bị…",
+    "chua_co_du_lieu": "Chưa có dữ liệu",
+    "chua_co": "Chưa có",
+    "loi_tai": "Không tải được dữ liệu",
+    "loi_khong_xac_dinh": "Có lỗi không mong muốn",
+    "mat_mang": "Mất kết nối mạng",
+    "thu_lai": "Thử lại",
+    "thieu_webgl": "Trình duyệt không hỗ trợ WebGL — cảnh 3D không hiển thị được.",
+    "thieu_giai_nen": "Trình duyệt không hỗ trợ giải nén dữ liệu — vui lòng cập nhật trình duyệt."
+  },
+  "trang_chua_lam": {
+    "tieu_de": "Màn này đang được xây dựng",
+    "mo_ta": "Nội dung sẽ hiện ở giai đoạn tiếp theo của dự án."
+  },
+  "trang_404": {
+    "tieu_de": "Không tìm thấy trang",
+    "mo_ta": "Đường dẫn không tồn tại. Hãy chọn một mục trong menu."
+  },
+  "phim_tat": {
+    "tieu_de": "Phím tắt",
+    "dong": "Đóng bảng phím tắt"
+  },
+  "a11y": {
+    "bo_qua_noi_dung": "Bỏ qua tới nội dung chính",
+    "dang_o_trang": "Đang ở",
+    "bieu_do_thay_the": "Bảng số liệu thay thế cho biểu đồ",
+    "canh_3d_mo_ta": "Cảnh 3D"
+  }
+}

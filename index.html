@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Bản sao số song sinh hồ chứa nước Hòa Trung — HT-HydroTwin" />
+    <meta name="color-scheme" content="light dark" />
+    <title>HT-HydroTwin · Bản sao số song sinh hồ Hòa Trung</title>
+    <!--
+      Không chớp chủ đề khi tải: đặt data-theme + data-projector TRƯỚC khi trình duyệt vẽ.
+      Chạy đồng bộ trong <head>, không đợi bundle. Đọc lựa chọn đã lưu; nếu chưa có thì theo hệ thống.
+    -->
+    <script>
+      (function () {
+        try {
+          var r = document.documentElement;
+          var saved = localStorage.getItem('ht-theme');
+          var theme =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          r.setAttribute('data-theme', theme);
+          if (localStorage.getItem('ht-projector') === '1') r.setAttribute('data-projector', '1');
+          if (localStorage.getItem('ht-reduce-motion') === '1') r.setAttribute('data-reduce-motion', '1');
+          r.style.backgroundColor = theme === 'dark' ? '#051427' : '#eef3f6';
+        } catch (e) {
+          /* localStorage bị chặn: vẫn chạy với chủ đề mặc định của CSS */
+        }
+      })();
+    </script>
+    <link rel="icon" type="image/png" href="./data/logo-tlu.png" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Trang này cần JavaScript để hiển thị bản sao số song sinh hồ Hòa Trung.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

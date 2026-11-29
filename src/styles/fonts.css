@@ -1,0 +1,26 @@
+/**
+ * fonts.css — nạp font tự host qua @fontsource (không gọi CDN, CLAUDE.md §3/§7).
+ *
+ * Ba họ:
+ *  - Be Vietnam Pro: giao diện và nội dung (thiết kế cho tiếng Việt).
+ *  - Barlow Semi Condensed: tiêu đề lớn, con số lớn (chữ kỹ thuật, tiết kiệm bề ngang).
+ *  - JetBrains Mono: ô đọc tọa độ X/Y/Z.
+ *
+ * Chỉ nạp các độ đậm dùng thật để giữ nhẹ bản build. Trang thử `#/_ds` hiển thị chuỗi dấu
+ * tiếng Việt ở mọi độ đậm đã nạp để kiểm glyph trước khi chốt.
+ */
+
+/* Be Vietnam Pro — 400/500/600/700 */
+@import '@fontsource/be-vietnam-pro/400.css';
+@import '@fontsource/be-vietnam-pro/500.css';
+@import '@fontsource/be-vietnam-pro/600.css';
+@import '@fontsource/be-vietnam-pro/700.css';
+
+/* Barlow Semi Condensed — 500/600/700 */
+@import '@fontsource/barlow-semi-condensed/500.css';
+@import '@fontsource/barlow-semi-condensed/600.css';
+@import '@fontsource/barlow-semi-condensed/700.css';
+
+/* JetBrains Mono — 400/500 */
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';

@@ -252,7 +252,7 @@ if (!flag('--no-golden')) {
     const b = rd(TR.z), S = rd(TR.src), HB = TR.ho ? rd(TR.ho) : null;
     var nx = TR.nx, ny = TR.ny, N = nx * ny, Z = new Float32Array(N);
     for (var r = 0; r < ny; r++) { var acc = 0; for (var c = 0; c < nx; c++) { var i = r * nx + c, d = b[i] | (b[N + i] << 8); if (d > 32767) d -= 65536; acc = (acc + d) & 65535; Z[i] = acc ? (acc - 1) / 100 + 10 : NaN; } }
-    var HO = new Uint8Array(N); for (var i = 0; i < N; i++) HO[i] = HB ? (HB[i >> 3] >> (7 - (i & 7))) & 1 : 1;
+    var HO = new Uint8Array(N); for (i = 0; i < N; i++) HO[i] = HB ? (HB[i >> 3] >> (7 - (i & 7))) & 1 : 1;
     let valid = 0, zmin = Infinity, zmax = -Infinity, sum = 0; const srcCount = { 0: 0, 1: 0, 2: 0, 255: 0, other: 0 }; /* 0 UAV trên cạn · 1 đo sâu · 2 nội suy · 255 không có số liệu */ let lake = 0;
     for (let i2 = 0; i2 < N; i2++) { const z = Z[i2]; if (z === z) { valid++; if (z < zmin) zmin = z; if (z > zmax) zmax = z; sum += z; } const s = S[i2]; if (s in srcCount) srcCount[s]++; else srcCount.other++; if (HO[i2]) lake++; }
     var seed = -1; for (i = 0; i < N; i++) if (S[i] === 1 && (seed < 0 || Z[i] < Z[seed])) seed = i; var noB = seed < 0; if (noB) for (i = 0; i < N; i++) if (HO[i] && Z[i] === Z[i] && (seed < 0 || Z[i] < Z[seed])) seed = i;
