@@ -1,0 +1,28 @@
+# phụ thuộc
+node_modules/
+
+# đầu ra build
+dist/
+release/
+tests/visual/out/
+playwright-report/
+test-results/
+coverage/
+
+# bí mật & dữ liệu cục bộ
+.env
+.env.*
+!.env.example
+server/*.db
+server/*.db-journal
+server/*.db-wal
+server/*.db-shm
+server/uploads/
+
+# nhật ký / rác
+*.log
+.DS_Store
+Thumbs.db
+.vscode/*.local.json
+
+# LƯU Ý: reference/ được commit (không bỏ qua) — đó là nguồn đối chiếu đã khoá.

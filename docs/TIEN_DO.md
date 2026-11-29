@@ -1,0 +1,121 @@
+# TIẾN ĐỘ — HT-HydroTwin
+
+> Claude Code cập nhật file này sau mỗi phiên (CLAUDE.md §12). Mỗi phiên làm **một giai đoạn** trong `PROMPTS.md`.
+> Cột "Quyết định cần" chỉ mở khi có mục cần chủ dự án trả lời; xem `docs/QUYET_DINH.md`.
+
+## Trạng thái tổng
+
+| # | Giai đoạn | Trạng thái | Ngày | Ghi chú |
+|---|---|---|---|---|
+| 0 | Khảo sát và xác nhận | ✅ Xong | 2026-11-29 | Tách + kiểm `reference/` 43 file; chụp 8 màn × 2 chủ đề (32 ảnh); kiểm 30+ con số của tài liệu phân tích; D1–D11 đã chốt trong `QUYET_DINH.md`; commit khởi tạo. |
+| 1 | Khung dự án, hệ thiết kế, nội dung | 🔄 Lập kế hoạch | — | Vite + React + TS strict, Tailwind v4, Radix, zod, `shared/`, `tools/seed-content.mjs`, tokens + `/#/_ds`, khung ứng dụng, `npm run shots`. **Chờ chủ dự án duyệt kế hoạch.** |
+| 2 | Lõi tính toán (engine) + golden | ⏳ Chưa bắt đầu | — | Port nguyên văn phép tính sang `src/engine/`, Web Worker, test golden so `reference/golden/golden-values.json`. |
+| 3 | Trang Giới thiệu | ⏳ Chưa bắt đầu | — | — |
+| 4 | Điều tiết hồ + Mô phỏng lũ | ⏳ Chưa bắt đầu | — | Chờ D1, D2, D4, D5, D6. |
+| 5 | Địa hình 3D | ⏳ Chưa bắt đầu | — | Chờ D9. |
+| 6 | Công trình 3D (BIM) | ⏳ Chưa bắt đầu | — | Chờ D2, D10. |
+| 7 | WebGIS + 3D kèm bản đồ | ⏳ Chưa bắt đầu | — | — |
+| 8 | Dữ liệu, Sổ mâu thuẫn, Hạ du, thước mực nước | ⏳ Chưa bắt đầu | — | Chờ D7, D8, D11. |
+| 9 | Trình chiếu, 360°, xuất ảnh/video | ⏳ Chưa bắt đầu | — | — |
+| 10 | Backend + trang quản trị | ⏳ Chưa bắt đầu | — | Chờ câu hỏi triển khai. |
+| 11 | Offline 1 file, hiệu năng, bàn giao | ⏳ Chưa bắt đầu | — | Chờ câu hỏi máy trình chiếu. |
+
+Chú thích: ✅ xong · 🔄 đang làm · ⏸ tạm dừng chờ quyết định · ⏳ chưa bắt đầu · ❌ lỗi/tắc
+
+---
+
+## Giai đoạn 0 — chi tiết (2026-11-29)
+
+### a) Kho mã nguồn
+- `git init` (nhánh `master`, chưa có commit trước phiên này). Cấu hình `core.autocrlf=false`.
+- `.gitignore`: bỏ qua `node_modules/`, `dist/`, `release/`, `tests/visual/out/`, `playwright-report/`, `test-results/`, `coverage/`, `.env*`, `server/*.db*`, `server/uploads/`, log, rác hệ điều hành. **`reference/` KHÔNG bị bỏ qua** (giữ làm nguồn đối chiếu đã khoá).
+- `.gitattributes`: `* text=auto eol=lf`; `*.ps1/*.bat/*.cmd` → CRLF; `*.gz *.jpg *.webp *.png *.ico *.woff* *.ttf *.otf *.zip` → `binary`; **`HoaTrung-Twin_DiaHinh_mucnuoc.html` → `binary -text -diff`** (bất biến, mọi thay đổi 1 byte cũng lộ).
+
+### b) Tách và kiểm dữ liệu gốc
+```
+node tools/extract-source.mjs --force
+  Nguồn: ...\HoaTrung-Twin_DiaHinh_mucnuoc.html (9.46 MB, 7020 dòng)
+  Lõi dữ liệu: tách 21 trường base64, dựng lại khớp 100%.
+  Đã ghi data/hardcoded-constants.json
+  Đã ghi golden/golden-values.json
+  Xong: 43 file trong reference
+
+node tools/verify-reference.mjs
+  reference/ hợp lệ: 43 file khớp sha256, file gốc nguyên vẹn.
+```
+File gốc: `9 918 044 byte`, sha256 `0fd8f0537f3ef603a9d06e41c8a657ab15c41e81f2e4bb203cb6dd3ae1691e56`, 7 020 dòng — khớp tài liệu phân tích.
+
+### c) Kiểm chứng tài liệu phân tích (mẫu >15 con số, mọi mục đều đối chiếu trực tiếp nguồn)
+Đã kiểm và **khớp**: hash/byte/dòng file gốc; 7 020 dòng; Three.js `REVISION "160"`; Leaflet `1.9.4`; 21 trường base64; 4 bộ địa hình (nx×ny, dx, E0, N0, zmin/zmax, wl_bay, cao_trinh_tran 45,3, dz 0,70); BIM `nv` 693 495 đỉnh / 231 165 tam giác / 75 mesh / 1 172 cấu kiện / q 0,02 / C[532922, 1778467, 0]; `flow.m 0,387`, `B 40`, `nguong 41,10`, `z_nguong 41,005`, `mui_phun_goc 13`; wl_bay 37,46 / 38,97 / 37,15 / null; `mnData` 36 năm 12 326 ngày có số liệu, 823 ngày thiếu, năm thiếu nhiều 2017/2019/2020/2021/2025; `zfvData` z14 23 dòng (nhảy 43→45), z23 26 dòng (có 26,5 và 41,1); `flData` 5 trận × 24 điểm; golden flood z14 5 trận; golden terrain F/W tại các mức; golden `bimFlow`; D2/D3/D5/D6 (xem dưới); CSS `.note{display:none!important}` đúng; sidebar 216 px; top bar 48 px; `#mtDrawer`/`#cgModal` không có CSS trong `app.css`.
+
+**Ba chỗ tài liệu cần chỉnh** (reference/ là đúng; đã sửa trong `docs/PHAN_TICH_FILE_GOC.md`):
+1. **§3.3 Công trình 3D — ánh sáng.** Tài liệu ghi "Hemisphere + Directional theo `TOD`", thực tế **cảnh địa hình 3D** dùng `HemisphereLight(0xffffff,0x8a8f80,1.6)+DirectionalLight(0xffffff,1.4) tại (−1500,1200,2500)` và **cảnh BIM** dùng *cặp đèn cố định* `HemisphereLight(0xe6f0fa,0x6b5f4c,1.05)+DirectionalLight(0xfff4e2,1.45)`; `TOD` chỉ đặt **màu nền trời (CSS gradient)**, **không** đổi màu/độ sáng đèn. Ba trường `hs/hg/hi/sc/si/sp` của `TOD` là dữ liệu nhưng đoạn đang chạy **không đọc** chúng (đào ở nhánh chết).
+2. **§3.2 Địa hình 3D — vị trí camera.** Tài liệu ghi `pos(cx+0,37·DD, cy−1,1·DD, 40+0,72·DD)`; mã gốc là `cam.position.set(cx+0.37*DD, cy-1.1*DD, 40+0.72*DD)` — tức **cy−1,1·DD** (không phải "cy − 1").
+3. **§3.2 Mặt cắt địa hình** — `n = min(4000, ceil(L/(dx<1?dx:dx/2)))`: đúng như mã; giữ nguyên văn khi port.
+
+**Ghi chú kỹ thuật (không phải lỗi tài liệu):** `dz = 0,70` là trường trong dữ liệu; giá trị Z đã cộng sẵn 0,70 trong file `z.gz` — khi port chỉ cần áp công thức giải mã §2.2, **không cộng thêm** `dz`.
+
+### c.1) Đối chiếu số học D1–D6 (chạy lại bằng thuật toán gốc)
+- **D2** — `Q = m·B·√(2g)·H^1,5`, B = 40: m = **0,385** → H 2,16 = **216,55**; H 2,52 = **272,88** m³/s. m = **0,387** → **217,67**; **274,30** m³/s. Golden `bimFlow` @43,26 = 217,67, @43,62 = 274,30 ⇒ **0,385 mới khớp hồ sơ 216,5 / 273,1**; ghi chú của 0,387 ("hiệu chỉnh khớp 216,5 và 273,1") **không đúng**. Tài liệu phân tích đúng.
+- **D3** — z14@41,10 V = **11,0078** ≈ "11,01" (Wtb); z23@41,10 V = **10,1827**; z14@26,50 V = **0,3406** ≈ "0,34" (Wc); z23@26,50 V = **0,2592** ≈ "0,26" (hiện trạng); loang DEM2023@41,10 W = **10,6046**; DEM2026 = **10,5208**. Tài liệu đúng.
+- **D5** — z14: P1 Zmax 43,266 / Qout 217,4 (TK 43,26 / 216,5); P02 43,627 / 274,0 (TK 43,62 / 273,1); PMF 44,989 / 523,1 (TK 44,87 / 499,8). z23 P1: 43,406 / 238,9. Tài liệu đúng.
+- **D6** — 10 điểm nghi vấn; cao nhất toàn chuỗi **44,43 m năm 2010**, tại i = 0 (tức **01/01/2010**), cách đỉnh đập **0,27 m**. Tài liệu đúng.
+- **§2.4** — 12 326 ngày có số liệu, 823 ngày thiếu, 36 năm, năm thiếu: 2017/2019/2020/2021/2025. Tài liệu đúng.
+
+### d) Môi trường và ảnh mốc
+- **Node.js chưa có trong PATH của shell** ở phiên này; đã cài Node.js **LTS 26.13.1** (winget `OpenJS.NodeJS.LTS`) tại `C:\Program Files\nodejs\`. *Lưu ý:* `PROMPTS.md` nói Node 22 LTS; 26 là LTS mới nhất hiện có; dự án chỉ yêu cầu `>=20` nên đạt. Node không có trong PATH mặc định của Git Bash → lệnh Node phải gọi đường dẫn tuyệt đối.
+- `package.json` tối thiểu (chưa cài framework, chỉ `playwright` devDependency). Script: `verify:ref`, `extract:ref`, `shots:goc`.
+- `npx playwright install chromium` → Chromium headless-shell 159.0.8154.6.
+- `tools/shots-goc.mjs`: mở bản gốc bằng Chromium headless + SwiftShader (`--use-gl=swiftshader --use-angle=swiftshader --enable-unsafe-swiftshader`), 1920×1080, DPR 1, `vi-VN`, chặn mọi yêu cầu mạng ngoài (tile Esri/OSM) để ảnh tất định. Mỗi màn × chủ đề chụp **2 ảnh**: `<hash>-<sang|toi>.png` (khung nhìn) và `-full.png` (toàn trang). Lỗi console/pageerror/tải-tệp ghi vào `docs/anh-goc/_console-log.md` + `_console-log.json`. Có thêm cờ `--report-only` (dựng lại báo cáo từ JSON, không mở trình duyệt).
+- **Đã soát bằng mắt toàn bộ 32 ảnh** (8 màn × 2 chủ đề × khung nhìn/toàn trang), gồm Cổng hạ du và ảnh toàn trang; các vùng nghi ngờ được cắt-phóng to để kiểm glyph dấu tiếng Việt.
+
+### e) Kết quả chụp ảnh mốc
+32 ảnh PNG trong `docs/anh-goc/` (16 cặp khung-nhìn + toàn-trang), tổng ~15 MB.
+
+**Console bản gốc: 106 dòng = 102 "Failed to load resource: net::ERR_FAILED" (do script chặn tile Esri/OSM có chủ đích) + 4 cảnh báo hiệu năng WebGL của SwiftShader (`GPU stall due to ReadPixels`). `pageerror` = 0. Tệp `file:`/`data:` lỗi tải = 0.**
+
+⇒ Bản gốc **không ném lỗi JavaScript** ở mọi màn × mọi chủ đề. WebGIS có nhiều lỗi mạng nhất (37/màn, đúng vì kéo nhiều tile).
+
+Lỗi giao diện bản gốc ghi nhận khi soát ảnh (dùng làm danh sách phải tránh ở bản mới):
+1. **Cổng hạ du**: nội dung là một cột hẹp ~560 px căn giữa trang 1920 px, chân trang kết thúc giữa màn hình, phía dưới trống rất lớn.
+2. **"Hệ thống không làm" (màn Dữ liệu) hiện trống ruột** — đúng như phân tích (`.note{display:none!important}` ẩn nội dung).
+3. **WebGIS**: khung cảnh báo "Chưa tải được bản đồ nền" to, chữ ~12 px, chiếm chỗ trên bản đồ.
+4. **Giới thiệu**: nhãn thước mực nước không chồng nét (đã phóng to kiểm) nhưng cỡ ~11 px, các dải màu mảnh — khó đọc trên máy chiếu XGA.
+5. **3D**: tab kéo rộng/ẩn khung điều khiển mảnh, sát mép, dễ bấm nhầm.
+6. **Điều tiết hồ**: năm 2025 có số liệu đến 21/07, 163 ngày trống xám — đúng dữ liệu (không phải lỗi vẽ).
+7. Canvas ẩn của màn khác giữ kích thước mặc định 300×150 (không phải lỗi; chỉ là canvas chưa vẽ).
+
+### f) Kiểm chứng tài liệu phân tích — 3 chỗ phải chỉnh (đã sửa trong `PHAN_TICH_FILE_GOC.md`)
+Xem mục c phía trên: §3.3 ánh sáng (TOD không đổi đèn), §3.2 vị trí camera (`cy−1,1·DD`), §3.2 số điểm mặt cắt. Số liệu và thuật toán của tài liệu đều đúng.
+
+### g) Quyết định của chủ dự án
+- **D1–D11 đã chốt ngày 2026-11-29**, ghi đầy đủ (quyết định + hệ quả kỹ thuật) trong `docs/QUYET_DINH.md` mục A.
+- Còn **5 câu hỏi mở** (B1 triển khai, B2 bản đồ chênh cao, B3 máy trình chiếu, B4 sổ đo gốc cho D6, B5 tên địa danh mới) — **không chặn giai đoạn 1**, chỉ chặn giai đoạn 4/5/8/10/11. Xem `QUYET_DINH.md` mục B.
+
+### h) Commit
+`chore: khởi tạo dự án, tách dữ liệu gốc`.
+
+---
+
+## Ảnh mốc (docs/anh-goc/)
+
+| Màn | Hash | Sáng | Tối |
+|---|---|---|---|
+| Giới thiệu | `#gioithieu` | `gioithieu-sang.png`, `-full.png` | `gioithieu-toi.png`, `-full.png` |
+| WebGIS | `#webgis` | `webgis-sang.png`, `-full.png` | `webgis-toi.png`, `-full.png` |
+| Địa hình 3D | `#antoan` | `antoan-sang.png`, `-full.png` | `antoan-toi.png`, `-full.png` |
+| Công trình 3D | `#ct3d` | `ct3d-sang.png`, `-full.png` | `ct3d-toi.png`, `-full.png` |
+| Điều tiết hồ | `#mucnuoc` | `mucnuoc-sang.png`, `-full.png` | `mucnuoc-toi.png`, `-full.png` |
+| Mô phỏng lũ | `#mophonglu` | `mophonglu-sang.png`, `-full.png` | `mophonglu-toi.png`, `-full.png` |
+| Dữ liệu & độ tin cậy | `#dulieu` | `dulieu-sang.png`, `-full.png` | `dulieu-toi.png`, `-full.png` |
+| Cổng hạ du (ẩn) | `#hadu` | `hadu-sang.png`, `-full.png` | `hadu-toi.png`, `-full.png` |
+
+Chi tiết console + danh sách canvas từng ảnh: `docs/anh-goc/_console-log.md`.
+
+## Việc cần chủ dự án / rủi ro mở
+
+- [x] ~~Trả lời D1–D11~~ → đã chốt trong `QUYET_DINH.md` mục A (2026-11-29).
+- [ ] Trả lời B1–B5 (`QUYET_DINH.md` mục B) — **không chặn giai đoạn 1**; B3 (máy trình chiếu) cần trước giai đoạn 9.
+- [ ] Duyệt chỉnh tài liệu phân tích ở mục f (3 chỗ mô tả) — không đổi số liệu/thuật toán.
+- [ ] Xác nhận Node.js 26 LTS thay cho Node 22 trong `PROMPTS.md` (hoặc cài song song 22 nếu muốn khớp đúng câu chữ).
+- [ ] D6, D7, D8 còn cần dữ liệu/duyệt từ chủ dự án trước khi xuất bản màn liên quan (giai đoạn 4/8).

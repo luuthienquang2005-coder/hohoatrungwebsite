@@ -1,0 +1,37 @@
+# Chuẩn hoá xuống dòng: mã nguồn luôn LF khi ở trong kho
+* text=auto eol=lf
+
+# Mã nguồn & tài liệu
+*.ts     text eol=lf
+*.tsx    text eol=lf
+*.js     text eol=lf
+*.mjs    text eol=lf
+*.cjs    text eol=lf
+*.json   text eol=lf
+*.md     text eol=lf
+*.css    text eol=lf
+*.html   text eol=lf
+*.svg    text eol=lf
+*.yml    text eol=lf
+*.yaml   text eol=lf
+*.sh     text eol=lf
+*.ps1    text eol=crlf
+*.bat    text eol=crlf
+*.cmd    text eol=crlf
+*.csv    text eol=lf
+
+# Nhị phân: không chuyển đổi, không hiển thị diff văn bản
+*.gz     binary
+*.jpg    binary
+*.jpeg   binary
+*.webp   binary
+*.png    binary
+*.ico    binary
+*.woff   binary
+*.woff2  binary
+*.ttf    binary
+*.otf    binary
+*.zip    binary
+
+# FILE GỐC: bất biến — khoá dòng, khoá diff để mọi thay đổi 1 byte cũng lộ ra
+HoaTrung-Twin_DiaHinh_mucnuoc.html binary -text -diff

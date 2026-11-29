@@ -1,0 +1,2220 @@
+[
+ {
+  "hash": "gioithieu",
+  "ten": "Giới thiệu",
+  "theme": "sang",
+  "console": [
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   }
+  ],
+  "pageerror": [],
+  "netfail": [],
+  "note": "",
+  "info": {
+   "views": [
+    "v-gioithieu"
+   ],
+   "canvas": [
+    {
+     "id": "flQ",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "mnChart",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "stChart",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chFl",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chSec",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "gprof",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "cgCv",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    }
+   ],
+   "theme": null,
+   "title": "HT-HydroTwin · Bản sao số song sinh hồ Hòa Trung"
+  },
+  "seconds": 5
+ },
+ {
+  "hash": "webgis",
+  "ten": "WebGIS",
+  "theme": "sang",
+  "console": [
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14900/26218",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14899/26218",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14900/26217",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14900/26219",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14901/26218",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14899/26217",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14899/26219",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14901/26217",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14901/26219",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14898/26218",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14900/26216",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14900/26220",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14902/26218",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14898/26217",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14898/26219",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14899/26216",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14899/26220",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14901/26216",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14901/26220",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14902/26217",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14902/26219",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14898/26216",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14898/26220",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14902/26216",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14902/26220",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14900/26215",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14900/26221",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14899/26215",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14899/26221",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14901/26215",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14901/26221",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14898/26215",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14898/26221",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14902/26215",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14902/26221",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   }
+  ],
+  "pageerror": [],
+  "netfail": [],
+  "note": "",
+  "info": {
+   "views": [
+    "v-webgis"
+   ],
+   "canvas": [
+    {
+     "id": "flQ",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "mnChart",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "stChart",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chFl",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chSec",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "gprof",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "cgCv",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    }
+   ],
+   "theme": null,
+   "title": "HT-HydroTwin · Bản sao số song sinh hồ Hòa Trung"
+  },
+  "seconds": 7.4
+ },
+ {
+  "hash": "antoan",
+  "ten": "Địa hình 3D",
+  "theme": "sang",
+  "console": [
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "warning",
+    "text": "[.WebGL-0x66b40434d800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "location": {
+     "url": "file:///D:/website/HoaTrung-Twin_DiaHinh_mucnuoc.html#antoan",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "warning",
+    "text": "[.WebGL-0x66b40434d800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "location": {
+     "url": "file:///D:/website/HoaTrung-Twin_DiaHinh_mucnuoc.html#antoan",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "warning",
+    "text": "[.WebGL-0x66b40434d800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "location": {
+     "url": "file:///D:/website/HoaTrung-Twin_DiaHinh_mucnuoc.html#antoan",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "warning",
+    "text": "[.WebGL-0x66b40434d800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+    "location": {
+     "url": "file:///D:/website/HoaTrung-Twin_DiaHinh_mucnuoc.html#antoan",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   }
+  ],
+  "pageerror": [],
+  "netfail": [],
+  "note": "",
+  "info": {
+   "views": [
+    "v-antoan"
+   ],
+   "canvas": [
+    {
+     "id": "flQ",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "mnChart",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "stChart",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chFl",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "(không id)",
+     "w": 1326,
+     "h": 1002,
+     "kind": "khác"
+    },
+    {
+     "id": "cutCv",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chSec",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "gprof",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "cgCv",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    }
+   ],
+   "theme": null,
+   "title": "HT-HydroTwin · Bản sao số song sinh hồ Hòa Trung"
+  },
+  "seconds": 4.8
+ },
+ {
+  "hash": "ct3d",
+  "ten": "Công trình 3D",
+  "theme": "sang",
+  "console": [
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   }
+  ],
+  "pageerror": [],
+  "netfail": [],
+  "note": "",
+  "info": {
+   "views": [
+    "v-ct3d"
+   ],
+   "canvas": [
+    {
+     "id": "(không id)",
+     "w": 1326,
+     "h": 1002,
+     "kind": "khác"
+    },
+    {
+     "id": "bCutCv",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "bVcCv",
+     "w": 140,
+     "h": 140,
+     "kind": "2d"
+    },
+    {
+     "id": "flQ",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "mnChart",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "stChart",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chFl",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chSec",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "gprof",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "cgCv",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    }
+   ],
+   "theme": null,
+   "title": "HT-HydroTwin · Bản sao số song sinh hồ Hòa Trung"
+  },
+  "seconds": 5.6
+ },
+ {
+  "hash": "mucnuoc",
+  "ten": "Điều tiết hồ",
+  "theme": "sang",
+  "console": [
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   }
+  ],
+  "pageerror": [],
+  "netfail": [],
+  "note": "",
+  "info": {
+   "views": [
+    "v-mucnuoc"
+   ],
+   "canvas": [
+    {
+     "id": "flQ",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "mnChart",
+     "w": 1474,
+     "h": 520,
+     "kind": "2d"
+    },
+    {
+     "id": "stChart",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chFl",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chSec",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "gprof",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "cgCv",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    }
+   ],
+   "theme": null,
+   "title": "HT-HydroTwin · Bản sao số song sinh hồ Hòa Trung"
+  },
+  "seconds": 5.3
+ },
+ {
+  "hash": "mophonglu",
+  "ten": "Mô phỏng lũ",
+  "theme": "sang",
+  "console": [
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   }
+  ],
+  "pageerror": [],
+  "netfail": [],
+  "note": "",
+  "info": {
+   "views": [
+    "v-mophonglu"
+   ],
+   "canvas": [
+    {
+     "id": "flQ",
+     "w": 1474,
+     "h": 400,
+     "kind": "2d"
+    },
+    {
+     "id": "mnChart",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "stChart",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chFl",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chSec",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "gprof",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "cgCv",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    }
+   ],
+   "theme": null,
+   "title": "HT-HydroTwin · Bản sao số song sinh hồ Hòa Trung"
+  },
+  "seconds": 5.2
+ },
+ {
+  "hash": "dulieu",
+  "ten": "Dữ liệu & độ tin cậy",
+  "theme": "sang",
+  "console": [
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   }
+  ],
+  "pageerror": [],
+  "netfail": [],
+  "note": "",
+  "info": {
+   "views": [
+    "v-dulieu"
+   ],
+   "canvas": [
+    {
+     "id": "flQ",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "mnChart",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "stChart",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chFl",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chSec",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "gprof",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "cgCv",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    }
+   ],
+   "theme": null,
+   "title": "HT-HydroTwin · Bản sao số song sinh hồ Hòa Trung"
+  },
+  "seconds": 3.8
+ },
+ {
+  "hash": "hadu",
+  "ten": "Cổng hạ du (ẩn)",
+  "theme": "sang",
+  "console": [
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   }
+  ],
+  "pageerror": [],
+  "netfail": [],
+  "note": "",
+  "info": {
+   "views": [
+    "v-hadu"
+   ],
+   "canvas": [
+    {
+     "id": "flQ",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "mnChart",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "stChart",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chFl",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chSec",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "gprof",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "cgCv",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    }
+   ],
+   "theme": null,
+   "title": "HT-HydroTwin · Bản sao số song sinh hồ Hòa Trung"
+  },
+  "seconds": 3.7
+ },
+ {
+  "hash": "gioithieu",
+  "ten": "Giới thiệu",
+  "theme": "toi",
+  "console": [
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   }
+  ],
+  "pageerror": [],
+  "netfail": [],
+  "note": "",
+  "info": {
+   "views": [
+    "v-gioithieu"
+   ],
+   "canvas": [
+    {
+     "id": "flQ",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "mnChart",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "stChart",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chFl",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chSec",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "gprof",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "cgCv",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    }
+   ],
+   "theme": "dark",
+   "title": "HT-HydroTwin · Bản sao số song sinh hồ Hòa Trung"
+  },
+  "seconds": 5.5
+ },
+ {
+  "hash": "webgis",
+  "ten": "WebGIS",
+  "theme": "toi",
+  "console": [
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14900/26218",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14899/26218",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14900/26217",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14900/26219",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14901/26218",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14899/26217",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14899/26219",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14901/26217",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14901/26219",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14898/26218",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14900/26216",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14900/26220",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14902/26218",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14898/26217",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14898/26219",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14899/26216",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14899/26220",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14901/26216",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14901/26220",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14902/26217",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14902/26219",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14898/26216",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14898/26220",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14902/26216",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14902/26220",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14900/26215",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14900/26221",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14899/26215",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14899/26221",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14901/26215",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14901/26221",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14898/26215",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14898/26221",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14902/26215",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/14902/26221",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   }
+  ],
+  "pageerror": [],
+  "netfail": [],
+  "note": "",
+  "info": {
+   "views": [
+    "v-webgis"
+   ],
+   "canvas": [
+    {
+     "id": "flQ",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "mnChart",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "stChart",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chFl",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chSec",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "gprof",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "cgCv",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    }
+   ],
+   "theme": "dark",
+   "title": "HT-HydroTwin · Bản sao số song sinh hồ Hòa Trung"
+  },
+  "seconds": 8
+ },
+ {
+  "hash": "antoan",
+  "ten": "Địa hình 3D",
+  "theme": "toi",
+  "console": [
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   }
+  ],
+  "pageerror": [],
+  "netfail": [],
+  "note": "",
+  "info": {
+   "views": [
+    "v-antoan"
+   ],
+   "canvas": [
+    {
+     "id": "flQ",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "mnChart",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "stChart",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chFl",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "(không id)",
+     "w": 1326,
+     "h": 1002,
+     "kind": "khác"
+    },
+    {
+     "id": "cutCv",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chSec",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "gprof",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "cgCv",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    }
+   ],
+   "theme": "dark",
+   "title": "HT-HydroTwin · Bản sao số song sinh hồ Hòa Trung"
+  },
+  "seconds": 5.2
+ },
+ {
+  "hash": "ct3d",
+  "ten": "Công trình 3D",
+  "theme": "toi",
+  "console": [
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   }
+  ],
+  "pageerror": [],
+  "netfail": [],
+  "note": "",
+  "info": {
+   "views": [
+    "v-ct3d"
+   ],
+   "canvas": [
+    {
+     "id": "(không id)",
+     "w": 1326,
+     "h": 1002,
+     "kind": "khác"
+    },
+    {
+     "id": "bCutCv",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "bVcCv",
+     "w": 140,
+     "h": 140,
+     "kind": "2d"
+    },
+    {
+     "id": "flQ",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "mnChart",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "stChart",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chFl",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chSec",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "gprof",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "cgCv",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    }
+   ],
+   "theme": "dark",
+   "title": "HT-HydroTwin · Bản sao số song sinh hồ Hòa Trung"
+  },
+  "seconds": 6.1
+ },
+ {
+  "hash": "mucnuoc",
+  "ten": "Điều tiết hồ",
+  "theme": "toi",
+  "console": [
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   }
+  ],
+  "pageerror": [],
+  "netfail": [],
+  "note": "",
+  "info": {
+   "views": [
+    "v-mucnuoc"
+   ],
+   "canvas": [
+    {
+     "id": "flQ",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "mnChart",
+     "w": 1474,
+     "h": 520,
+     "kind": "2d"
+    },
+    {
+     "id": "stChart",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chFl",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chSec",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "gprof",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "cgCv",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    }
+   ],
+   "theme": "dark",
+   "title": "HT-HydroTwin · Bản sao số song sinh hồ Hòa Trung"
+  },
+  "seconds": 5.8
+ },
+ {
+  "hash": "mophonglu",
+  "ten": "Mô phỏng lũ",
+  "theme": "toi",
+  "console": [
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   }
+  ],
+  "pageerror": [],
+  "netfail": [],
+  "note": "",
+  "info": {
+   "views": [
+    "v-mophonglu"
+   ],
+   "canvas": [
+    {
+     "id": "flQ",
+     "w": 1474,
+     "h": 400,
+     "kind": "2d"
+    },
+    {
+     "id": "mnChart",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "stChart",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chFl",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chSec",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "gprof",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "cgCv",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    }
+   ],
+   "theme": "dark",
+   "title": "HT-HydroTwin · Bản sao số song sinh hồ Hòa Trung"
+  },
+  "seconds": 5.8
+ },
+ {
+  "hash": "dulieu",
+  "ten": "Dữ liệu & độ tin cậy",
+  "theme": "toi",
+  "console": [
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   }
+  ],
+  "pageerror": [],
+  "netfail": [],
+  "note": "",
+  "info": {
+   "views": [
+    "v-dulieu"
+   ],
+   "canvas": [
+    {
+     "id": "flQ",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "mnChart",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "stChart",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chFl",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chSec",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "gprof",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "cgCv",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    }
+   ],
+   "theme": "dark",
+   "title": "HT-HydroTwin · Bản sao số song sinh hồ Hòa Trung"
+  },
+  "seconds": 4.3
+ },
+ {
+  "hash": "hadu",
+  "ten": "Cổng hạ du (ẩn)",
+  "theme": "toi",
+  "console": [
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   },
+   {
+    "type": "error",
+    "text": "Failed to load resource: net::ERR_FAILED",
+    "location": {
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/14/7450/13109",
+     "line": 0,
+     "column": 0,
+     "lineNumber": 0,
+     "columnNumber": 0
+    }
+   }
+  ],
+  "pageerror": [],
+  "netfail": [],
+  "note": "",
+  "info": {
+   "views": [
+    "v-hadu"
+   ],
+   "canvas": [
+    {
+     "id": "flQ",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "mnChart",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "stChart",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chFl",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "chSec",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "gprof",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    },
+    {
+     "id": "cgCv",
+     "w": 300,
+     "h": 150,
+     "kind": "2d"
+    }
+   ],
+   "theme": "dark",
+   "title": "HT-HydroTwin · Bản sao số song sinh hồ Hòa Trung"
+  },
+  "seconds": 4.2
+ }
+]
