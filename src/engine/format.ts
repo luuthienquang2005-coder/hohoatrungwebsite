@@ -18,13 +18,43 @@ export function vn(x: number, n = 2): string {
   return x.toFixed(n).replace('.', ',');
 }
 
-/** Như bản gốc `f2`/`sgn`: dấu '+' khi ≥ 0, 2 chữ số lẻ. */
+/**
+ * `f1(x)` của khối `start()` (mã ngủ): làm tròn 1 số lẻ rồi mới định dạng.
+ * Bản gốc: `f1 = function(x){return (Math.round(x*10)/10).toFixed(1);}` — KHÁC `vn(x,1)` ở
+ * cách làm tròn (Math.round trước, toFixed sau). Giữ nguyên văn, kèm quy đổi dấu phẩy.
+ * (Nhánh đang chạy dùng nó ở bảng lý trình cọc / mặt cắt — chưa nối trong bản mẫu trống.)
+ */
+export function f1(x: number): string {
+  return (Math.round(x * 10) / 10).toFixed(1).replace('.', ',');
+}
+
+/**
+ * `f2` của khối `start()` (mã ngủ, dòng 8 của `03-app-main.js`):
+ *   `f2 = function(x){return (Math.round(x*100)/100).toFixed(2);}`
+ *   `m2 = function(x){return vn(f2(x));}`  → đổi dấu chấm sang phẩy
+ *   `sgn = function(x){return (x>=0?'+':'')+m2(x);}`
+ * Tức dấu '+' dựa trên x GỐC, còn giá trị đã `Math.round` trước `toFixed` (làm tròn HAI bước).
+ * Trang Giới thiệu đang chạy KHÔNG dùng hàm này — nó tự định nghĩa `f2` một bước (xem `sgn`).
+ */
+export function f2Goc(x: number): string {
+  return (Math.round(x * 100) / 100).toFixed(2).replace('.', ',');
+}
+
+/** `sgn(x)` của khối `start()` (mã ngủ): dấu '+' khi x ≥ 0 (theo x gốc), giá trị qua `f2Goc`. */
+export function sgnGoc(x: number): string {
+  return (x >= 0 ? '+' : '') + f2Goc(x);
+}
+
+/**
+ * `f2`/`sgn` của nhánh đang chạy (`blank()`, dòng ~1810): dấu '+' khi x ≥ 0, rồi `toFixed(2)`
+ * một bước. Đây là hàm trang Giới thiệu dùng thật.
+ */
 export function sgn(x: number, n = 2): string {
   const s = x.toFixed(n).replace('.', ',');
   return (x >= 0 ? '+' : '') + s;
 }
 
-/** Alias rõ nghĩa cho trang Giới thiệu. */
+/** Alias rõ nghĩa cho trang Giới thiệu (giữ tên `f2` như bản gốc). */
 export const f2 = sgn;
 
 /** `vnf(x, n)` của bản gốc — cùng kết quả với `vn`, giữ tên để port dễ đối chiếu. */

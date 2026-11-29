@@ -9,7 +9,7 @@
 |---|---|---|---|---|
 | 0 | Khảo sát và xác nhận | ✅ Xong | 2026-11-29 | Tách + kiểm `reference/` 43 file; chụp 8 màn × 2 chủ đề (32 ảnh); kiểm 30+ con số của tài liệu phân tích; D1–D11 đã chốt trong `QUYET_DINH.md`; commit khởi tạo. |
 | 1 | Khung dự án, hệ thiết kế, nội dung | ✅ Xong | 2026-11-29 | Vite 8 + React 19 + TS 6 strict, Tailwind v4, Radix, zod, react-router 8 (HashRouter); `shared/` 14 schema; `tools/seed-content.mjs` tất định + 46 test đối chiếu; token 2 chủ đề + máy chiếu; 128 cặp màu đạt AA; khung sidebar/top bar/ngăn kéo/404/`_ds`; 145 ảnh ma trận; 18 e2e. |
-| 2 | Lõi tính toán (engine) + golden | ⏳ Chưa bắt đầu | — | Port nguyên văn phép tính sang `src/engine/`, Web Worker, test golden so `reference/golden/golden-values.json`. |
+| 2 | Lõi tính toán (engine) + golden | ✅ Xong | 2026-11-30 | 11 module `src/engine/` + lớp `src/workers/engine-service.ts` + `terrain.worker.ts`; test golden 129 ca (4 tệp, gồm 1 tệp vi sai) + toàn bộ 214 ca xanh; typecheck/lint/build sạch; `verify:ref` 43 file khớp. |
 | 3 | Trang Giới thiệu | ⏳ Chưa bắt đầu | — | — |
 | 4 | Điều tiết hồ + Mô phỏng lũ | ⏳ Chưa bắt đầu | — | Chờ D1, D2, D4, D5, D6. |
 | 5 | Địa hình 3D | ⏳ Chưa bắt đầu | — | Chờ D9. |
@@ -117,6 +117,57 @@ Xem mục c phía trên: §3.3 ánh sáng (TOD không đổi đèn), §3.2 vị 
 
 ### Chưa làm (sang giai đoạn sau)
 - Nút "Trình chiếu" đang tắt (giai đoạn 9). Các màn khác đang là trang chờ.
+
+## Giai đoạn 2 — chi tiết (2026-11-30)
+
+### Đã làm — `src/engine/` (thuần TS, không React, không DOM) + `src/workers/`
+| Module | Nội dung port (nguồn) | Kiểm chứng |
+|---|---|---|
+| `format.ts` | `vn`, `sgn`/`f2` (nhánh đang chạy), `f1`, `f2Goc`, `sgnGoc` (khối `start()` mã ngủ — khác nhau ở `Math.round` trước `toFixed`), `vnf`, `nhomNghin`, `toaDoVN2000` (X=N, Y=E), `latLng`, `gioPhut`, `ngayVN` | 19 unit, gồm ca `toFixed` "lạ" của số thực nhị phân |
+| `terrain.ts` | `decodeTerrain` (gzip → Int16 delta theo hàng → `Z=(acc−1)/100+10`, `acc=0→NaN`), `hillshade` (315°/45°, sai phân trung tâm, biên 0, ô thiếu 0,8), `findSeed`, `floodFill` (BFS 4 láng giềng, điều kiện `Z<z0 ∧ (HO ∨ z0>45,30)`, F/W), `paintTerrain` (Ảnh màu/Cao độ/đồng mức; `wl_bay=null` xử lý đúng như gốc), `buildTerrainMesh` (bước 1/2, tam giác 3 đỉnh hợp lệ), `sampleGridBilinear` (1 ô NaN → ô gần nhất), `rayMarchTerrain` (bước 1,5·dx + chia đôi 20 lần), `sampleProfile` (`n=min(4000,ceil(L/(dx<1?dx:dx/2)))`, mọi bộ, thứ tự vẽ), `profileToCsv` (BOM UTF-8, `cu_ly_m,X,Y,Z_<id>`) | Golden sha256 mảng Z + F/W cả 4 bộ (48 ca); 9 ca phụ trợ |
+| `zfv.ts` | `interp` (kẹp dưới dòng đầu, nội suy, **ngoại suy** trên đỉnh theo 2 dòng cuối), `xHit` trên mái thượng lưu | Golden 16 cặp F/V + 3 ca quy tắc |
+| `routing.ts` | `lin` (kẹp dưới, ngoại suy trên theo 2 điểm cuối), `simulateFlood` (dt 30 s, bước giữa `z2`/`qi2`, dt/7200, `qo=m·B·√(2g)·H^1,5`), `outletFlow`, `argMax` | Golden 10 trận × (steps, đỉnh Qi/Qo/Z, giờ, Z cuối, mẫu mỗi 100 bước ≤1e-9) |
+| `wl-stats.ts` | `isLeap`, `dayPos` (chừa 29/2), `yearStat`, `allYearStats`, `chainExtremes` (bỏ năm `n<0,9·len`), `chainKpis`, `suspectPoints` (D6), `dailyBand` (BAND 366), `totals` | Golden 36 năm từng trường + 10 điểm nghi vấn + 2010/1998 |
+| `spillway.ts` | nội suy 12 mặt cắt tràn (~1 m), `Q=m·B·√(2g)·H^1,5`, `hc=∛(q²/g)`, `wl'=wl+(z_nguong−nguong)` (D10), chiều sâu k=0/1/≥2, vân nước, 900 hạt tia phun góc 13° | Golden `bimFlow` (m=0,387) + D2 (m=0,385 → 216,55/272,88) + 4 ca |
+| `bim.ts` | giải mã Int16×q+C, tách 75 mesh, `TE` từng tam giác, hộp bao cấu kiện `EB`, `entityTriangles`, `groupBox`, PCA hướng hạng mục, `flyTarget`, danh sách vật liệu, `summaryText` | 693 495 đỉnh / 231 165 tam giác / 1 172 cấu kiện / 75 mesh; tổng tam giác theo nhóm = 231 165 |
+| `section.ts` | cắt tam giác bằng mặt phẳng đứng, `EX=max(80;0,3·L)`, thứ tự vật liệu, `upperEnvelope`, mẫu địa hình 0,5 m, `floodSection` (nước lan tới tường) | 5 ca hình học + 1 ca worker |
+| `vn2000.ts` | `fwd` chép nguyên văn (7 tham số, TM-3 107°45′, k0 0,9999, FE 500 000) + `inv` Newton số 2 chiều | Khứ hồi 5 điểm sai số < 0,01 m; marker đập → X 1778588,62 / Y 532883,99 |
+| `gunzip.ts` | `DecompressionStream` gốc, dự phòng `fflate` | đường ống worker chạy thật |
+| `workers/engine-service.ts` + `terrain.worker.ts` | giữ lưới/BIM trong bộ nhớ (đổi năm không giải nén lại); `markLatest` loại kết quả cũ khi kéo thanh trượt; transfer mask/boxes/mảng | 4 ca: F/W golden qua worker, supersede, BIM+cắt, profile |
+
+### Kiểm thử
+- `npm run test:golden` → **129/129** (4 tệp: terrain 52, hydro 53, bim 19, vi sai 5).
+- `npm test` → **214/214** (8 tệp; cộng `format.test.ts` 19 ca, `engine-service.test.ts` 4 ca).
+- Kiểm chứng cuối trước commit: `npm run verify:ref` (43 file khớp, file gốc nguyên vẹn), `npm run typecheck`, `npm run lint`, `npm run build`, `npm run test:golden`, `npm test` — đều xanh, không test nào bị bỏ qua.
+- JS khởi đầu sau build: `index-*.js` 365,01 KB thô / **113,40 KB gzip** (dưới ngưỡng 250 KB; engine/worker chưa nạp vào giao diện).
+
+### Kiểm toán độc lập nền
+- Đã chạy workflow 4 hướng soát (flow, terrain, bim/section, workers). Ba nhóm bị giới hạn hạn mức API (`402`) nên không có kết quả; nhóm `flow` trả 5 finding, tự thẩm tra và **đã xử lý cả 5**:
+  1. Bổ sung `yearKpis()` (KPI chế độ "Theo năm" của `04-mucnuoc-chart.js`: below/above/miss/first/last/delta) + 4 test golden — trước đó chỉ có `chainKpis()` toàn chuỗi.
+  2. Sửa docstring `routing.ts`: `lin()` kẹp đầu dưới, chỉ ngoại suy đầu trên.
+  3. Sửa assertion `avg` so với golden: so null-hay-không trước, tránh pass rỗng do `null ≤ 0`.
+  4. Bổ sung assertion đầy đủ cho KPI chuỗi (`above` 2332, `below` 332, `missing` 823, `total` 12326, `ix` 0, `inn` 245) và ngày cực trị `ddmmyyyy` (01/01/2010, 03/09/1998).
+  5. Đổi tên `isoOf` (alias giữ lại) + docstring: hàm trả `dd/mm/yyyy`, không phải ISO; `suspectPoints()` mới trả ISO thật.
+- Không có finding nào bị bỏ qua; không test nào bị tắt.
+
+### Kiểm chứng vi sai ngoài test (script Node chạy một lần, đối chiếu đoạn mã gốc chép nguyên văn)
+Ngoài golden, đã chạy các phép so sánh vi sai trên dữ liệu thật; tất cả **0 sai khác**:
+- `paintTerrain` — 4 chế độ (Cao độ × đồng mức 0/1/5 m; Ảnh màu × 5 m): 0 byte khác trên 1 137 528 ô của bộ 2026.
+- `floodFill` — mask khớp **từng ô** ở 3 bộ × 5 mức (26,5 / 37,15 / 41,1 / 43,26 / 46 m).
+- Giải mã BIM — 693 495 đỉnh float32 và 231 165 chỉ số cấu kiện khớp tuyệt đối.
+- `cutModel` — 326 đoạn cắt / 10 khối, trùng bản gốc.
+- `sampleProfile` — 807 mẫu qua 4 bộ, 0 lệch; `xHit` 0 lệch trên 4 000 mức; `hillshade` 0 lệch; bilinear 5 000 điểm 0 lệch.
+- `vn2000.fwd` — 5 000 điểm ngẫu nhiên, **từng bit** trùng bản gốc.
+Các phép vi sai tất định cho `lin`/`interp`/`xHit`/`simulateFlood`/thống kê mực nước đã đưa vào `tests/golden/differential.golden.test.ts` (5 ca, quét 20 000 ca mỗi phép nội suy + 40 trận lũ ngẫu nhiên).
+
+### Sự cố & cách xử lý (ghi để phiên sau không mất thời gian)
+- **`npm test` báo `Cannot read properties of undefined (reading 'config')` cho MỌI file có `import`** khi chạy từ `d:\website`.
+  Chẩn đoán: chạy từ `D:\website` (hoa ổ đĩa) thì 100 % xanh; chạy `d:\website` (thường) thì hỏng. Nguyên nhân: Vitest 5.1.2 + Vite 8 trên Windows chuẩn hoá `root` thành `D:/…` (URL `file:///D:/…`) trong khi `cwd` tiến trình là `d:\…` (`file:///d:/…`) → Node ESM nạp file test hai lần (một lần rỗng).
+  Cách sửa: `tools/run-vitest.mjs` — `fs.realpathSync.native()` lấy chữ hoa đúng của ổ rồi spawn Vitest với `cwd` đó. `npm test`/`npm run test:golden` trỏ vào runner này. Không đổi cấu hình/nội dung test.
+- `npm run test:golden` cũ dùng `--dir tests/golden` không tìm thấy file (ách của Vitest 5) → đổi sang truyền đường dẫn `tests/golden`.
+
+### Chưa làm (sang giai đoạn sau)
+- Chưa có giao diện nào gọi engine (theo đúng yêu cầu "CHƯA làm giao diện") — worker mới được gọi từ test.
 
 ---
 

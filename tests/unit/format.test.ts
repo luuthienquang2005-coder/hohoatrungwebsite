@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { vn, sgn, f2, vnf, nhomNghin, toaDoVN2000, latLng, gioPhut, ngayVN } from '../../src/engine/format.ts';
+import { vn, sgn, f2, vnf, nhomNghin, toaDoVN2000, latLng, gioPhut, ngayVN, f1, f2Goc, sgnGoc } from '../../src/engine/format.ts';
 
 /**
  * Định dạng số tiếng Việt — phải KHỚP bản gốc (CLAUDE.md §1.8, §3.1).
@@ -104,5 +104,30 @@ describe('ngayVN() — dd/mm/yyyy', () => {
   it('đổi từ ISO', () => {
     expect(ngayVN('2010-01-01')).toBe('01/01/2010');
     expect(ngayVN('1991-04-28')).toBe('28/04/1991');
+  });
+});
+
+describe('f1()/f2Goc()/sgnGoc() — hàm của khối ứng dụng chính (localhost, dòng 8 của 03-app-main.js)', () => {
+  it('f1: Math.round 1 số lẻ rồi toFixed(1)', () => {
+    expect(f1(896.64)).toBe('896,6');
+    expect(f1(1.25)).toBe('1,3');
+    expect(f1(1.24)).toBe('1,2');
+    expect(f1(-0.04)).toBe('0,0');
+  });
+
+  it('f2Goc: Math.round 2 số lẻ rồi toFixed(2) — khác vn ở chỗ làm tròn HAI bước', () => {
+    expect(f2Goc(41.105)).toBe('41,11'); // vn(41.105) = "41,10" vì toFixed trực tiếp — ghi nhận khác biệt
+    expect(f2Goc(43.265)).toBe('43,27');
+    expect(f2Goc(0.005)).toBe('0,01');
+  });
+
+  it('sgnGoc: dấu + theo x GỐC, giá trị qua f2Goc', () => {
+    expect(sgnGoc(44.7)).toBe('+44,70');
+    expect(sgnGoc(0)).toBe('+0,00');
+    expect(sgnGoc(-1.5)).toBe('-1,50');
+    // −0,001 → Math.round(−0,1) = −0 → "0.00"; bản gốc CỘNG dấu '+' khi x ≥ 0, ngược lại KHÔNG thêm gì
+    // (dấu trừ phải do chuỗi số mang; −0 stringify thành "0") → kết quả "0,00". Ghi nhận đúng bản gốc.
+    expect(sgnGoc(-0.001)).toBe('0,00');
+    expect(sgnGoc(-0.01)).toBe('-0,01');
   });
 });

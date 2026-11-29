@@ -60,6 +60,10 @@ export const CongTrinh3dSchema = z.object({
     B: z.number(),
     /** Hệ số lưu lượng — D2: 0,385. */
     m: z.number(),
+    /** Hệ số gốc của mô hình Revit (0,387) — giữ để đối chiếu golden, KHÔNG dùng tính Q hiển thị. */
+    m_goc_bim: z.number().optional(),
+    /** Ghi chú nguồn hệ số m (trích quyết định D2). */
+    m_nguon: z.string().optional(),
     /** Góc mũi phun (độ). */
     mui_phun_goc: z.number(),
     /** 12 mặt cắt dọc tràn [x1,y1,x2,y2,z_đáy] — tọa độ cục bộ. */
