@@ -19,7 +19,7 @@ export interface Man {
 export const MAN: Man[] = [
   { id: 'gioithieu', ten: 'Giới thiệu', load: () => import('../pages/gioi-thieu.tsx') },
   { id: 'webgis', ten: 'WebGIS', load: () => import('../pages/cho.tsx'), nhom: 'cong-trinh' },
-  { id: 'antoan', ten: 'Địa hình 3D', load: () => import('../pages/cho.tsx'), nhom: 'cong-trinh' },
+  { id: 'antoan', ten: 'Địa hình 3D', load: () => import('../pages/dia-hinh-3d.tsx'), nhom: 'cong-trinh' },
   { id: 'ct3d', ten: 'Công trình 3D', load: () => import('../pages/cho.tsx'), nhom: 'cong-trinh' },
   { id: 'mucnuoc', ten: 'Điều tiết hồ', load: () => import('../pages/dieu-tiet.tsx'), nhom: 'dieu-hanh' },
   { id: 'mophonglu', ten: 'Mô phỏng lũ', load: () => import('../pages/mo-phong-lu.tsx'), nhom: 'dieu-hanh' },

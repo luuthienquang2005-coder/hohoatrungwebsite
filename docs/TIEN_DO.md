@@ -12,7 +12,7 @@
 | 2 | Lõi tính toán (engine) + golden | ✅ Xong | 2026-11-30 | 11 module `src/engine/` + lớp `src/workers/engine-service.ts` + `terrain.worker.ts`; test golden 129 ca (4 tệp, gồm 1 tệp vi sai) + toàn bộ 214 ca xanh; typecheck/lint/build sạch; `verify:ref` 43 file khớp. |
 | 3 | Trang Giới thiệu | ✅ Xong | 2026-11-30 | Đủ nội dung gốc (hero, UAV/bản đồ, 8 mục vị trí, thước mực nước, 3 mực nước, 3 dung tích + nguồn D3, 3 thẻ đầu mối, 4 bộ địa hình); khoảnh khắc chuyển động đồng mức DEM 2026; 148 ảnh ma trận sạch; 25 e2e + 216 unit xanh. |
 | 4 | Điều tiết hồ + Mô phỏng lũ | ✅ Xong | 2026-11-30 | Z~F~V (4 KPI, 5 mốc, z14/z23, mặt cắt SVG theo tỉ lệ 6/12 px/m, nước dâng/rút mượt), mực nước thực đo (3 chế độ, KPI, tooltip, ngày thiếu, CSV, nhiệt), mô phỏng lũ (5 trận, phát 0,5×–4×, 2 trục, bảng D5). D1/D4/D5/D6 đúng quyết định; 216 unit + 40 e2e xanh. |
-| 5 | Địa hình 3D | ⏳ Chưa bắt đầu | — | Chờ D9. |
+| 5 | Địa hình 3D | ✅ Xong | 2026-12-01 | Đủ 4 bộ địa hình, mực nước 0–60 bước 0,05 + "Lúc bay", F/W, Ảnh màu/Cao độ, đồng mức, phóng đại đứng, độ chi tiết lưới, đọc X/Y/Z + ghim điểm, mặt cắt nhiều năm (kéo/đổi cao/phóng/thu gọn, zoom–pan, CSV), "Nguồn dữ liệu", ghi chú D9, khung kéo/ẩn; nâng cấp: thời điểm trong ngày, góc nhìn đặt sẵn, chụp 4K, mực nước dùng chung, bottom sheet mobile. F/W 37,15 (2026) → "0,972 km² / 6,00 tr. m³"; 41,10 (2023) → "1,302 / 10,60". 226 unit + golden, 59 e2e, 172 ảnh ma trận, 152 cặp tương phản. |
 | 6 | Công trình 3D (BIM) | ⏳ Chưa bắt đầu | — | Chờ D2, D10. |
 | 7 | WebGIS + 3D kèm bản đồ | ⏳ Chưa bắt đầu | — | — |
 | 8 | Dữ liệu, Sổ mâu thuẫn, Hạ du, thước mực nước | ⏳ Chưa bắt đầu | — | Chờ D7, D8, D11. |
@@ -226,6 +226,60 @@ Các phép vi sai tất định cho `lin`/`interp`/`xHit`/`simulateFlood`/thốn
 - Nút "Xem mực nước này trong 3D" dẫn tới `#/antoan?z=…`; màn Địa hình 3D (giai đoạn 5) sẽ đọc tham số `z` đó.
 - Mô phỏng lũ chưa chiếu đồng thời lên 3D (ý tưởng nhánh cũ "Diễn biến lũ"); làm ở giai đoạn 6 sau khi có BIM Viewer, lấy Q/Z từ kết quả `simulateFlood()` (không tính lại bằng m của BIM — D2).
 - Bản đồ nhiệt hiện là chế độ xem bổ trợ; chưa cho phép sửa điểm nghi vấn D6 (chờ sổ đo gốc B4).
+
+---
+
+## Giai đoạn 5 — chi tiết (2026-12-01)
+
+### Đã làm — `src/pages/dia-hinh-3d.tsx`, `src/viewers/terrain-viewer.ts`, `src/components/mat-cat-khung.tsx`, `src/viewers/charts/mat-cat-dia-hinh.ts`, `src/workers/terrain-client.ts`, `src/styles/dia-hinh-3d.css`
+
+- **Giữ đủ bản gốc** (`terrain3D()` + `featureView3D()` trong `reference/js/`):
+  - 4 bộ địa hình (2023, 2025, 2026, Đập đất 2026) với nút đủ tên nguyên văn; camera **giữ nguyên khi đổi năm cùng nhóm** (`nhom`), đặt lại mặc định khi khác nhóm; `step` về 2 khi khác nhóm như bản gốc.
+  - Mực nước 0–60 m bước 0,05; nút "Lúc bay ≈ {z}" đọc `wl_bay` của bộ (2023 → 37,46; 2025 → 38,97; 2026 → 37,15; Đập → ẩn nút vì `wl_bay: null`).
+  - F (km², 3 lẻ) / W (tr. m³, 2 lẻ) từ loang nước trên lưới cao độ của bộ đang xem — thuật toán bản gốc, chạy trong Worker.
+  - Ảnh màu / Cao độ; đồng mức Tắt / 1 m / 5 m; phóng đại đứng ×1–×4 bước 0,5; độ chi tiết lưới 2 m / 4 m (`dx × 1` / `dx × 2`; riêng Đập đất hiển thị 0,5 m / 1 m theo `dx = 0,5`).
+  - Rê chuột đọc X/Y/Z + nguồn ô (UAV / Đo sâu / Nội suy / —); nhấp ghim điểm với bảng X, Y, Z, Nguồn.
+  - Mặt cắt địa hình nhiều năm: chọn A–B trên 3D, khung nổi kéo đầu / kéo đổi chiều cao / phóng to / thu gọn / đóng; zoom con lăn + kéo dịch + nhấp đúp về toàn tuyến; rê chuột đồng bộ chấm dò trên 3D; xuất CSV (BOM UTF-8, cột `cu_ly_m,X,Y,Z_<id>`).
+  - "Nguồn dữ liệu" nguyên văn từ `bo.nguon`; ghi chú D9 "Giới hạn giữ nước khi loang +45,30" — nhãn tách khỏi khái niệm ngưỡng tràn 41,10 theo quyết định D9.
+  - Khung điều khiển kéo rộng (240 px → 60 % màn hình) / ẩn / nhấp đúp về 310 px; lưu lựa chọn trong `localStorage`; dưới 768 px thành bottom sheet có tay nắm kéo (28–78 %).
+- **Kỹ thuật**:
+  - `src/workers/terrain-client.ts` + `EngineService` + `terrain.worker.ts`: giải nén, giải mã Int16, hillshade, loang nước, mặt cắt đều chạy trong Worker. `gui()` trả `null` khi yêu cầu bị yêu cầu mới thay thế; `wantPayload: false` giữ lưới trong Worker cho các lần gọi mặt cắt.
+  - Cache trong bộ nhớ theo `id`: cùng bộ chỉ nạp/giải mã một lần (payload được "nâng cấp" từ `wantPayload: false` lên đầy đủ khi cần).
+  - Render theo yêu cầu (`xinVe()` qua `requestAnimationFrame`); DPR ≤ 2; `ResizeObserver`; gỡ `AbortController`, `OrbitControls`, `ResizeObserver`, `cancelAnimationFrame` và `dispose()` renderer/texture/geometry khi rời trang hoặc khởi tạo lại viewer.
+  - **Mất WebGL context**: thêm `webglcontextlost` → `preventDefault()` và `webglcontextrestored` → xin vẽ khung hình. Không có bước này, sân khấu đứng màu nền sau khi driver reset (gặp thật dưới SwiftShader).
+  - **Giải nén**: `gunzip()` nhận diện magic header gzip (`1f 8b 08`). Vite/nginx gắn `Content-Encoding: gzip` cho `*.bin.gz` nên trình duyệt đã giải nén sẵn; giải nén lần hai hỏng dữ liệu (lỗi thật gặp đầu phiên: "Failed to fetch", F/W kẹt ở "—").
+  - Thiếu WebGL: bắt lỗi khởi tạo renderer, hiện `ui.trang_thai.thieu_webgl`; thiếu `DecompressionStream` dùng `fflate`.
+- **Nâng cấp được phép**:
+  - Thời điểm trong ngày: preset `sang / ngay / chieu / dem` lấy từ `content/cong-trinh-3d.json → thoi_diem` (dùng chung với cảnh BIM), mặc định `goc` = ánh sáng gốc của bản gốc (giữ đúng ảnh đối chiếu).
+  - Góc nhìn đặt sẵn trong `content/dia-hinh.json → goc_nhin`: "Toàn hồ" = camera mặc định nguyên văn của bản gốc; "Vùng đập" = bay tới hộp bao của bộ `dap2026` (không bịa toạ độ tuyệt đối).
+  - "Chụp ảnh 4K": kết xuất 3840×2160 kèm chú thích (tên tiếng Anh · tên bộ · mực nước), tải PNG; khôi phục kích thước/pixel ratio sau khi chụp.
+  - Mực nước dùng chung: đọc `useMucNuoc` khi mở (ưu tiên `?z=` → store → `wl_bay` → 36,5) và ghi lại mỗi lần kéo, để màn Điều tiết hồ / Công trình 3D đọc cùng giá trị.
+  - Đường dẫn sâu: `#/antoan?bo=<id>&z=<mực nước>` (dùng cho liên kết từ trang Giới thiệu và nút "Xem mực nước này trong 3D").
+
+### Kiểm thử
+- `tests/unit/terrain-worker.test.ts` (mới, 10 ca): `gunzip` không giải nén hai lần (magic header), file `z.bin.gz` 2026 giải nén đúng kích thước lưới; `profileToCsv` BOM/thứ tự cột `X = Northing, Y = Easting`/2–3 lẻ/dấu chấm/ô NaN để trống.
+- `tests/e2e/dia-hinh-3d.spec.ts` (mới, 19 ca): số kỳ vọng đọc từ `golden-values.json`, nhãn đọc từ `content/`; đủ 4 bộ + thứ tự + tên nguyên văn; "Lúc bay"; đổi năm và F/W khớp golden (37,15 → 0,97192 → "0,972"; 41,10 trên 2023 → 1,301976 → "1,302"); biên/step thanh trượt; mặt nước; lớp màu; đồng mức; độ chi tiết lưới; rê chuột + ghim; mặt cắt A–B + CSV; "Nguồn dữ liệu"; nhãn D9; `?bo`+`?z`; thời điểm/góc nhìn; chụp 4K tải về; ẩn/hiện khung; mực nước dùng chung sang màn Điều tiết; bottom sheet 390 px không tràn ngang.
+- Kết quả cuối phiên: `npm run lint` ✔, `npm run typecheck` ✔, `npm test` **226/226**, `npm run test:e2e` **59/59**, `npm run check:contrast` **152/152**, `npm run shots` **172 ảnh, không tràn ngang, không lỗi console** (đã mở ảnh 390/768/1024/1366/1920/2560 × 2 chủ đề), `npm run verify:ref` 43 file khớp, `npm run seed` tất định, `npm run build` ✔ (`index` 114 KB gzip ≤ 250 KB; `three` và `dia-hinh-3d` tách chunk tải lười).
+- **Hiệu năng**: khung hình đầu ~2,3 s khi chưa cache dữ liệu; xoay cảnh ~137 FPS trên Intel UHD (Chromium headed, GPU thật), đạt mục tiêu ≥ 50 FPS. Con số 7 FPS chỉ xuất hiện dưới SwiftShader (GPU phần mềm của môi trường test), không phải máy thật.
+
+### Lỗi tự phát hiện & sửa trong phiên
+1. **F/W kẹt ở "—" + "Failed to fetch"**: máy chủ tĩnh gắn `Content-Encoding: gzip` cho `*.bin.gz` → trình duyệt giải nén sẵn, `DecompressionStream` báo lỗi. Sửa ở `gunzip()` (nhận diện magic header); đã có unit test.
+2. **Hàng trong khung điều khiển bị ép còn 2 px** (khối F/W và hàng nút năm mất hẳn): `.dh-panel` là grid `align-content: start`, các hàng `auto` co về kích thước nhỏ nhất; phần tử có `overflow: hidden` (`.seg`, `.dh-res`) có kích thước nhỏ nhất bằng 0. Sửa bằng `grid-auto-rows: max-content` — giữ đúng chiều cao nội dung, phần dư cuộn như bản gốc.
+3. **Sân khấu đứng màu nền sau khi mất WebGL context** (thấy khi chụp ảnh ma trận): thêm `webglcontextlost`/`webglcontextrestored`.
+4. **Mặt cắt không hiện sau khi chọn A–B**: `xinMatCat()` chỉ được gọi trong `doiChieu()`; thêm effect chạy mỗi khi đủ `catA` và `catB`.
+5. **Trang trắng toàn site trong lúc chạy e2e** (504 Outdated Optimize Dep): một dev server cũ từ đầu phiên vẫn giữ cổng 4173 sau khi đã xoá cache phụ thuộc. Không phải lỗi mã — dừng tiến trình cũ rồi chạy lại. Ghi lại để phiên sau không mất thời gian.
+6. **`--dh-h` tính thừa chiều cao trang**: công thức ban đầu trừ 42 px là ước lượng. Đo lại ở 6 khổ: `100dvh − topbar − 2·padding − 44px` (chân trang 43,6 px) khớp tuyệt đối, `document.scrollHeight` bằng chiều cao khung nhìn ở mọi khổ; dưới 768 px dùng đệm `--sp-3`.
+7. **Khung điều khiển rộng 302 px thay vì 310**: cột `--dh-pw` khi đó chưa có `border-box`, cộng thêm đệm/border. Đặt `box-sizing: border-box` cho `.dh-panel`; mặc định CSS đổi 330 → 310 để khớp hằng số trong trang.
+8. **`react-hooks/refs`, `react-hooks/set-state-in-effect`**: chuyển ghi ref sang `useEffect`, tính vị trí tooltip trong callback thay vì lúc render, thay `stageRef.current` bằng callback ref (`setHostEl`), đưa phần reset khi đổi năm vào handler `doiBo()`.
+9. **Chuỗi tiếng Việt/Trung lạc trong comment** ở `mat-cat-khung.tsx` (ký tự `而不` lọt vào) — đã thay bằng câu tiếng Việt.
+10. **BOM thật (U+FEFF) trong regex test** gây `no-irregular-whitespace` — thay bằng so `charCodeAt(0) === 0xfeff`.
+
+### Chưa làm (sang giai đoạn sau)
+- **Ghim nhiều điểm / nhiều mốc**: bản gốc chỉ giữ 1 điểm ghim mỗi lần nhấp; giữ nguyên. Nếu chủ dự án muốn danh sách ghim nhiều điểm thì là tính năng mới (cần thêm mục nội dung + quyết định).
+- **So sánh địa hình hai năm (thanh trượt scissor)**: **chưa làm** — B2 trong `QUYET_DINH.md` chưa được duyệt (và bản đồ chênh cao là dữ liệu suy ra, phải ghi "tính từ DEM").
+- **Minimap Leaflet + nền ảnh vệ tinh trong 3D + đồng bộ con trỏ**: thuộc giai đoạn 7 (WebGIS + 3D kèm bản đồ).
+- **Bookmark camera do người dùng tự đặt tên**: hiện chỉ có 2 góc nhìn đặt sẵn trong `content/dia-hinh.json`; chủ dự án thêm mục ở đây khi cần (mỗi mục là `mac_dinh` hoặc `hop_bao` của một bộ, không bịa toạ độ).
+- **FPS thích ứng (giảm DPR khi FPS thấp)**: chưa cần — đo trên GPU tích hợp đạt 137 FPS; sẽ làm ở giai đoạn 11 nếu máy trình chiếu yếu.
 
 ---
 

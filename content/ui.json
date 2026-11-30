@@ -19,7 +19,9 @@
     "mo_menu": "Mở menu",
     "dong_menu": "Đóng menu",
     "don_vi_m": "m",
-    "don_vi_luu_luong": "m³/s"
+    "don_vi_luu_luong": "m³/s",
+    "don_vi_dien_tich": "km²",
+    "don_vi_the_tich": "tr. m³"
   },
   "trang_thai": {
     "dang_tai": "Đang tải…",

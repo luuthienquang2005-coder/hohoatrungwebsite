@@ -1,5 +1,5 @@
 {
-  "_ghi_chu": "D9: trường cao_trinh_tran (45,30) là cao trình giới hạn giữ nước khi loang, KHÔNG phải ngưỡng tràn (41,10). Mọi siêu dữ liệu lấy nguyên văn từ core.slim.json → terrains[].",
+  "_ghi_chu": "D9: trường cao_trinh_tran (45,30) là cao trình giới hạn giữ nước khi loang, KHÔNG phải ngưỡng tràn (41,10). Mọi siêu dữ liệu lấy nguyên văn từ core.slim.json → terrains[]. goc_nhin: \"mac_dinh\" là khung nhìn gốc của terrain3D() (tâm lưới, 0,37·DD / −1,1·DD / +0,72·DD); \"hop_bao\" ôm hộp bao của bộ có id tương ứng — không có toạ độ tuyệt đối nào được bịa thêm.",
   "bo": [
     {
       "id": "2023",
@@ -438,6 +438,20 @@
     "dap2026": "#1f6feb",
     "dang_xem": "#2f7d32"
   },
+  "goc_nhin": [
+    {
+      "id": "toan_ho",
+      "ten": "Toàn hồ",
+      "kieu": "mac_dinh",
+      "bo": ""
+    },
+    {
+      "id": "vung_dap",
+      "ten": "Vùng đập",
+      "kieu": "hop_bao",
+      "bo": "dap2026"
+    }
+  ],
   "nhan": {
     "cao_trinh_tran": "Giới hạn giữ nước khi loang",
     "muc_nuoc_ho": "Mực nước hồ",
@@ -446,10 +460,85 @@
     "anh_mau": "Ảnh màu",
     "cao_do": "Cao độ",
     "dong_muc": "Đường đồng mức",
+    "dong_muc_tat": "Tắt",
     "phong_dai_dung": "Phóng đại đứng",
+    "phong_dai_gia_tri": "×{v}",
     "do_chi_tiet_luoi": "Độ chi tiết lưới",
+    "luoi_bac": "{v} m",
     "mat_cat_dia_hinh": "Mặt cắt địa hình",
     "diem_chon": "Điểm chọn",
-    "nguon_du_lieu": "Nguồn dữ liệu"
+    "nguon_du_lieu": "Nguồn dữ liệu",
+    "luc_bay": "Lúc bay ≈ {z}",
+    "luc_bay_ghi_chu": "Mực nước đọc từ mép nước trên dữ liệu bay",
+    "hien_mat_nuoc": "Hiện mặt nước",
+    "hud": "Kéo để xoay · cuộn để phóng · rê chuột để xem cao độ · nhấp để ghim điểm",
+    "giu_nuoc": "Mặt nước giữ trong lòng hồ đến cao trình +{z} m; vượt mức này nước tràn ra ngoài hồ.",
+    "dong_muc_bac": [
+      1,
+      5
+    ],
+    "loang_nguon": "F và W của màn này tính bằng loang mặt nước trên lưới cao độ {bo} (thuật toán của bản gốc: F = số ô × dx², W = Σ(z − Z) × dx²) — khác bảng Z~F~V dùng ở màn Điều tiết hồ.",
+    "so_sanh_nguon": "Thanh trượt mực nước dùng chung toàn site; mỗi màn tự tính F/W theo phương pháp của mình và ghi nguồn.",
+    "pin": {
+      "x": "X (VN-2000)",
+      "y": "Y (VN-2000)",
+      "z": "Z",
+      "nguon": "Nguồn"
+    },
+    "hien_thi": "Hiển thị",
+    "chon_diem": "Nhấp lên địa hình để đọc cao độ.",
+    "khong_chon_duoc": "Không chọn được điểm địa hình.",
+    "tip": {
+      "x": "X = {v}",
+      "y": "Y = {v}",
+      "z": "Z = {v} m"
+    },
+    "nguon_o": {
+      "uav": "UAV trên cạn",
+      "do_sau": "Đo sâu lòng hồ",
+      "noi_suy": "Nội suy (khe trống)",
+      "khong": "—",
+      "tip_uav": "UAV",
+      "tip_do_sau": "đo sâu",
+      "tip_noi_suy": "nội suy"
+    },
+    "thoi_diem": "Thời điểm",
+    "thoi_diem_goc": "Ánh sáng gốc",
+    "goc_nhin": "Góc nhìn",
+    "chup_4k": "Chụp ảnh 4K",
+    "an_khung": "Ẩn khung điều khiển",
+    "hien_khung": "Hiện khung điều khiển",
+    "chon_bo": "Chọn bộ địa hình",
+    "chon_thoi_diem": "Chọn thời điểm trong ngày",
+    "chon_muc_nuoc": "Mực nước hồ",
+    "dang_dung_luoi": "Đang dựng lưới…",
+    "lop_mau": "Lớp màu",
+    "mat_cat": {
+      "tieu_de": "Mặt cắt địa hình",
+      "ve": "Vẽ mặt cắt",
+      "dang_chon": "Đang chọn… (Esc để huỷ)",
+      "xoa": "Xoá mặt cắt",
+      "chon_a": "Bấm điểm đầu A trên địa hình.",
+      "chon_b": "Bấm điểm cuối B.",
+      "doi_chieu": "Đổi chiều A ↔ B",
+      "xuat_csv": "Xuất CSV",
+      "phong_to": "Phóng to khung",
+      "thu_nho": "Thu nhỏ khung",
+      "thu_gon": "Thu gọn",
+      "dong": "Đóng mặt cắt",
+      "keo_cao": "Kéo để đổi chiều cao",
+      "keo_di": "Kéo để di chuyển khung · nhấp đúp để đưa về chỗ cũ",
+      "cuon": "Cuộn chuột để phóng · kéo để dịch · nhấp đúp để xem toàn tuyến",
+      "dai": "Dài {l} m",
+      "tu_a": "A: X {x}  Y {y}",
+      "tu_b": "B: X {x}  Y {y}",
+      "cuc_ly": "Cự ly {d} m",
+      "dang_xem": "(đang xem)",
+      "muc_nuoc": "Mực nước {z} m",
+      "gia_tri": "{ten}: {z} m",
+      "khong": "—",
+      "dinh_a": "A",
+      "dinh_b": "B"
+    }
   }
 }

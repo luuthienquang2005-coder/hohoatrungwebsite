@@ -22,12 +22,21 @@ ctx.addEventListener('message', (ev: MessageEvent<EngineRequest>) => {
   const req = ev.data;
   switch (req.type) {
     case 'load-terrain':
-      void service.loadTerrain(req).then((res) => reply(res));
+      void service.loadTerrain(req).then((res) => {
+        if (res.type === 'loaded') {
+          const p = res.payload;
+          reply(res, [p.z.buffer, p.src.buffer, p.ho.buffer, p.hs.buffer]);
+        } else reply(res);
+      });
       break;
     case 'flood': {
       const res = service.flood(req);
-      if (res.type === 'flooded' && res.mask) reply(res, [res.mask.buffer]);
-      else reply(res);
+      if (res.type === 'flooded' && (res.mask || res.tex)) {
+        const transfer: Transferable[] = [];
+        if (res.mask) transfer.push(res.mask.buffer);
+        if (res.tex) transfer.push(res.tex.buffer);
+        reply(res, transfer);
+      } else reply(res);
       break;
     }
     case 'load-bim': {

@@ -52,3 +52,21 @@ Người quyết: chủ dự án. Cách ghi: quyết định của chủ dự á
 | Ngày | Nội dung |
 |---|---|
 | 2026-11-29 | Chủ dự án chốt D1–D11 (bảng A). Các nhóm B1–B5 vẫn mở. |
+| 2026-12-01 | Giai đoạn 5 xong: ghi chú thực thi ở mục D (D9, TOD mặc định, bookmark camera, B2 không làm, cách xử lý `Content-Encoding: gzip`). |
+
+---
+
+## D. Ghi chú thực thi giai đoạn 5 (Địa hình 3D) — 2026-12-01
+
+Không có quyết định số liệu mới nào được tự đưa ra. Các lựa chọn kỹ thuật/phạm vi dưới đây đã áp dụng và nên biết khi soát lại:
+
+| Nội dung | Cách làm | Lý do |
+|---|---|---|
+| **D9 — nhãn +45,30** | Nhãn "Giới hạn giữ nước khi loang" đứng trước câu "Mặt nước giữ trong lòng hồ đến cao trình +45,30 m; vượt mức này nước tràn ra ngoài hồ."; giá trị 45,30 lấy từ `bo.cao_trinh_tran`, thuật toán loang không đổi | Theo D9: không dùng chữ "ngưỡng tràn" cho mốc này (ngưỡng tràn là 41,10) |
+| **Thời điểm trong ngày — mặc định** | Mặc định `goc` = ánh sáng gốc của bản gốc (Hemisphere 1,6 + Directional 1,4 tại −1500/1200/2500); 4 preset sáng/trưa/chiều/đêm lấy từ `content/cong-trinh-3d.json → thoi_diem`, dùng chung với cảnh BIM | Giữ khung nhìn/ánh sáng y bản gốc để ảnh đối chiếu khớp; preset là phần nâng cấp được phép (CLAUDE.md §5) |
+| **Bookmark camera** | Chỉ 2 mục trong `content/dia-hinh.json → goc_nhin`: `toan_ho` = `mac_dinh` (công thức camera nguyên văn của bản gốc); `vung_dap` = `hop_bao` ôm hộp bao bộ `dap2026` | Không bịa toạ độ tuyệt đối; chủ dự án thêm mục bằng cách chọn một bộ có sẵn |
+| **B2 — so sánh hai năm** | **Không làm.** Không có thanh trượt chia đôi khung (scissor), không có bản đồ chênh cao | B2 trong mục B chưa được duyệt; bản đồ chênh cao là dữ liệu suy ra |
+| **Giải nén `*.bin.gz`** | `gunzip()` nhận diện magic header (`1f 8b 08`); dữ liệu đã được máy chủ giải nén sẵn thì dùng nguyên | `Content-Encoding: gzip` của Vite/nginx làm trình duyệt giải nén trước; dữ liệu gốc vẫn nguyên byte, chỉ khác lớp vận chuyển |
+| **Kết quả loang nước** | Lấy `F`/`W` worker trả về (thuật toán bản gốc), không tính lại ở giao diện | Cùng nguyên tắc với D2: một phép tính, một nguồn |
+| **`?z=` trong URL** | Ưu tiên `?z=` → store mực nước dùng chung → `wl_bay` của bộ → 36,5 (như bản gốc) | Để trang Giới thiệu và nút "Xem mực nước này trong 3D" mở đúng mức nước |
+| **Chụp 4K** | 3840×2160, chú thích `{tên tiếng Anh} · {tên bộ} · {mực nước}` | Nhãn mới không khẳng định dữ kiện, chỉ nêu bộ đang xem và mực nước đang đặt |

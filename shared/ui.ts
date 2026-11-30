@@ -29,6 +29,9 @@ export const UiSchema = z.object({
     /** Đơn vị đặt cạnh số (bản gốc viết cứng trong `<small>`). */
     don_vi_m: z.string(),
     don_vi_luu_luong: z.string(),
+    /** Đơn vị F/W của loang mặt nước (bản gốc: `km²`, `tr. m³`). */
+    don_vi_dien_tich: z.string(),
+    don_vi_the_tich: z.string(),
   }),
   trang_thai: z.object({
     dang_tai: z.string(),
@@ -234,6 +237,8 @@ export const UI_DEFAULT: UiT = {
     dong_menu: 'Đóng menu',
     don_vi_m: 'm',
     don_vi_luu_luong: 'm³/s',
+    don_vi_dien_tich: 'km²',
+    don_vi_the_tich: 'tr. m³',
   },
   trang_thai: {
     dang_tai: 'Đang tải…',
