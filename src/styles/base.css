@@ -234,4 +234,7 @@ input[type='range'] {
 .scr {
   overflow: auto;
   max-width: 100%;
+  /* Giữ con định vị tuyệt đối (ví dụ nhãn `.sr-only` trong ô bảng) bên trong khung cuộn —
+     nếu không, chúng lấy mốc là khối chứa ban đầu và kéo rộng cả trang. */
+  position: relative;
 }

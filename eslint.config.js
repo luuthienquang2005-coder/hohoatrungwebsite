@@ -6,7 +6,7 @@ import prettier from 'eslint-config-prettier';
 import globals from 'globals';
 
 export default tseslint.config(
-  { ignores: ['dist/**', 'release/**', 'node_modules/**', 'reference/**', 'tests/visual/out/**', 'HoaTrung-Twin_DiaHinh_mucnuoc.html'] },
+  { ignores: ['dist/**', 'release/**', 'node_modules/**', 'reference/**', 'tests/visual/out/**', 'playwright-report/**', 'test-results/**', 'HoaTrung-Twin_DiaHinh_mucnuoc.html'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

@@ -45,6 +45,8 @@ export const GioiThieuSchema = z.object({
     lead: Htmlish,
     nhiem_vu: z.array(Htmlish),
     cum_cong_trinh: z.array(Htmlish),
+    /** Chú thích cho bản vẽ đồng mức/nước dâng sinh từ DEM 2026 ở đầu trang. */
+    chu_thich_ban_do: Htmlish,
   }),
   anh: z.object({
     /** Ảnh UAV 2026 trực giao đã tách nền (file trong public/data). */
@@ -52,11 +54,20 @@ export const GioiThieuSchema = z.object({
     alt: z.string(),
     /** Chú thích — gồm mực nước lúc bay, sinh từ dữ liệu. */
     chu_thich_mau: z.string(),
+    /** Dòng chữ đứng trước liên kết Google Earth dưới bản đồ nhỏ — nguyên văn bản gốc. */
+    chu_thich_ban_do_nho: z.string(),
     /** Tâm bản đồ nhỏ + marker (WGS84). */
     ban_do: z.object({
       tam: LatLng,
       zoom: z.number(),
-      markers: z.array(z.object({ latlng: LatLng, nhan: z.string() })),
+      markers: z.array(
+        z.object({
+          latlng: LatLng,
+          nhan: z.string(),
+          /** `diem` = điểm đánh dấu có chấm đỏ; `nhan` = nhãn cố định không có chấm. */
+          kieu: z.enum(['diem', 'nhan']).default('diem'),
+        }),
+      ),
     }),
     google_earth_url: z.string(),
   }),

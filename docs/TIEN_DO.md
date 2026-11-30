@@ -10,7 +10,7 @@
 | 0 | Khảo sát và xác nhận | ✅ Xong | 2026-11-29 | Tách + kiểm `reference/` 43 file; chụp 8 màn × 2 chủ đề (32 ảnh); kiểm 30+ con số của tài liệu phân tích; D1–D11 đã chốt trong `QUYET_DINH.md`; commit khởi tạo. |
 | 1 | Khung dự án, hệ thiết kế, nội dung | ✅ Xong | 2026-11-29 | Vite 8 + React 19 + TS 6 strict, Tailwind v4, Radix, zod, react-router 8 (HashRouter); `shared/` 14 schema; `tools/seed-content.mjs` tất định + 46 test đối chiếu; token 2 chủ đề + máy chiếu; 128 cặp màu đạt AA; khung sidebar/top bar/ngăn kéo/404/`_ds`; 145 ảnh ma trận; 18 e2e. |
 | 2 | Lõi tính toán (engine) + golden | ✅ Xong | 2026-11-30 | 11 module `src/engine/` + lớp `src/workers/engine-service.ts` + `terrain.worker.ts`; test golden 129 ca (4 tệp, gồm 1 tệp vi sai) + toàn bộ 214 ca xanh; typecheck/lint/build sạch; `verify:ref` 43 file khớp. |
-| 3 | Trang Giới thiệu | ⏳ Chưa bắt đầu | — | — |
+| 3 | Trang Giới thiệu | ✅ Xong | 2026-11-30 | Đủ nội dung gốc (hero, UAV/bản đồ, 8 mục vị trí, thước mực nước, 3 mực nước, 3 dung tích + nguồn D3, 3 thẻ đầu mối, 4 bộ địa hình); khoảnh khắc chuyển động đồng mức DEM 2026; 148 ảnh ma trận sạch; 25 e2e + 216 unit xanh. |
 | 4 | Điều tiết hồ + Mô phỏng lũ | ⏳ Chưa bắt đầu | — | Chờ D1, D2, D4, D5, D6. |
 | 5 | Địa hình 3D | ⏳ Chưa bắt đầu | — | Chờ D9. |
 | 6 | Công trình 3D (BIM) | ⏳ Chưa bắt đầu | — | Chờ D2, D10. |
@@ -168,6 +168,35 @@ Các phép vi sai tất định cho `lin`/`interp`/`xHit`/`simulateFlood`/thốn
 
 ### Chưa làm (sang giai đoạn sau)
 - Chưa có giao diện nào gọi engine (theo đúng yêu cầu "CHƯA làm giao diện") — worker mới được gọi từ test.
+
+## Giai đoạn 3 — chi tiết (2026-11-30)
+
+### Đã làm — trang Giới thiệu (`src/pages/gioi-thieu.tsx` + `src/styles/gioi-thieu.css`)
+- **Toàn bộ nội dung bản gốc** lấy từ `content/gioi-thieu.json` (không chuỗi tiếng Việt viết cứng): kicker, tiêu đề, đoạn giới thiệu, Nhiệm vụ, Cụm công trình đầu mối; tab **Ảnh UAV 2026** (caption nguyên văn có `+37,15 m`) / **Vị trí trên ảnh vệ tinh** (Leaflet 1.9.4 thật, nền Esri + lớp địa danh như bản gốc, marker đỏ "Đập Hòa Trung", nhãn cố định "Hồ Hòa Trung", link Google Earth); **Vị trí công trình** 8 dòng; **Thông số hồ chứa** (thước mực nước SVG + 3 mực nước + 3 dung tích giữ `<sub>`); **Công trình đầu mối** 3 thẻ với "Xem 3D"/"Xem 360°"; **Bốn bộ địa hình** với "Xem 3D".
+- **Khoảnh khắc chuyển động duy nhất**: hình đồng mức lòng hồ + 3 vùng nước (MNC → mực nước lúc bay → MNDBT). Hình học sinh **lúc build** bằng `tools/gen-hero-dong-muc.mjs` từ chính DEM 2026 (marching squares + Douglas–Peucker; vùng nước do `floodFill()` của bản gốc) → `src/assets/dong-muc-2026.json` (47 KB, nhúng bundle nên bản offline vẫn có). Hiệu ứng: mask lan nước từ điểm sâu nhất + `pathLength` vẽ dần từng đường đồng mức; tắt hoàn toàn theo `prefers-reduced-motion` / `data-reduce-motion='1'`, khi đó hiển thị trạng thái cuối.
+- **D3 (dung tích nhiều nguồn)**: giữ nguyên chữ bản gốc ("11,01", "10,67", "0,34"), thêm nhãn "theo hồ sơ" và `<details>` ⓘ "Nguồn" liệt kê `nguon` + 4/0/2 giá trị tham chiếu (z14, z23, loang DEM 2023/2026). Không thêm số mới.
+- **Thước mực nước**: port hình học nguyên văn (`PX = 12+(z1−z)/(z1−z0)·296`, viewBox 340×330, 6 mốc đúng thứ tự, dash cho MNDGC/Ngưỡng cống, vạch 5 m suy từ `z0/z1`), màu sang token ngữ nghĩa. Hai chỗ sửa **lỗi trình bày** của bản gốc: giãn nhãn 14 → 16 px cho chữ có dấu, và dời nhãn dải "Dung tích chết" khỏi đường "Ngưỡng cống" (bản gốc để đè).
+- **Trình bày theo khung tên bản vẽ**: "Vị trí công trình", mực nước, dung tích, bảng địa hình đều là `.spec-table` (không lưới thẻ giống nhau). ≤ 767 px các bảng thông số xếp dọc từng dòng để số không bị cuộn khuất; ≤ 1199 px thước và bảng xuống một cột (đọc tốt ở 1024×768).
+- **Liên kết tạm**: "Xem 3D" → `#/ct3d?g=<hạng mục>`; "Xem 360°" → thêm `&x=360` (giai đoạn 9 nối vào trình xem BIM); dòng bảng địa hình → `#/antoan?bo=<id>`.
+
+### Kiểm thử
+- `tests/unit/hero-geo.test.ts` (mới): chạy lại generator `--check` (bắt sửa tay / quên sinh lại) + khẳng định khung vẽ và 3 mức nước = 26,50 / 37,15 / 41,10.
+- `tests/e2e/gioi-thieu.spec.ts` (mới, 7 ca): so **từng chữ/số** DOM với `content/gioi-thieu.json` (hero, 8 dòng vị trí, 3 mực nước + `sgn`, 3 dung tích, 3 thẻ + `href` `#/ct3d?g=…`, bảng 4 bộ); tab bản đồ (marker/nhãn/Google Earth); chuyển động bật/tắt theo reduced-motion + trạng thái cuối.
+- Kết quả cuối: `npm run typecheck` ✔, `npm run lint` ✔, `npm test` **216/216**, `npm run test:e2e` **25/25**, `npm run check:contrast` **128/128**, `npm run shots` **148 ảnh, không tràn ngang, không lỗi console** (đã mở và soát từng khung 360→2560 × 2 chủ đề), `npm run build` ✔ (JS khởi đầu 112,64 KB gzip; chunk `gioi-thieu` 37,10 KB gzip, `leaflet` 43,23 KB gzip tải lười), `npm run verify:ref` 43 file khớp, `npm run seed -- --check` khớp.
+
+### Lỗi tự phát hiện & sửa trong phiên
+1. `dataUrl()` ghép `../public/data/…` → sai khi build/mở `file://`; sửa thành resolve `./data/…` theo `document.baseURI`.
+2. `Tabs.Content forceMount` làm Radix bỏ luôn `hidden` → hai tab cùng hiện; bỏ `forceMount`.
+3. `.sr-only` trong ô bảng lấy mốc định vị là khối chứa ban đầu → kéo rộng cả trang 360→577 px; thêm `position: relative` cho `.scr`.
+4. Đóng ngoặc thừa `@media (max-width: 900px)` khiến Tailwind báo "Missing closing }" (một 500 thoáng qua khi HMR) — đã sửa; đáng chú ý vì `tsc`/`eslint` không bắt được lỗi CSS.
+5. `tools/shots.mjs` báo nhầm tràn ngang cho bảng rộng trong khung cuộn `.scr`; bộ dò nay bỏ qua phần tử đã bị tổ tiên cắt.
+6. Icon "Mở trong Google Earth" rơi xuống dòng (Tailwind đặt `svg{display:block}`) — cho liên kết `inline-flex`.
+7. `eslint.config.js` chưa bỏ qua `playwright-report/`, `test-results/` → lint đọc 4 000 lỗi trong JS báo cáo; đã thêm vào `ignores`.
+8. Thước mực nước hẹp (320 px) làm chữ ~9 px trên máy chiếu; nới cột lên 360 px và xếp dọc ≤ 1199 px.
+
+### Chưa làm (sang giai đoạn sau)
+- `Xem 3D` / `Xem 360°` mới là liên kết có tham số; màn Công trình 3D sẽ đọc `g`/`x` và tách hạng mục ở giai đoạn 6/9.
+- Hero hiện dùng hình đồng mức SVG (tất định, offline); khung 3D DEM xoay chậm như phương án nêu trong prompt **chưa làm** vì cần xem màn Địa hình 3D (giai đoạn 5) để dùng lại cache/worker — ghi lại để chủ dự án quyết.
 
 ---
 

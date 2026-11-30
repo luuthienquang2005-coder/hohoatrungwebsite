@@ -309,6 +309,29 @@ writeJson('content/ui.json', {
     bieu_do_thay_the: 'Bảng số liệu thay thế cho biểu đồ',
     canh_3d_mo_ta: 'Cảnh 3D',
   },
+  gioi_thieu: {
+    xem_3d: 'Xem 3D',
+    xem_360: 'Xem 360°',
+    mo_google_earth: 'Mở trong Google Earth',
+    tab_anh_uav: 'Ảnh UAV 2026',
+    tab_ban_do: 'Vị trí trên ảnh vệ tinh',
+    nhiem_vu: 'Nhiệm vụ',
+    cum_cong_trinh: 'Cụm công trình đầu mối',
+    nguon: 'Nguồn',
+    tham_chieu: 'Tham chiếu',
+    the_ho_so: 'theo hồ sơ',
+    muc_nuoc: 'Mực nước',
+    dung_tich: 'Dung tích',
+    dai_dung_tich_chet: 'Dung tích chết',
+    dai_dung_tich_huu_ich: 'Dung tích hữu ích',
+    dai_gia_cuong: 'Gia cường',
+    thuoc_muc_nuoc: 'Các mốc mực nước hồ',
+    dong_muc_chu: 'Đường đồng mức lòng hồ 2026',
+    bo_dia_hinh: 'Bộ địa hình',
+    nguon_dia_hinh: 'Nguồn dữ liệu',
+    do_phan_giai: 'Bước lưới',
+    cao_do_min_max: 'Khoảng cao độ',
+  },
 });
 
 /* ---------- cao-trinh.json ---------- */
@@ -360,15 +383,23 @@ writeJson('content/gioi-thieu.json', {
     lead: GTXT.lead,
     nhiem_vu: GTXT.nhiem_vu,
     cum_cong_trinh: GTXT.cum_cong_trinh,
+    chu_thich_ban_do:
+      'Hình vẽ từ DEM 2026: đường đồng mức lòng hồ và vùng nước theo mức nước hồ (loang mặt nước đúng thuật toán của màn Địa hình 3D).',
   },
   anh: {
     duong_dan: `./data/${gtAnh.path}`,
     alt: 'Ảnh trực giao UAV – Địa hình năm 2026',
     chu_thich_mau: 'Ảnh trực giao UAV – Địa hình năm 2026 (mặt nước tô theo vùng lòng hồ lúc bay, +37,15 m)',
+    chu_thich_ban_do_nho: 'Hồ Hòa Trung, xã Hòa Liên, huyện Hòa Vang, TP. Đà Nẵng',
     ban_do: {
       tam: GTBD.center,
       zoom: GTBD.zoom,
-      markers: GTBD.markers.map((m) => ({ latlng: m.latlng, nhan: m.label })),
+      markers: GTBD.markers.map((m, i) => ({
+        latlng: m.latlng,
+        nhan: m.label,
+        // Bản gốc: marker thứ nhất là chấm đỏ có tooltip, marker thứ hai là nhãn cố định (rỗng).
+        kieu: i === 0 ? 'diem' : 'nhan',
+      })),
     },
     google_earth_url: GTXT.google_earth_url,
   },

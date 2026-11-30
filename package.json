@@ -11,6 +11,7 @@
     "verify:ref": "node tools/verify-reference.mjs",
     "extract:ref": "node tools/extract-source.mjs",
     "seed": "node tools/seed-content.mjs",
+    "gen:hero": "node tools/gen-hero-dong-muc.mjs",
     "dev": "vite",
     "build": "tsc -p tsconfig.app.json --noEmit && vite build",
     "start": "node tools/not-implemented.mjs \"npm start — máy chủ Fastify\"",

@@ -52,7 +52,13 @@ export function contentUrl(key: ContentKey): string {
   return `./content/${CONTENT_DOCS[key].file}`;
 }
 
-/** Thư mục dữ liệu nặng. */
+/**
+ * Thư mục dữ liệu nặng.
+ *
+ * `rel` trong nội dung đã ở dạng `./data/<tên>` — tương đối với document (index.html),
+ * đúng cả khi chạy dev lẫn bản build `base: './'` / mở bằng `file://`.
+ * Không ghép `../public/`: thư mục `public/` chỉ tồn tại lúc dev, không có trong `dist/`.
+ */
 export function dataUrl(rel: string): string {
-  return new URL(`../public/data/${rel.replace(/^\.\/data\//, '')}`, document.baseURI).toString();
+  return new URL(rel.replace(/^\.\//, ''), document.baseURI).toString();
 }

@@ -115,7 +115,12 @@ try {
           offenders: Array.from(document.querySelectorAll('body *'))
             .filter((el) => {
               const r = el.getBoundingClientRect();
-              return r.right > window.innerWidth + 1 && r.width > 24 && getComputedStyle(el).position !== 'fixed';
+              if (r.right <= window.innerWidth + 1 || r.width <= 24 || getComputedStyle(el).position === 'fixed') return false;
+              // Bảng rộng nằm trong khung cuộn (`.scr`) là hợp lệ — bỏ qua phần tử đã bị cắt.
+              for (let p = el.parentElement; p; p = p.parentElement) {
+                if (getComputedStyle(p).overflowX !== 'visible') return false;
+              }
+              return true;
             })
             .slice(0, 4)
             .map((el) => `${el.tagName.toLowerCase()}.${(el.className || '').toString().split(' ')[0]}`),

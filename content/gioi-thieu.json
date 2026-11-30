@@ -14,12 +14,14 @@
       "Tràn xả lũ",
       "Cống và tháp van",
       "Nhà quản lý"
-    ]
+    ],
+    "chu_thich_ban_do": "Hình vẽ từ DEM 2026: đường đồng mức lòng hồ và vùng nước theo mức nước hồ (loang mặt nước đúng thuật toán của màn Địa hình 3D)."
   },
   "anh": {
     "duong_dan": "./data/gt-anh.webp",
     "alt": "Ảnh trực giao UAV – Địa hình năm 2026",
     "chu_thich_mau": "Ảnh trực giao UAV – Địa hình năm 2026 (mặt nước tô theo vùng lòng hồ lúc bay, +37,15 m)",
+    "chu_thich_ban_do_nho": "Hồ Hòa Trung, xã Hòa Liên, huyện Hòa Vang, TP. Đà Nẵng",
     "ban_do": {
       "tam": [
         16.0781,
@@ -32,14 +34,16 @@
             16.0812,
             108.0592
           ],
-          "nhan": "Đập Hòa Trung"
+          "nhan": "Đập Hòa Trung",
+          "kieu": "diem"
         },
         {
           "latlng": [
             16.0781,
             108.048
           ],
-          "nhan": "Hồ Hòa Trung"
+          "nhan": "Hồ Hòa Trung",
+          "kieu": "nhan"
         }
       ]
     },
