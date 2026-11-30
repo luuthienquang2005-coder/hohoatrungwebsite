@@ -299,3 +299,23 @@ export function totals(data: WaterLevelData): { have: number; missing: number; y
   }
   return { have, missing: miss, years: data.d.length };
 }
+
+/**
+ * Tóm tắt các năm thiếu số liệu thành danh sách gọn để đưa vào KPI toàn chuỗi.
+ * Chỉ dùng quy tắc `partial` của bản gốc; chuỗi năm liên tiếp từ 3 năm trở lên gộp thành
+ * `đầu–cuối` (đúng câu "chủ yếu 2017, 2019–2021, 2025" của bản gốc).
+ */
+export function tomTatNamThieu(stats: ReadonlyArray<YearStat>): string {
+  const ys = stats.filter((r) => r.partial).map((r) => r.y);
+  if (!ys.length) return '';
+  const nhom: string[] = [];
+  let i = 0;
+  while (i < ys.length) {
+    let j = i + 1;
+    while (j < ys.length && (ys[j] as number) === (ys[j - 1] as number) + 1) j++;
+    const count = j - i;
+    nhom.push(count >= 3 ? `${ys[i]}–${ys[j - 1]}` : ys.slice(i, j).join(', '));
+    i = j;
+  }
+  return nhom.join(', ');
+}

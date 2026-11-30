@@ -74,6 +74,15 @@
       "#2a0f45"
     ]
   ],
+  "moc_thang_mau": [
+    22,
+    26.5,
+    33,
+    38,
+    41.1,
+    44.7
+  ],
+  "ghi_chu_so_sanh": "Sổ đo mực nước hồ Hòa Trung lúc 07h00 hằng ngày, 1990–2025 (file MN_HoaTrung_1990-2025_HD_Full.xls). Các năm 2017, 2019, 2020, 2021 và 2025 thiếu nhiều ngày (cột tô nhạt). Các năm này vẫn hiện trên biểu đồ nhưng không được tính vào lớn nhất, nhỏ nhất và trung bình ở trên.",
   "mau": {
     "muc_nuoc": "var(--mnLine)",
     "mndbt": "var(--mnBT)",
@@ -115,6 +124,6 @@
   "nghi_van": {
     "bat": true,
     "nhan": "Nghi vấn",
-    "ghi_chu": "Điểm nhảy bất thường 1 ngày so với hai ngày kề (chênh > 3 m): dữ liệu giữ nguyên, chỉ đánh dấu để đối chiếu sổ đo gốc (D6)."
+    "ghi_chu": "Điểm nhảy bất thường 1 ngày so với cả hai ngày kề (lệch > 1,5 m trong khi hai ngày kề chênh < 0,3 m): dữ liệu giữ nguyên, chỉ đánh dấu để đối chiếu sổ đo gốc (D6)."
   }
 }

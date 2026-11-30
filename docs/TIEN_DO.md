@@ -11,7 +11,7 @@
 | 1 | Khung dự án, hệ thiết kế, nội dung | ✅ Xong | 2026-11-29 | Vite 8 + React 19 + TS 6 strict, Tailwind v4, Radix, zod, react-router 8 (HashRouter); `shared/` 14 schema; `tools/seed-content.mjs` tất định + 46 test đối chiếu; token 2 chủ đề + máy chiếu; 128 cặp màu đạt AA; khung sidebar/top bar/ngăn kéo/404/`_ds`; 145 ảnh ma trận; 18 e2e. |
 | 2 | Lõi tính toán (engine) + golden | ✅ Xong | 2026-11-30 | 11 module `src/engine/` + lớp `src/workers/engine-service.ts` + `terrain.worker.ts`; test golden 129 ca (4 tệp, gồm 1 tệp vi sai) + toàn bộ 214 ca xanh; typecheck/lint/build sạch; `verify:ref` 43 file khớp. |
 | 3 | Trang Giới thiệu | ✅ Xong | 2026-11-30 | Đủ nội dung gốc (hero, UAV/bản đồ, 8 mục vị trí, thước mực nước, 3 mực nước, 3 dung tích + nguồn D3, 3 thẻ đầu mối, 4 bộ địa hình); khoảnh khắc chuyển động đồng mức DEM 2026; 148 ảnh ma trận sạch; 25 e2e + 216 unit xanh. |
-| 4 | Điều tiết hồ + Mô phỏng lũ | ⏳ Chưa bắt đầu | — | Chờ D1, D2, D4, D5, D6. |
+| 4 | Điều tiết hồ + Mô phỏng lũ | ✅ Xong | 2026-11-30 | Z~F~V (4 KPI, 5 mốc, z14/z23, mặt cắt SVG theo tỉ lệ 6/12 px/m, nước dâng/rút mượt), mực nước thực đo (3 chế độ, KPI, tooltip, ngày thiếu, CSV, nhiệt), mô phỏng lũ (5 trận, phát 0,5×–4×, 2 trục, bảng D5). D1/D4/D5/D6 đúng quyết định; 216 unit + 40 e2e xanh. |
 | 5 | Địa hình 3D | ⏳ Chưa bắt đầu | — | Chờ D9. |
 | 6 | Công trình 3D (BIM) | ⏳ Chưa bắt đầu | — | Chờ D2, D10. |
 | 7 | WebGIS + 3D kèm bản đồ | ⏳ Chưa bắt đầu | — | — |
@@ -197,6 +197,35 @@ Các phép vi sai tất định cho `lin`/`interp`/`xHit`/`simulateFlood`/thốn
 ### Chưa làm (sang giai đoạn sau)
 - `Xem 3D` / `Xem 360°` mới là liên kết có tham số; màn Công trình 3D sẽ đọc `g`/`x` và tách hạng mục ở giai đoạn 6/9.
 - Hero hiện dùng hình đồng mức SVG (tất định, offline); khung 3D DEM xoay chậm như phương án nêu trong prompt **chưa làm** vì cần xem màn Địa hình 3D (giai đoạn 5) để dùng lại cache/worker — ghi lại để chủ dự án quyết.
+
+---
+
+## Giai đoạn 4 — chi tiết (2026-11-30)
+
+### Đã làm — `src/pages/dieu-tiet.tsx`, `src/pages/mo-phong-lu.tsx`
+- **Z~F~V** (`src/components/zfv-mat-cat.tsx`, `src/styles/dieu-tiet.css`): port nguyên `06-zfv-cross-section.js` — `X0=-56, X1=95, ZB=20,6, ZT=47, K=6, KZ=12, AX=34`; 4 KPI tính **tại mức đích** bằng `zfvF/zfvV` (làm tròn 2/4 lẻ như bản gốc); thanh 22–45,6 bước 0,01, 5 nút nhanh đảo thứ tự như bản gốc; đổi z14/z23 ghi rõ nguồn (D3). Riêng mặt cắt dùng `useZMucMuot()` nội suy hiển thị 240 ms easing, KPI không đổi theo giá trị đang vẽ. Lưu lựa chọn z/bảng/năm/chế độ/trận vào `localStorage` (giai đoạn 5–6 cùng đọc store `src/state/muc-nuoc.ts`).
+- **Mực nước thực đo** (`src/viewers/charts/mn-chart.ts`, `mn-heat.ts`, `st-chart.ts`, `src/engine/wl-stats.ts`): port 3 script gốc `04`/`05`, giữ nguyên ZMIN 20/ZMAX 46, thang ngày thiếu, năm nhuận, 4 đường tham chiếu, tooltip, ◀ ▶ + phím ←/→, nhấp năm ở toàn chuỗi, bảng + CSV và bản đồ nhiệt. **D1**: `thamChieu()` áp ghi đè `caoTrinh.ghi_de['bieu-do-muc-nuoc'].mndgc` ngay khi vẽ (43,26), không sửa `content/muc-nuoc.json`. **D6**: `suspectPoints()` Only đánh dấu 10 điểm (ký hiệu + tooltip "nghi vấn, chưa xác minh" + số trước/giữa/sau), nút bật/tắt, không sửa/xoá số liệu.
+- **Mô phỏng lũ** (`src/viewers/charts/flood-chart.ts`, `src/styles/mo-phong-lu.css`): 5 trận, vòng phát `dtm·spd·tend/12` đúng `tick()` bản gốc, 0,5×–4×, thanh 0–1000, nhấp/kéo biểu đồ tua thời gian, 4 KPI + pha + chú thích lấy từ `simulateFlood()` (golden z14), biểu đồ hai trục 3 mốc. **D4** nhãn nguồn luôn hiện; **D5** bảng "Mô hình ↔ Thiết kế" so sánh số mô phỏng với REP, có câu ghi chú "chênh lệch là số của hai nguồn, không phải sai số hiệu chỉnh".
+- **Biểu đồ dùng chung** (`src/viewers/charts/canvas.ts`): DPR ≤ 2, vẽ lại theo ResizeObserver (hãm 80 ms), đổi chủ đề/máy chiếu/giảm chuyển động, font tải xong; gỡ toàn bộ listener và observer khi rời màn. Tooltip kẹt trong khung, canvas `touch-action: none` để tua bằng ngón tay.
+- `src/app/routes.ts`: `#mucnuoc`, `#mophonglu` trỏ tới trang thật (thay trang "đang xây dựng"); không thay hash cũ.
+
+### Kiểm thử
+- `tests/e2e/dieu-tiet.spec.ts` (9 ca) + `tests/e2e/mo-phong-lu.spec.ts` (6 ca), số kỳ vọng đọc thẳng từ `reference/golden/golden-values.json` (z23@41,1 → 1,2641 / 10,1827; z23@43,26; z14@41,1; 5 trận lũ), nhãn đọc từ `content/`: KPI, nút nhanh, đổi bảng, thanh trượt + nhớ lựa chọn, mặt cắt, ◀▶ + phím ←/→, 3 chế độ, CSV, nhiệt, D6, phát/dừng/tốc độ/tua, D4, D5.
+- Kết quả: `npm run typecheck` ✔, `npm run lint` ✔, `npm test` **216/216**, `npm run test:e2e` **40/40**, `npm run check:contrast` **152/152**, `npm run shots` **148 ảnh, không tràn ngang, không lỗi console** (đã mở ảnh 390/1366 ở cả 2 chủ đề để soát), `npm run verify:ref` 43 file khớp, `npm run seed -- --check` khớp, `npm run build` ✔ (JS khởi đầu 113,28 KB gzip; `dieu-tiet` 11,26 KB, `mo-phong-lu` 3,95 KB tải lười).
+
+### Lỗi tự phát hiện & sửa trong phiên
+1. `.seg > .btn { background: transparent }` thắng `.btn.on` (độ ưu tiên 0,2,1 > 0,2,0) → chữ trắng trên nền trắng; thêm rule `.seg > .btn.on, .seg > .btn[aria-pressed='true']` khai báo sau trong `base.css`. Ảnh 1366 sáng đã soát lại sau khi sửa.
+2. `flood-chart.ts` vẽ nhãn thời điểm `0,0` chồng lên ô "600"/"m³/s" đầu biểu đồ; bỏ nhãn thừa, dời "m³/s" vào trong khung như bản gốc.
+3. Chọn trận lũ ban đầu dùng `<select>`, khác `#flPick` của bản gốc (5 nút) → đổi thành hàng nút `.fl-chon`, bỏ CSS chết.
+4. `react-hooks/*`: dời ghi `veRef` ra khỏi lúc render (`canvas.ts`), đổi `.map` có biến tăng dần trong `useMemo` thành `reduce` (`zfv-mat-cat.tsx`), đưa `setState` trong effect qua `requestAnimationFrame` (`useZMucMuot`), dùng `tpRef/lucRef/chayRef` cho vòng phát (không `setState` lồng nhau).
+5. Lỗi BOM chữ cái (U+FEFF) trong template literal gây `no-irregular-whitespace`; thay bằng `String.fromCharCode(0xfeff)`.
+6. `content/muc-nuoc.json` và `shared/muc-nuoc.ts` bổ sung `moc_thang_mau`, `nhan_thang_mau`, `ghi_chu_nhiet`, `ghi_chu_so_sanh` để khớp mã gốc và seed (có test đối chiếu).
+7. Ảnh chụp cũ của 390 px vẫn hiện trang "đang xây dựng" do chụp trước khi nối route; đã chụp lại toàn ma trận sau khi nối.
+
+### Chưa làm (sang giai đoạn sau)
+- Nút "Xem mực nước này trong 3D" dẫn tới `#/antoan?z=…`; màn Địa hình 3D (giai đoạn 5) sẽ đọc tham số `z` đó.
+- Mô phỏng lũ chưa chiếu đồng thời lên 3D (ý tưởng nhánh cũ "Diễn biến lũ"); làm ở giai đoạn 6 sau khi có BIM Viewer, lấy Q/Z từ kết quả `simulateFlood()` (không tính lại bằng m của BIM — D2).
+- Bản đồ nhiệt hiện là chế độ xem bổ trợ; chưa cho phép sửa điểm nghi vấn D6 (chờ sổ đo gốc B4).
 
 ---
 

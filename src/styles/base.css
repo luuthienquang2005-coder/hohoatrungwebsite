@@ -207,6 +207,13 @@
   border-right: 0;
 }
 
+/* Trạng thái chọn phải ĐÈ quy tắc `.seg > .btn` ở trên (cùng độ ưu tiên, nhưng khai báo sau). */
+.seg > .btn.on,
+.seg > .btn[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
 /* ---------- khung/card ---------- */
 .card {
   background: var(--surface);

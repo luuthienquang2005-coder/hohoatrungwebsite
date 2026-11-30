@@ -27,6 +27,8 @@ export const MucNuocSchema = z.object({
   ),
   truc: z.object({ zmin: z.number(), zmax: z.number() }),
   thang_mau_nhiet: z.array(z.tuple([z.number(), z.string()])),
+  /** Các mốc đặt vạch trên thang màu (nguyên văn mảng `[[z, nhãn],…]` của `scale()`). */
+  moc_thang_mau: z.array(z.number()),
   /** Màu đường mực nước/KPI. */
   mau: z.object({
     muc_nuoc: z.string(),
@@ -62,6 +64,8 @@ export const MucNuocSchema = z.object({
     avg: z.object({ t: z.string(), l: z.string() }),
   }),
   /** Điểm nghi vấn D6 (10 điểm) — hiển thị dấu "nghi vấn", không sửa dữ liệu. */
+  /** Ghi chú nguồn dưới chế độ "So sánh thông số" (nguyên văn bản gốc). */
+  ghi_chu_so_sanh: z.string(),
   nghi_van: z.object({
     bat: z.boolean(),
     nhan: z.string(),

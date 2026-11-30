@@ -109,6 +109,13 @@ const TEXT_PAIRS = [
   ['c-qxa', 'bg', 1, 'Q xả / nền trang'],
   ['c-zho', 'bg', 1, 'Z hồ / nền trang'],
   ['earth', 'surface', 1, 'đất/công trình / bề mặt'],
+  // bí danh của module vẽ biểu đồ (tên biến giữ theo bản gốc)
+  ['mute', 'panel', 1, 'nhãn biểu đồ mờ / panel'],
+  ['mnLine', 'panel', 1, 'đường mực nước / panel'],
+  ['mcWaterTop', 'surface', 1, 'mực nước mặt cắt / bề mặt'],
+  ['stBar', 'surface', 1, 'cột thống kê / bề mặt'],
+  ['stHi', 'surface', 1, 'cột cao nhất / bề mặt'],
+  ['stLo', 'surface', 1, 'cột thấp nhất / bề mặt'],
 ];
 
 /** Thành phần UI ≥ 3:1 */

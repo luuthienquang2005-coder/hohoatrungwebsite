@@ -50,6 +50,20 @@
 
   /* biến gốc của bản gốc (giữ tên để port biểu đồ dễ đối chiếu) */
   --mnLine: var(--c-mnline);
+  --mnCmp: var(--c-qxa);
+  --mnBand: rgba(26, 95, 159, 0.18);
+
+  /* bí danh dùng trong module vẽ (tên biến của bản gốc → token của hệ thiết kế mới) */
+  --panel: var(--surface);
+  --mute: var(--ink-3);
+  --chip: var(--surface-3);
+  --none: var(--line-strong);
+  --acc: var(--accent);
+  --stBar: var(--c-qden);
+  --stHi: var(--bad);
+  --stLo: var(--warn);
+  --mcWater: rgba(26, 95, 159, 0.55);
+  --mcWaterTop: var(--accent);
   --mnBT: var(--c-mndbt);
   --mnC: var(--c-mnc);
   --mnDay: var(--c-day);
@@ -152,6 +166,9 @@
   --c-qxa: #f4a35f;
   --c-zho: #66d2d8;
   --c-mnline: #78b4f0;
+
+  --mnBand: rgba(95, 185, 205, 0.2);
+  --mcWater: rgba(95, 185, 205, 0.55);
 
   --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
   --shadow-2: 0 4px 16px rgb(0 0 0 / 0.5);

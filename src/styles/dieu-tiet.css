@@ -1,0 +1,573 @@
+/**
+ * dieu-tiet.css — màn Điều tiết hồ (Z~F~V + mực nước thực đo), giai đoạn 4.
+ *
+ * Chỉ dùng token trong tokens.css (mọi cặp màu đã qua `tools/check-contrast.mjs`).
+ * Màu ngữ nghĩa: `--mcTcs/--mcDinh/--mcLkt/--mcDgc/--mcBt/--mcMnc` cho mốc cao trình,
+ * `--mnLine` cho đường thực đo, `--flQi`… do biểu đồ tự đọc từ token.
+ */
+
+/* ---------- khối chung ---------- */
+.dieu-tiet {
+  display: grid;
+  gap: var(--sp-5);
+  align-content: start;
+}
+
+.dt-hd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.dt-hd h2 {
+  margin: 0;
+  font-size: var(--fs-5);
+  line-height: var(--lh-tight);
+}
+
+.dt-zfv,
+.dt-mn {
+  display: grid;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+
+/* ---------- Z~F~V: 4 KPI ---------- */
+.dt-kpi {
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.dt-kpi b {
+  display: block;
+  margin-top: 2px;
+}
+
+/* ---------- thanh trượt + nút nhanh ---------- */
+.dt-slider {
+  display: grid;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.dt-slider-nhan,
+.lbl {
+  font-size: var(--fs-1);
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.dt-slider input[type='range'] {
+  width: 100%;
+  height: 28px;
+  margin: 0;
+}
+
+.dt-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+}
+
+/* ---------- mặt cắt ---------- */
+.dt-mat-cat-khung {
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  background: var(--surface-2);
+  padding: var(--sp-2);
+}
+
+.dt-mat-cat {
+  display: block;
+  width: 100%;
+  min-width: 720px;
+  height: auto;
+}
+
+.dt-nuoc-fill {
+  fill: var(--mcWater);
+}
+
+.dt-nuoc-mat {
+  stroke: var(--mcWaterTop);
+  stroke-width: 1.6;
+}
+
+.dt-day {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.dt-moc-line {
+  stroke-width: 1;
+}
+
+.dt-moc-nhan {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.dt-thoc-nhan {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  fill: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.dt-thoc-vach {
+  stroke: var(--ink-3);
+  stroke-width: 1;
+}
+
+.dt-do line {
+  stroke: var(--ink-2);
+  stroke-width: 1;
+}
+
+.dt-do text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--ink-2);
+}
+
+.dt-cham {
+  fill: var(--mcWaterTop);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+/* ---------- ghi nguồn dưới mặt cắt ---------- */
+.dt-nguon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-1);
+  color: var(--ink-3);
+}
+
+.dt-nguon .chip,
+.mnst-chips .chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--sp-2);
+  border-radius: var(--r-pill);
+  background: var(--chip);
+  color: var(--ink-2);
+  font-size: var(--fs-0);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.dt-nguon .chip:first-child {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.dt-nguon .btn {
+  margin-left: auto;
+}
+
+/* ---------- mực nước thực đo: thanh điều khiển ---------- */
+.dt-dieu-khien {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.mn-nam {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+.mn-nam select,
+.fl-chon select {
+  min-height: 32px;
+  padding: 0 var(--sp-2);
+  font-size: var(--fs-1);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+}
+
+/* ---------- KPI mực nước ---------- */
+.mn-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.kpi {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line-strong);
+  border-radius: var(--r-2);
+  padding: var(--sp-2) var(--sp-3);
+  display: grid;
+  gap: 1px;
+  align-content: start;
+  min-width: 0;
+}
+
+.kpi .l {
+  font-size: var(--fs-0);
+  color: var(--ink-2);
+}
+
+.kpi b {
+  font-family: var(--font-display);
+  font-size: var(--fs-5);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.kpi b small {
+  font-family: var(--font-ui);
+  font-size: var(--fs-0);
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+.kpi .s {
+  font-size: var(--fs-0);
+  color: var(--ink-3);
+}
+
+.kpi.warn {
+  border-left-color: var(--warn);
+}
+
+.kpi.warn b {
+  color: var(--warn);
+}
+
+.kpi.bad {
+  border-left-color: var(--bad);
+}
+
+.kpi.bad b {
+  color: var(--bad);
+}
+
+.kpi.none {
+  border-left-color: var(--none);
+}
+
+/* ---------- khung biểu đồ ---------- */
+.mn-cv {
+  position: relative;
+  height: min(62vh, 520px);
+  min-height: 300px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.mn-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.mn-cv.st-canvas {
+  cursor: pointer;
+}
+
+/* ---------- tooltip ---------- */
+.mn-tip {
+  position: absolute;
+  z-index: 3;
+  max-width: 290px;
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-2);
+  box-shadow: var(--shadow-2);
+  font-size: var(--fs-0);
+  line-height: 1.45;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.mn-tip b {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.mn-tip div {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+.mn-tip i {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.mn-tip .mute {
+  color: var(--ink-3);
+  display: block;
+}
+
+.nghi-van-text {
+  color: var(--warn);
+}
+
+/* ---------- chú giải ---------- */
+.mn-leg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-4);
+  font-size: var(--fs-0);
+  color: var(--ink-2);
+}
+
+.mn-leg span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+.mn-leg i {
+  width: 18px;
+  height: 0;
+  border-top: 2px solid var(--c, var(--mnLine));
+}
+
+.mn-leg i.dash {
+  border-top-style: dashed;
+}
+
+.mn-tro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+/* ---------- bản đồ nhiệt ---------- */
+.mn-nhiet {
+  border-top: 1px solid var(--line);
+  padding-top: var(--sp-2);
+}
+
+.mn-nhiet summary {
+  cursor: pointer;
+  font-size: var(--fs-1);
+  font-weight: 600;
+  color: var(--ink-2);
+  padding: var(--sp-1) 0;
+}
+
+.mn-nhiet-khung {
+  position: relative;
+  overflow-x: auto;
+}
+
+.mn-nhiet-canvas {
+  display: block;
+  width: 100%;
+  min-width: 640px;
+  cursor: crosshair;
+}
+
+.mn-scale {
+  display: grid;
+  gap: var(--sp-1);
+  margin: var(--sp-2) 0;
+}
+
+.mn-scale .bar {
+  height: 10px;
+  border-radius: var(--r-1);
+  border: 1px solid var(--line);
+}
+
+.mn-scale .tk {
+  position: relative;
+  height: 18px;
+  font-size: var(--fs-0);
+  color: var(--ink-3);
+}
+
+.mn-scale .tk span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.mn-scale .tk span:first-child {
+  transform: none;
+}
+
+.mn-scale .tk span:last-child {
+  transform: translateX(-100%);
+}
+
+.mnmiss {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  font-size: var(--fs-0);
+  color: var(--ink-3);
+}
+
+.mnmiss i {
+  width: 16px;
+  height: 10px;
+  border-radius: 2px;
+  border: 1px dashed var(--none);
+}
+
+/* ---------- so sánh thông số ---------- */
+.dt-ss {
+  display: grid;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.mnst-kpi {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+
+.mnst-kpi > div {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  padding: var(--sp-2) var(--sp-3);
+  display: grid;
+  gap: 1px;
+}
+
+.mnst-kpi .l {
+  font-size: var(--fs-0);
+  color: var(--ink-2);
+}
+
+.mnst-kpi b {
+  font-family: var(--font-display);
+  font-size: var(--fs-5);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.mnst-kpi b small {
+  font-family: var(--font-ui);
+  font-size: var(--fs-0);
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+.mnst-kpi b.hi {
+  color: var(--stHi);
+}
+
+.mnst-kpi b.lo {
+  color: var(--stLo);
+}
+
+.mnst-kpi .s {
+  font-size: var(--fs-0);
+  color: var(--ink-3);
+}
+
+.mnst-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-4);
+  padding: var(--sp-2) var(--sp-1) 0;
+  font-size: var(--fs-0);
+  color: var(--ink-3);
+}
+
+.mnst-foot .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: var(--sp-1);
+  border-radius: 50%;
+  background: var(--stHi);
+}
+
+.mnst-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+}
+
+.mnst-src {
+  margin: 0;
+  max-width: var(--measure);
+}
+
+.dt-bang table td.warn,
+.spec-table td.warn {
+  color: var(--warn);
+}
+
+/* ---------- màn hẹp ---------- */
+@media (max-width: 767px) {
+  .dt-hd {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dt-nguon .btn {
+    margin-left: 0;
+  }
+
+  .mn-cv {
+    height: min(52vh, 420px);
+    min-height: 260px;
+  }
+
+  .mnst-kpi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 559px) {
+  .mn-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mnst-kpi {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kpi b {
+    font-size: var(--fs-4);
+  }
+
+  .dt-presets .btn {
+    flex: 1 1 auto;
+  }
+}
+
+/* ---------- chế độ máy chiếu: nét đậm hơn ---------- */
+:root[data-projector='1'] .dt-mat-cat .dt-nuoc-mat,
+:root[data-projector='1'] .mn-leg i {
+  stroke-width: 2.4;
+}
+
+:root[data-projector='1'] .mn-tip {
+  font-size: var(--fs-1);
+}
