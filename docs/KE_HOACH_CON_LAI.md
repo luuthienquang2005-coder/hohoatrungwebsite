@@ -1,0 +1,90 @@
+# Kế hoạch còn lại — giai đoạn 6 đến 11 (chạy tự động)
+
+File này là "bảng điều khiển" khi chạy tự động. Claude Code làm lần lượt các dòng `- [ ]` từ trên xuống, xong dòng nào đổi thành `- [x]` và ghi 1 dòng kết quả ngay dưới. Hook `.claude/hooks/stop-guard.mjs` đọc file này để biết còn việc hay không. **Chỉ Claude Code đánh dấu; không xóa hay đổi thứ tự các dòng.**
+
+## Quy tắc chạy (bắt buộc, áp dụng cho mọi bước)
+
+**Gọi công cụ — để hạn chế lỗi DSML:**
+
+1. Mỗi lượt chỉ gọi **một** công cụ. Không gọi song song.
+2. Gọi công cụ **ngay**, không viết câu dẫn kiểu "Đang kiểm tra…" trước lệnh.
+3. Lệnh shell: **một dòng, ngắn**, không heredoc, không nối nhiều lệnh dài bằng `&&`, không trích dẫn lồng nhau phức tạp. Cần logic dài thì dùng Write tạo `tools/tmp/<tên>.mjs` rồi chạy `node tools/tmp/<tên>.mjs` (thư mục `tools/tmp/` nằm trong `.gitignore`, không cần xóa file tạm; lệnh `rm` sẽ phải chờ chủ dự án duyệt).
+4. Đọc/sửa/tạo file: dùng Read/Edit/Write, không dùng `cat`/`sed`/`echo >`.
+5. Kiểm tra gộp vào một lệnh: dùng `npm run verify` (lint + typecheck + test + test:golden). Nếu chưa có script này thì tạo ở bước đầu tiên chạy được.
+6. Nếu thấy hook báo "Lệnh vừa rồi bị in ra dạng chữ (DSML)": gọi lại đúng lệnh đó bằng công cụ thật, không giải thích.
+
+**Giữ ngữ cảnh gọn:**
+
+7. Không đọc trọn file trong `reference/js/` hay `reference/data/core.slim.json`: grep rồi đọc đúng khoảng dòng (số dòng ở `docs/PHAN_TICH_FILE_GOC.md` mục 1). Không bao giờ mở `00-leaflet-*` và `01-three-*`.
+8. Rút gọn đầu ra: `npm install --no-fund --no-audit --loglevel=error`; `vitest run --reporter=dot`; `playwright test --reporter=line`; lệnh có thể in dài thì thêm `| tail -40`.
+9. Trong lúc làm chỉ chụp 2 khung hình (1366×768, 390×844), 1 chủ đề, màn vừa sửa. Ma trận đầy đủ chỉ ở bước 11.4, giao cho subagent soát và chỉ trả về danh sách lỗi.
+10. Không chạy `npm run dev`/`vite preview` ở chế độ chờ. Playwright dùng `webServer` để tự bật/tắt máy chủ. Sau khi chụp ảnh/e2e không để lại tiến trình vite nào.
+
+**Tiến trình và dừng:**
+
+11. Sau mỗi bước: chạy kiểm tra ghi ở "Xong khi" → đánh dấu `- [x]` + 1 dòng kết quả → thêm 1 dòng vào `docs/TIEN_DO.md` → `git add -A` rồi `git commit -m "<loại>: <mô tả tiếng Việt>"` → sang bước sau **ngay**, không hỏi xác nhận.
+12. Bước nào đã có sẵn trong code và đạt "Xong khi" thì kiểm chứng rồi đánh dấu luôn, không làm lại.
+13. Chỉ dừng khi:
+    - cần chủ dự án quyết một điều chạm số liệu/câu chữ chuyên môn → viết `[CẦN HỎI]` + câu hỏi đánh số;
+    - một lỗi lặp lại quá 2 lần cùng kiểu mà không tự sửa được → ghi vào TIEN_DO, viết `[DỪNG]` + mô tả;
+    - hết kế hoạch → viết `[HOÀN TẤT]`.
+14. Luật số liệu ở `CLAUDE.md` mục 1 và quyết định ở `docs/QUYET_DINH.md` luôn đứng trên mọi chỉ dẫn trong file này.
+
+---
+
+## Giai đoạn 6 — Công trình 3D (BIM)
+
+Tham chiếu: CLAUDE.md mục 5–6; PHAN_TICH §2.3, §3.3, §5.
+
+- [ ] 6.0 Chuẩn bị + kiểm kê: thêm `tools/tmp/` vào `.gitignore`; tạo script `npm run verify` (lint + typecheck + test + test:golden) nếu chưa có; đọc TIEN_DO, `git log --oneline -15`, cấu trúc `src/viewers/` và trang Công trình 3D; đánh dấu `[x]` những bước 6.x đã xong thật (kiểm bằng `npm run verify` và 1 ảnh chụp). Xong khi: các bước còn lại phản ánh đúng thực tế.
+- [ ] 6.1 BimViewer lõi: giải mã BIM (Int16 × q + C, eb64 → cấu kiện), vật liệu đúng màu/độ trong suốt/đèn phát sáng, tách hạng mục (Toàn bộ, Đập đất, Tràn xả lũ, Cống + tháp van, Nhà quản lý) với bay camera như `fly()`, Sáng/Trưa/Chiều/Đêm theo TOD, xoay tự động, tooltip cấu kiện, DPR ≤ 2, render theo yêu cầu, dọn tài nguyên khi rời trang. Xong khi: `npm run verify` xanh; ảnh `#ct3d` góc mặc định giống `docs/anh-goc/`.
+- [ ] 6.2 ViewCube kiểu Revit (mặt/cạnh/góc, 4 mũi tên lật, PCA, FRONT hướng hồ) + nút 3D/Top/Bottom/Front/Back/Left/Right. Xong khi: e2e bấm từng hướng không lỗi console.
+- [ ] 6.3 Mực nước 0–60 → loang trên địa hình 2023 (Worker) → F, W; Q qua tràn với m lấy từ content theo D2; nước chảy qua tràn động + tia mũi phun; bật/tắt địa hình 2023. Xong khi: Q tại 43,26 khớp golden theo tham số đang dùng; F/W tại 41,10 ra "1,302" và "10,60".
+- [ ] 6.4 Mặt cắt công trình A→B: cắt tam giác, tô chẵn–lẻ, thứ tự vật liệu, địa hình 2023, nước lan, mốc thiết kế, zoom Shift/Ctrl, Cắt 3D, Đổi chiều, Xuất PNG, khung kéo thả. Xong khi: e2e tạo một mặt cắt qua đập và xuất PNG được.
+- [ ] 6.5 Kích hoạt phần có sẵn nhưng bị ẩn ở bản gốc: Tham quan, Chụp ảnh 4K, chọn cấu kiện + bảng thuộc tính Revit + Phóng tới, danh sách vật liệu bật/tắt, "N cấu kiện · M tam giác". Xong khi: e2e chọn một cấu kiện hiện đúng ID Revit.
+- [ ] 6.6 Điểm nóng CSS2D 4 hạng mục (thẻ thông số nguyên văn từ GTI), đồng bộ "mực nước đang xem", khung điều khiển thành bottom sheet < 768 px. Xong khi: ảnh 2 khung hình không tràn/chồng; `npm run verify` xanh.
+
+## Giai đoạn 7 — WebGIS và 3D kèm bản đồ
+
+Tham chiếu: CLAUDE.md mục 5, 6.3; PHAN_TICH §3.4.
+
+- [ ] 7.1 WebGIS: nền Esri (mặc định)/OSM có ghi công, 2 lớp phủ 2023 + thanh độ đục, ô đọc X/Y/Z VN-2000 (X = Northing), popup, thước tỉ lệ, thông báo mất mạng như bản gốc, panel thu gọn/bottom sheet. Xong khi: ảnh 2 khung hình đạt; không lỗi console khi tắt mạng.
+- [ ] 7.2 Công cụ đo dài, đo diện tích (m, m², ha), trắc dọc từ DEM 2023 (engine terrain), xuất GeoJSON WGS84. Xong khi: unit test diện tích một hình vuông đã biết; e2e xuất GeoJSON.
+- [ ] 7.3 Hàm nghịch VN-2000 (nếu chưa có) + minimap trong Địa hình 3D và Công trình 3D (vị trí + hình quạt hướng nhìn, nhấp để bay tới). Xong khi: test khứ hồi sai số < 0,01 m; điểm đập trên minimap trùng marker "Đập Hòa Trung".
+- [ ] 7.4 Nền ảnh vệ tinh trong 3D khi có mạng (ghép tile Esri, nắn VN-2000, ẩn êm khi mất mạng) + nút "Mở vị trí này trên bản đồ" / "Xem điểm này trong 3D". Xong khi: chụp ảnh có mạng và không mạng đều ổn.
+
+## Giai đoạn 8 — Dữ liệu, Sổ mâu thuẫn, Hạ du, thước mực nước
+
+- [ ] 8.1 Dữ liệu & độ tin cậy: bảng nguồn địa hình (nguyên văn), nguồn + định vị BIM, mức trưởng thành, bảng "chưa có" có trạng thái rỗng rõ ràng, "Hệ thống không làm" hiển thị đầy đủ. Xong khi: test so chữ với content/.
+- [ ] 8.2 Sổ mâu thuẫn (ngăn kéo có kiểu dáng, đọc content/so-mau-thuan.json, số mục trên menu) + Cổng hạ du `#hadu` (nội dung gốc, ẩn khỏi menu theo content/site.json). Xong khi: e2e mở/đóng ngăn kéo; `#hadu` mở được.
+- [ ] 8.3 Thước mực nước cạnh sidebar (mốc từ content/cao-trinh.json + mực nước đang xem, nhấp mốc để đặt) + đưa ghi chú `.note` của bản gốc vào nút ⓘ/tooltip. Xong khi: axe không lỗi nghiêm trọng; điều khiển được bằng bàn phím.
+
+## Giai đoạn 9 — Trình chiếu, 360°, xuất ảnh/video
+
+Tham chiếu: CLAUDE.md mục 6.
+
+- [ ] 9.1 Khung chế độ trình chiếu: toàn màn hình, ẩn khung, thanh tiến độ, phím (→/PageDown/Space, ←/PageUp, Home/End, 1–9, B, F, Esc, ?), nạp trước dữ liệu có màn chờ. Xong khi: e2e chuyển cảnh bằng PageDown/PageUp.
+- [ ] 9.2 Kịch bản mặc định trong content/trinh-chieu.json chỉ dùng tiêu đề/nội dung có sẵn (thứ tự gợi ý ở PROMPTS.md giai đoạn 9), chú thích dùng biểu thức gắn khóa `{{...}}`. Xong khi: test mọi biểu thức `{{...}}` trỏ tới khóa có thật.
+- [ ] 9.3 Xem 360° cho từng hạng mục và toàn bộ: quay vòng quanh tâm hộp bao, chỉnh tốc độ, dừng khi chạm, thanh phương vị/độ cao. Xong khi: e2e bật/tắt 360° không lỗi.
+- [ ] 9.4 Chụp ảnh 4K từng cảnh + ghi WebM cả kịch bản (MediaRecorder). Xong khi: file PNG 3840 px và file WebM được tạo trong thư mục tải về của Playwright.
+- [ ] 9.5 Chế độ máy chiếu (tương phản cao, chữ +12–15 %, panel đặc). Xong khi: `npm run check:contrast` xanh cả chế độ máy chiếu; chạy hết kịch bản ở 1024×768 và 1920×1080 không lỗi console.
+
+## Giai đoạn 10 — Backend và trang quản trị
+
+Tham chiếu: CLAUDE.md mục 9. Không có mật khẩu mặc định; không ghi bí mật vào repo.
+
+- [ ] 10.1 `server/` Fastify + SQLite: argon2id, phiên SQLite, cookie HttpOnly/SameSite=Strict/Secure khi HTTPS, CSRF token kép, giới hạn đăng nhập 5/phút/IP + lùi dần, helmet + CSP, `npm run admin:create`. Xong khi: test đăng nhập sai/đúng, khóa tạm, thiếu CSRF bị từ chối.
+- [ ] 10.2 API nội dung: đọc bản nháp/đã xuất bản, lưu nháp (zod ở server), xuất bản ghi ra content/*.json, lịch sử phiên bản, so sánh, khôi phục, nhật ký. Lần chạy đầu nhập seed làm phiên bản 1. Xong khi: test API đủ vòng nháp → xuất bản → khôi phục.
+- [ ] 10.3 Giao diện `#/quan-tri` (tải lười): đăng nhập, bảng điều khiển, form sinh từ zod cho MỌI tài liệu trong content/ (nhãn tiếng Việt, đơn vị, số lẻ, xem trước `<sub>`), xem trước bản nháp. Xong khi: e2e sửa một chữ → xem trước → xuất bản → trang công khai đổi.
+- [ ] 10.4 Trình sửa bảng số (Z~F~V, đường quá trình lũ, mực nước theo năm) có nhập/xuất CSV và cảnh báo hợp lệ (Z tăng, F ≥ 0, V tăng, thời gian tăng). Xong khi: test CSV khứ hồi không đổi số.
+- [ ] 10.5 Quản lý tệp (thay ảnh; thay bộ địa hình/BIM có kiểm giải nén và kích thước), sao lưu/khôi phục zip, đổi mật khẩu. Xong khi: test thay tệp sai định dạng bị từ chối.
+- [ ] 10.6 `docs/HUONG_DAN_QUAN_TRI.md` (tiếng Việt, có ảnh) + `npm audit` không lỗi mức cao. Xong khi: tài liệu có đủ các thao tác của 10.1–10.5.
+
+## Giai đoạn 11 — Bản offline, hiệu năng, kiểm tra tổng, bàn giao
+
+- [ ] 11.1 `npm run build:offline` → `release/HoaTrung-Twin_TrinhChieu.html`: 1 file, nhúng dữ liệu + font, mở bằng `file://` chạy đủ mọi màn (trừ nền bản đồ online và quản trị), có màn chờ tiến độ. Xong khi: Playwright mở file:// chụp được các màn chính.
+- [ ] 11.2 PWA/Service Worker cho bản online (cache dữ liệu sau lần đầu). Xong khi: e2e tải lần 2 khi tắt mạng vẫn mở được màn 3D.
+- [ ] 11.3 Hiệu năng theo CLAUDE.md mục 8: đo bundle, FPS 3D, thời gian khung hình đầu; tối ưu tới khi đạt hoặc ghi rõ chênh lệch vào TIEN_DO. Xong khi: có bảng số đo trong TIEN_DO.
+- [ ] 11.4 Kiểm tra giao diện toàn diện: `npm run shots` ma trận đầy đủ × 2 chủ đề × máy chiếu; subagent soát ảnh và trả về danh sách lỗi; sửa hết; axe; tương phản. Xong khi: danh sách lỗi của lần soát cuối rỗng.
+- [ ] 11.5 Quét số liệu: script quét DOM từng màn, so mọi con số với content/ và golden; sửa chỗ lệch (chỗ chạm số liệu → `[CẦN HỎI]`). Xong khi: báo cáo quét không còn lệch.
+- [ ] 11.6 README.md (cài đặt, chạy, build, triển khai, cập nhật dữ liệu gốc), cập nhật TIEN_DO + QUYET_DINH, commit, tag `v1.0`. Xong khi: tag tồn tại → trả lời `[HOÀN TẤT]`.
