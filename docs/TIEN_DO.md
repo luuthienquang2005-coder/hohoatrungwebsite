@@ -310,6 +310,13 @@ Các phép vi sai tất định cho `lin`/`interp`/`xHit`/`simulateFlood`/thốn
 - **Hai lỗi thật đã sửa:** (1) nhóm nút "Hướng nhìn" không có trạng thái đang chọn — bản gốc bật `.on` cho nút vừa bấm (`home()`/`look()`), nay có `aria-pressed` + `.on`; (2) mũi tên lật trên ViewCube đổi hướng nhìn nhưng không báo lại cho trang, nên nút trong nhóm vẫn chỉ nút cũ — nay `datOnHuongDoi` nối vào `setHuongDang`.
 - `npm run verify` xanh sau thay đổi.
 
+### Bước 6.3 — mực nước, loang F/W, nước qua tràn (2026-12-01)
+- Mực nước 0–60 (bước 0,05) → loang trong Worker trên địa hình 2023 → F/W; tại **41,10 → "1,302" và "10,60"** khớp golden; đã kiểm bằng e2e.
+- Q qua tràn đọc `flow.m` từ `content/` theo **D2 = 0,385**; thêm ca e2e tính lại `Q = m·B·√(2g)·H^1,5` cho mức thanh trượt đặt được (43,25 → 216,09 m³/s) và kiểm Q = 0,00 dưới ngưỡng 41,10.
+- **Lỗi thật đã sửa:** dải nước động trên tràn chỉ cập nhật `position` mà quên `uv` → cả dải lấy **một điểm ảnh** nên mất vân nước (ảnh gốc có vân rõ). Nay `capNhatDongChay()` cập nhật cả UV; ảnh đối chiếu 1366 ở 44,70 m khớp bản gốc (dải nước có vân + tia mũi phun).
+- Ghi chú D2 giờ có mặt trên màn hình (`flow.m_nguon`) ngay dưới câu nguyên văn của bản gốc (câu gốc vẫn nói 0,387).
+- `tests/e2e/cong-trinh-3d.spec.ts`: **7/7 xanh**; `npm run verify` xanh.
+
 ### Chưa làm (sang giai đoạn 9)
 - Xem 360° từng hạng mục, ghi hình WebM: thuộc giai đoạn 9 (Trình chiếu, 360°, xuất ảnh/video).
 

@@ -91,6 +91,33 @@ test.describe('Công trình 3D — mô hình và thống kê', () => {
     await expect(res).toContainText(vn(fw!.W_tr_m3, 2), { timeout: 30_000 });
     expect((page as Page & { __loi?: string[] }).__loi ?? []).toEqual([]);
   });
+
+  test('Q qua tràn theo D2 (m = 0,385) và đổi theo mực nước', async ({ page }) => {
+    await vaoCt3d(page);
+    const truot = page.getByLabel(ct.nhan.muc_nuoc_ho);
+    /* Thanh trượt bước 0,05 như bản gốc: 43,25 là mức gần 43,26 (MNDGC) mà thanh trượt đặt được. */
+    await truot.fill('43.25');
+    await page.waitForTimeout(700);
+    const zDat = Number(await truot.inputValue());
+    await expect(page.locator('.ct-wl > b')).toContainText(vn(zDat));
+
+    /* Q = m·B·√(2g)·H^1,5, m lấy từ content (D2). */
+    const H = zDat - ct.flow.nguong;
+    const Q = ct.flow.m * ct.flow.B * Math.sqrt(2 * 9.81) * Math.pow(H, 1.5);
+    const Qkhoi = page.locator('.ct-res').nth(1);
+    await expect(Qkhoi).toContainText(vn(Q, 2), { timeout: 20_000 });
+
+    /* Ghi rõ nguồn hệ số theo D2 (câu nguyên văn của bản gốc vẫn ghi 0,387). */
+    await expect(page.getByText('D2: 0,385', { exact: false })).toBeVisible();
+    await expect(page.getByText(ct.flow.ghi.slice(0, 40), { exact: false })).toBeVisible();
+
+    /* Xuống dưới ngưỡng tràn: Q về 0,00 và hiện nhãn "dưới ngưỡng tràn +41,10 m". */
+    await truot.fill('40');
+    await page.waitForTimeout(700);
+    await expect(Qkhoi).toContainText('0,00');
+    await expect(Qkhoi).toContainText(vn(ct.flow.nguong));
+    expect((page as Page & { __loi?: string[] }).__loi ?? []).toEqual([]);
+  });
 });
 
 test.describe('Công trình 3D — ViewCube và 7 hướng nhìn', () => {

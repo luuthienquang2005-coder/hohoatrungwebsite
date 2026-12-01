@@ -1176,6 +1176,8 @@ const KhungCt = memo(function KhungCt({
         {!dongChay.on && <p className="ct-ghi-chu">{dienMau(n.duoi_nguong, { z: vn(ct.flow.nguong) })}</p>}
       </div>
       <p className="ct-ghi-chu">{ct.flow.ghi}</p>
+      {/* D2: giữ nguyên câu của bản gốc rồi ghi rõ hệ số đang dùng — QUYET_DINH mục A (D2). */}
+      {ct.flow.m_nguon && <p className="ct-ghi-chu">{ct.flow.m_nguon}</p>}
 
       <label className="ct-ck">
         <input type="checkbox" checked={diaHinh} onChange={(e) => doiDiaHinh(e.currentTarget.checked)} />

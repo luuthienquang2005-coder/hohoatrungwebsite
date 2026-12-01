@@ -954,6 +954,10 @@ export class BimViewer {
       const pa = geo.getAttribute('position') as THREE.BufferAttribute;
       (pa.array as Float32Array).set(w.position);
       pa.needsUpdate = true;
+      /* UV theo chiều dài tràn: thiếu bước này cả dải lấy một điểm ảnh duy nhất → mất vân nước. */
+      const ua = geo.getAttribute('uv') as THREE.BufferAttribute;
+      (ua.array as Float32Array).set(w.uv);
+      ua.needsUpdate = true;
       geo.computeVertexNormals();
       geo.computeBoundingSphere();
     }
