@@ -22,6 +22,7 @@
     "shots": "node tools/shots.mjs",
     "shots:goc": "node tools/shots-goc.mjs",
     "lint": "eslint .",
+    "verify": "npm run lint && npm run typecheck && npm test && npm run test:golden",
     "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit",
     "check:contrast": "node tools/check-contrast.mjs",
     "admin:create": "node tools/not-implemented.mjs \"npm run admin:create — tạo tài khoản quản trị\""

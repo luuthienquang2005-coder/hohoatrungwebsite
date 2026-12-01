@@ -322,3 +322,10 @@ Chi tiết console + danh sách canvas từng ảnh: `docs/anh-goc/_console-log.
 - [ ] Duyệt chỉnh tài liệu phân tích ở mục f (3 chỗ mô tả) — không đổi số liệu/thuật toán.
 - [ ] Xác nhận Node.js 26 LTS thay cho Node 22 trong `PROMPTS.md` (hoặc cài song song 22 nếu muốn khớp đúng câu chữ).
 - [ ] D6, D7, D8 còn cần dữ liệu/duyệt từ chủ dự án trước khi xuất bản màn liên quan (giai đoạn 4/8).
+
+---
+
+## 2026-12-01 — Bước 6.0 (kiểm kê giai đoạn 6)
+- `npm run verify` xanh: 228 unit + 129 golden; `npm run build` xanh (index 114,38 kB gzip).
+- Thêm `tools/tmp/` vào `.gitignore` và danh sách bỏ qua của ESLint; dời script dò tạm `_probe.mjs`/`_vc.mjs` vào đó.
+- Sửa 3 lỗi thật màn `#ct3d`: (1) mực nước mặc định 41,10 đúng `S.wl` của bản gốc (đang là 37,15); (2) loang nước chỉ chạy sau khi địa hình 2023 vào worker nên F/W hết trống; (3) chú giải vật liệu + dòng "N cấu kiện · M tam giác" nạp lại sau khi mô hình dựng xong (trước hiện "0 tam giác").

@@ -152,7 +152,8 @@ function CtKhoi({ ct, dh, gt, ui }: CtKhoiProps) {
     if (Number.isFinite(q) && q >= gioiHan.min && q <= gioiHan.max) return q;
     const chung = useMucNuoc.getState().z;
     if (chung != null && chung >= gioiHan.min && chung <= gioiHan.max) return chung;
-    return boNen.wl_bay ?? 37.15;
+    /* Mặc định của cảnh BIM trong bản gốc là `S.wl = 41,1` (MNDBT), không phải `wl_bay`. */
+    return 41.1;
   });
   const [tod, setTod] = useState(ct.thoi_diem_mac_dinh);
   const [xoay, setXoay] = useState(false);
@@ -171,6 +172,10 @@ function CtKhoi({ ct, dh, gt, ui }: CtKhoiProps) {
   const [vt, setVt] = useState<MaterialRow[]>([]);
   const [anVt, setAnVt] = useState<Record<string, boolean>>({});
   const [tong, setTong] = useState('');
+  /** Địa hình 2023 đã vào worker (loang nước chỉ chạy được sau mốc này). */
+  const [sanSangLoang, setSanSangLoang] = useState(false);
+  /** Mô hình BIM đã dựng xong trong viewer (chú giải vật liệu + dòng tổng kết đọc lại). */
+  const [moDaNap, setMoDaNap] = useState(false);
 
   const [chon, setChon] = useState(-1);
   const [thongTin, setThongTin] = useState<EntityInfo | null>(null);
@@ -465,9 +470,13 @@ function CtKhoi({ ct, dh, gt, ui }: CtKhoiProps) {
           mask: null,
           coNuoc: false,
         });
+        setSanSangLoang(true);
       }
-      if (mo) viewerRef.current.napMoHinh(mo.vertices, mo.TE, mo.boxes);
-      if (mo) setDangNap(false);
+      if (mo) {
+        viewerRef.current.napMoHinh(mo.vertices, mo.TE, mo.boxes);
+        setMoDaNap(true);
+        setDangNap(false);
+      }
     });
     return () => {
       huy = true;
@@ -517,7 +526,7 @@ function CtKhoi({ ct, dh, gt, ui }: CtKhoiProps) {
     v?.setSolo(nhom);
     setVt(v ? v.danhSachVatLieu() : []);
     setTong(v ? v.tongKet() : '');
-  }, [nhom, hostEl]);
+  }, [nhom, hostEl, moDaNap]);
 
   useEffect(() => {
     viewerRef.current?.setTod(tod);
@@ -555,10 +564,12 @@ function CtKhoi({ ct, dh, gt, ui }: CtKhoiProps) {
   }, [z, hostEl, tinhCat]);
 
   useEffect(() => {
-    if (!hostEl) return;
+    // Worker chỉ loang được sau khi đã nạp địa hình 2023 (lần chạy đầu `loangNuoc` sẽ lỗi
+    // "Chưa nạp địa hình" và để F/W trống vĩnh viễn).
+    if (!hostEl || !sanSangLoang) return;
     const hen = window.setTimeout(() => void loangNuoc(z), 40);
     return () => window.clearTimeout(hen);
-  }, [z, hostEl, loangNuoc]);
+  }, [z, hostEl, loangNuoc, sanSangLoang]);
 
   useEffect(() => {
     viewerRef.current?.setCat3d(cat3d);
