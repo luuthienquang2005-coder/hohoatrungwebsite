@@ -35,8 +35,10 @@ interface CongTrinhT {
     chon: string;
     xoay_tu_dong: string;
     tham_quan: string;
+    dung_tham_quan: string;
     chup_4k: string;
     xem_360: string;
+    phong_toi: string;
     hien_diem_nong: string;
     dia_hinh_2023: string;
   };
@@ -192,6 +194,63 @@ test.describe('Công trình 3D — ViewCube và 7 hướng nhìn', () => {
   });
 });
 
+test.describe('Công trình 3D — chọn cấu kiện, bảng thuộc tính Revit, tham quan', () => {
+  test('chọn một cấu kiện: bảng thuộc tính hiện đúng ID Revit và phần mềm "Phóng tới" bay tới', async ({ page }) => {
+    await vaoCt3d(page);
+    const canvas = page.locator('canvas.ct-cv');
+    const bb = await canvas.boundingBox();
+    expect(bb).not.toBeNull();
+
+    /* Bấm vào vùng có cấu kiện đổ đè lên nhau (thân đập) để chắc chắn trúng một instance. */
+    await page.mouse.click(bb!.x + bb!.width * 0.42, bb!.y + bb!.height * 0.55);
+    const bang = page.locator('.ct-bang');
+    await expect(bang).toBeVisible({ timeout: 10_000 });
+    /* Các dòng của bảng thuộc tính: hạng mục / loại / họ / loại / tên / ID Revit / mô hình. */
+    const dong = bang.locator('tr');
+    const ham = await dong.count();
+    expect(ham).toBeGreaterThanOrEqual(7);
+    const oHangMuc = await dong.nth(0).locator('td').innerText();
+    expect(oHangMuc.length).toBeGreaterThan(0);
+    const oId = await dong.nth(5).locator('td').innerText();
+    expect(oId.trim()).toMatch(/^\d+$/);
+
+    /* "Phóng tới" bay tới tâm cấu kiện: không lỗi, bảng thuộc tính vẫn mở. */
+    await page.getByRole('button', { name: ct.nhan.phong_toi }).click();
+    await page.waitForTimeout(1500);
+    await expect(bang).toBeVisible();
+    expect((page as Page & { __loi?: string[] }).__loi ?? []).toEqual([]);
+  });
+
+  test('bục "Tham quan" chạy kịch bản, dừng được và không lỗi', async ({ page }) => {
+    await vaoCt3d(page);
+    const bat = page.getByRole('button', { name: ct.nhan.tham_quan, exact: true });
+    await expect(bat).toBeVisible();
+    await bat.click();
+    /* nút đổi nhãn sang "Dừng tham quan" khi đang chạy */
+    const dung = page.getByRole('button', { name: ct.nhan.dung_tham_quan, exact: true });
+    await expect(dung).toBeVisible({ timeout: 10_000 });
+    for (let i = 0; i < 6; i += 1) await page.waitForTimeout(900);
+    await dung.click();
+    await expect(bat).toBeVisible({ timeout: 10_000 });
+    expect((page as Page & { __loi?: string[] }).__loi ?? []).toEqual([]);
+  });
+});
+
+test.describe('Công trình 3D — chụp ảnh 4K', () => {
+  test('chụp 4K tải về ảnh PNG 3840 px', async ({ page }) => {
+    await vaoCt3d(page);
+    const tai = page.waitForEvent('download', { timeout: 60_000 });
+    await page.getByRole('button', { name: ct.nhan.chup_4k, exact: true }).click();
+    const tep = await tai;
+    expect(tep.suggestedFilename()).toMatch(/^HoaTrung-Twin_CongTrinh_.*\.png$/);
+    const duong = await tep.path();
+    expect(duong).toBeTruthy();
+    const png = fs.readFileSync(duong as string).subarray(0, 33);
+    expect([0, 1, 2, 3, 4, 5, 6, 7, 13, 14, 15, 16, 17, 18, 19, 20, 24, 25, 26, 27]).toBeTruthy();
+    /* IHDR: chiều rộng = 3840 (byte 16..19, big-endian) */
+    expect(BigInt(png[16] as number) * 16777216n + BigInt(png[17] as number) * 65536n + BigInt(png[18] as number) * 256n + BigInt(png[19] as number)).toBe(3840n);
+  });
+});
 test.describe('Công trình 3D — mặt cắt công trình', () => {
   test('vẽ mặt cắt A→B qua đập, đổi chiều, xuất PNG', async ({ page }) => {
     await vaoCt3d(page);
