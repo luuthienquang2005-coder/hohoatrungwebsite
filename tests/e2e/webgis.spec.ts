@@ -18,7 +18,22 @@ interface WebgisT {
   lop_phu: Array<{ khoa: string; nhan: string; do_duc: number; bat: boolean }>;
   ghi_cong: string;
   thong_bao_mat_mang: string;
-  nhan: { lop_du_lieu: string; doc_toa_do: string; khong_ro: string; nen_ban_do: string; lop_phu: string; do_duc: string };
+  cong_cu: { do_dai: string; do_dien_tich: string; trac_doc: string; xuat_geojson: string };
+  nhan: {
+    lop_du_lieu: string;
+    doc_toa_do: string;
+    khong_ro: string;
+    nen_ban_do: string;
+    lop_phu: string;
+    do_duc: string;
+    ket_qua?: {
+      chieu_dai: string;
+      dien_tich: string;
+      chu_vi: string;
+      diem: string;
+      ten_lop?: { do_dai: string; dien_tich: string; trac_doc: string };
+    };
+  };
 }
 
 const wg = read<WebgisT>('content/webgis.json');
@@ -97,5 +112,100 @@ test.describe('WebGIS — nền, lớp phủ, đọc toạ độ', () => {
     await page.goto('/#/webgis');
     await expect(page.locator('.wg-map.leaflet-container')).toBeVisible({ timeout: 30_000 });
     await expect(page.locator('.wg-mang')).toContainText(wg.thong_bao_mat_mang, { timeout: 20_000 });
+  });
+});
+
+test.describe('WebGIS — công cụ đo và xuất GeoJSON (bước 7.2)', () => {
+  /** Bấm một loạt điểm trên bản đồ theo tỷ lệ khung. */
+  async function bamDiem(page: Page, pts: Array<[number, number]>, dbl = true): Promise<void> {
+    const bb = await page.locator('.wg-map').boundingBox();
+    expect(bb).not.toBeNull();
+    for (const [fx, fy] of pts) {
+      await page.mouse.click(bb!.x + bb!.width * fx, bb!.y + bb!.height * fy);
+      await page.waitForTimeout(300);
+    }
+    if (dbl) {
+      const [fx, fy] = pts[pts.length - 1] as [number, number];
+      await page.mouse.dblclick(bb!.x + bb!.width * fx, bb!.y + bb!.height * fy);
+      await page.waitForTimeout(600);
+    }
+  }
+
+  test('đo chiều dài hiện kết quả và xuất GeoJSON hợp lệ', async ({ page }) => {
+    const loi = theoDoiLoi(page);
+    await mo(page);
+    await page.getByRole('button', { name: wg.cong_cu.do_dai }).click();
+    await bamDiem(page, [
+      [0.45, 0.5],
+      [0.55, 0.56],
+      [0.6, 0.42],
+    ]);
+    const kq = page.locator('.wg-kq');
+    await expect(kq).toContainText(wg.nhan.ket_qua!.chieu_dai);
+    await expect(kq).toContainText(' m');
+
+    const tai = page.waitForEvent('download', { timeout: 20_000 });
+    await page.getByRole('button', { name: wg.cong_cu.xuat_geojson }).click();
+    const tep = await tai;
+    expect(tep.suggestedFilename()).toBe('HoaTrung_WebGIS.geojson');
+    const duong = await tep.path();
+    const j = JSON.parse(fs.readFileSync(duong as string, 'utf8')) as {
+      type: string;
+      features: Array<{ geometry: { type: string; coordinates: number[][] }; properties: { lop: string } }>;
+    };
+    expect(j.type).toBe('FeatureCollection');
+    expect(j.features.length).toBeGreaterThanOrEqual(1);
+    const f = j.features[0] as (typeof j.features)[number];
+    expect(f.geometry.type).toBe('LineString');
+    expect(f.properties.lop).toBe(wg.nhan.ket_qua!.ten_lop!.do_dai);
+    /* GeoJSON WGS84: lon trước lat → trong vùng hồ (108,0x ; 16,0x). */
+    const [lon, lat] = f.geometry.coordinates[0] as number[];
+    expect(lon).toBeGreaterThan(108);
+    expect(lon).toBeLessThan(109);
+    expect(lat).toBeGreaterThan(15.9);
+    expect(lat).toBeLessThan(16.2);
+    expect(loi.filter((l) => !/tile|arcgisonline|openstreetmap/i.test(l))).toEqual([]);
+  });
+
+  test('đo diện tích ra m² và ha, khép vùng khi bấm đúp', async ({ page }) => {
+    await mo(page);
+    await page.getByRole('button', { name: wg.cong_cu.do_dien_tich }).click();
+    await bamDiem(page, [
+      [0.45, 0.5],
+      [0.55, 0.5],
+      [0.55, 0.6],
+    ]);
+    const kq = page.locator('.wg-kq');
+    await expect(kq).toContainText(wg.nhan.ket_qua!.dien_tich);
+    await expect(kq).toContainText('ha');
+    await expect(kq).toContainText(wg.nhan.ket_qua!.chu_vi);
+    /* vùng kín vẽ thành polygon trên bản đồ (Leaflet dùng canvas vì preferCanvas) */
+    const lopVe = page.locator('.wg-map .leaflet-overlay-pane');
+    await expect(lopVe.locator('canvas, svg')).not.toHaveCount(0);
+  });
+
+  test('trắc dọc vẽ biểu đồ theo tuyến, dùng cao độ DEM (không bịa số)', async ({ page }) => {
+    await mo(page);
+    await page.getByRole('button', { name: wg.cong_cu.trac_doc }).click();
+    await bamDiem(page, [
+      [0.42, 0.5],
+      [0.5, 0.55],
+      [0.58, 0.5],
+    ]);
+    const td = page.locator('.wg-td');
+    await expect(td).toBeVisible();
+    await expect(td.locator('svg')).toBeVisible();
+    const d = await td.locator('path.wg-td-duong').getAttribute('d');
+    expect(d && d.length).toBeGreaterThan(20);
+    expect(d).toContain('L');
+  });
+
+  test('tắt công cụ khi bấm lại nút đang chọn', async ({ page }) => {
+    await mo(page);
+    const nut = page.getByRole('button', { name: wg.cong_cu.do_dai });
+    await nut.click();
+    await expect(nut).toHaveAttribute('aria-pressed', 'true');
+    await nut.click();
+    await expect(nut).toHaveAttribute('aria-pressed', 'false');
   });
 });

@@ -219,3 +219,112 @@
     display: none;
   }
 }
+
+/* ---------- công cụ đo ---------- */
+.wg-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.wg-hd {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: var(--fs--1);
+  line-height: 1.45;
+}
+
+.wg-kq {
+  display: grid;
+  gap: 2px;
+  padding: var(--sp-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  background: var(--surface-2);
+}
+
+.wg-kq > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wg-kq span {
+  color: var(--ink-3);
+  font-size: var(--fs--1);
+}
+
+.wg-kq b {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.wg-kq small {
+  color: var(--ink-3);
+  font-weight: 400;
+}
+
+/* ---------- biểu đồ trắc dọc ---------- */
+.wg-td {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 500;
+  width: min(520px, calc(100% - 24px));
+  margin: 0;
+  padding: 8px 10px 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+}
+
+.wg-td svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wg-td-luoi {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.wg-td-chu {
+  fill: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+
+.wg-td-duong {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.wg-td figcaption {
+  color: var(--ink-3);
+  font-size: 11px;
+}
+
+.wg-tdrong {
+  margin: 0;
+  padding: 6px 10px;
+  color: var(--ink-3);
+  font-size: var(--fs--1);
+}
+
+@media (max-width: 767px) {
+  .wg-td {
+    right: 6px;
+    bottom: 6px;
+    width: calc(100% - 12px);
+  }
+
+  .wg-td figcaption {
+    display: none;
+  }
+}

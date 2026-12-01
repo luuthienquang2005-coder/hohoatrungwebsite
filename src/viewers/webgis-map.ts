@@ -14,6 +14,7 @@ import 'leaflet/dist/leaflet.css';
 import { fwd } from '../engine/vn2000.ts';
 import type { TerrainGrid } from '../engine/types.ts';
 import { toaDoVN2000 } from '../engine/format.ts';
+import { dienTich, doDai, tuLatLng, type DiemDo } from '../engine/gis-do.ts';
 
 export interface LopNen {
   khoa: string;
@@ -50,6 +51,28 @@ export interface WebGisOptions {
   onDoc: (s: string) => void;
   /** Gọi khi trạng thái nền đổi: `true` = mất mạng/không tải được nền. */
   onMatMang: (mat: boolean) => void;
+  /** Báo kết quả đo sau mỗi điểm bấm (null = chưa có điểm nào). */
+  onDo: (r: KetQuaDo | null) => void;
+  /** Báo khi một phép đo hoàn tất (bấm đúp) để trang lưu vào danh sách xuất GeoJSON. */
+  onXongPhepDo: (loai: LoaiCongCu, diem: Array<[number, number]>) => void;
+}
+
+/** Công cụ đo đang bật. */
+export type LoaiCongCu = 'do_dai' | 'do_dien_tich' | 'trac_doc';
+
+/** Kết quả tạm của phép đo đang vẽ. */
+export interface KetQuaDo {
+  loai: LoaiCongCu;
+  /** Số điểm đã bấm. */
+  n: number;
+  /** Chiều dài (m) — có với mọi công cụ. */
+  dai: number;
+  /** Diện tích (m²) và chu vi (m) — chỉ công cụ đo diện tích. */
+  A_m2?: number;
+  chuVi_m?: number;
+  /** Tuyến trắc dọc (chỉ công cụ trắc dọc). */
+  s?: number[];
+  z?: number[];
 }
 
 /** Khung bản đồ: dựng một lần; các hàm set* cập nhật theo trạng thái trang. */
@@ -90,8 +113,21 @@ export class WebGisMap {
       if (p.bat) o.addTo(this.map);
     }
 
+    /* Công cụ đo: bấm thêm điểm, bấm đúp kết thúc (giống `gAdd`/`gFinish` bản gốc). */
+    this.map.on('click', (e: L.LeafletMouseEvent) => {
+      if (!this.congCu) return;
+      L.DomEvent.stop(e);
+      this.themDiem(e.latlng);
+    });
+    this.map.on('dblclick', (e: L.LeafletMouseEvent) => {
+      if (!this.congCu) return;
+      L.DomEvent.stop(e);
+      this.ketThuc();
+    });
+
     this.map.on('mousemove', (e: L.LeafletMouseEvent) => this.doc(e.latlng));
     this.map.on('click', (e: L.LeafletMouseEvent) => {
+      if (this.congCu) return;
       const s = this.chuoi(e.latlng);
       L.popup()
         .setLatLng(e.latlng)
@@ -101,6 +137,85 @@ export class WebGisMap {
   }
 
   private hen = 0;
+
+  /* ---------- công cụ đo ---------- */
+  private congCu: LoaiCongCu | null = null;
+  private pts: L.LatLng[] = [];
+  private lopVe: L.Layer | null = null;
+
+  /** Bật/tắt công cụ đo (`null` = tắt). */
+  setCongCu(t: LoaiCongCu | null): void {
+    this.xoaVe();
+    this.congCu = t;
+    if (t) this.map.doubleClickZoom.disable();
+    else this.map.doubleClickZoom.enable();
+    this.opt.onDo(null);
+  }
+
+  /** Xoá hình vẽ tạm và danh sách điểm. */
+  xoaVe(): void {
+    if (this.lopVe) this.map.removeLayer(this.lopVe);
+    this.lopVe = null;
+    this.pts = [];
+  }
+
+  private themDiem(ll: L.LatLng): void {
+    const t = this.congCu;
+    if (!t) return;
+    this.pts.push(ll);
+    if (this.lopVe) this.map.removeLayer(this.lopVe);
+    this.lopVe =
+      t === 'do_dien_tich'
+        ? L.polygon(this.pts, { color: '#ff6f00', weight: 2, fillOpacity: 0.15 })
+        : L.polyline(this.pts, { color: t === 'trac_doc' ? '#e53935' : '#ff6f00', weight: 2.5, dashArray: '6 4' });
+    this.lopVe.addTo(this.map);
+    this.opt.onDo(this.tinh());
+  }
+
+  /** Tính kết quả tạm của chuỗi điểm hiện có. */
+  private tinh(): KetQuaDo | null {
+    const t = this.congCu;
+    if (!t || !this.pts.length) return null;
+    const phang: DiemDo[] = this.pts.map((p) => tuLatLng(p.lat, p.lng));
+    const dai = doDai(phang);
+    if (t === 'do_dien_tich' && phang.length >= 3) {
+      const { A_m2, chuVi_m } = dienTich(phang);
+      return { loai: t, n: phang.length, dai, A_m2, chuVi_m };
+    }
+    if (t === 'trac_doc' && phang.length >= 2) {
+      /* Trắc dọc lấy mẫu 1 m như bản gốc; cao độ đọc trên lưới DEM đang có. */
+      const s: number[] = [];
+      const z: number[] = [];
+      let s0 = 0;
+      for (let i = 1; i < phang.length; i += 1) {
+        const a = phang[i - 1] as DiemDo;
+        const b = phang[i] as DiemDo;
+        const L = Math.hypot(b.E - a.E, b.N - a.N);
+        if (L <= 0) continue;
+        for (let d = 0; d <= L; d += 1) {
+          const u = d / L;
+          s.push(s0 + d);
+          z.push(this.zAt(a.E + (b.E - a.E) * u, a.N + (b.N - a.N) * u));
+        }
+        s0 += L;
+      }
+      return { loai: t, n: phang.length, dai, s, z };
+    }
+    return { loai: t, n: phang.length, dai };
+  }
+
+  private ketThuc(): void {
+    const t = this.congCu;
+    if (!t) return;
+    const diem = this.pts.map((p) => [p.lat, p.lng] as [number, number]);
+    const du = diem.length >= (t === 'do_dien_tich' ? 3 : 2);
+    this.congCu = null;
+    this.map.doubleClickZoom.enable();
+    if (du) this.opt.onXongPhepDo(t, diem);
+    /* Giữ hình vẽ lại để người xem thấy kết quả, chỉ bỏ trạng thái đang vẽ. */
+    this.pts = [];
+    this.lopVe = null;
+  }
 
   /** Đổi lớp nền đang xem. */
   setNen(khoa: string): void {

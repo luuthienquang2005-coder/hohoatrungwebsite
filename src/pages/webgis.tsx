@@ -14,10 +14,12 @@ import { useContentMany } from '../content/useContentMany.ts';
 import { dataUrl } from '../content/content-registry.ts';
 import { PageError, PageLoading } from '../components/page-states.tsx';
 import { TerrainClient } from '../workers/terrain-client.ts';
-import { WebGisMap, type LopNen, type LopPhu } from '../viewers/webgis-map.ts';
+import { WebGisMap, type KetQuaDo, type LoaiCongCu, type LopNen, type LopPhu } from '../viewers/webgis-map.ts';
 import type { TerrainGrid, TerrainMeta } from '../engine/types.ts';
 import type { WebgisT } from '@shared/webgis.ts';
 import type { DiaHinhT } from '@shared/dia-hinh.ts';
+import { vn } from '../engine/format.ts';
+import { xuatGeoJson } from '../engine/gis-do.ts';
 import '../styles/webgis.css';
 
 /** Khung bounds địa lý của một bộ địa hình (2 góc) — `null` nếu thiếu/sai hình dạng. */
@@ -41,6 +43,71 @@ function nguonAnh(dh: DiaHinhT, nguon: string): string | null {
   return o ? o.duong_dan : null;
 }
 
+/** Biểu đồ trắc dọc dạng SVG (nhẹ, sắc nét, dùng token chủ đề qua CSS). */
+function TracDoc({
+  s,
+  z,
+  nhan,
+}: {
+  s: number[];
+  z: number[];
+  nhan?: WebgisT['nhan']['ket_qua'];
+}) {
+  const W = 560;
+  const H = 180;
+  const L = 44;
+  const R = 12;
+  const T = 12;
+  const B = 26;
+  const hopLe = z.filter((v) => Number.isFinite(v));
+  if (!hopLe.length) return <p className="wg-tdrong">{nhan?.khong_co_du_lieu ?? ''}</p>;
+  const z0 = Math.floor(Math.min(...hopLe) - 1);
+  const z1 = Math.ceil(Math.max(...hopLe) + 1);
+  const Lm = s[s.length - 1] ?? 1;
+  const X = (v: number) => L + (v / Lm) * (W - L - R);
+  const Z = (v: number) => H - B - ((v - z0) / (z1 - z0 || 1)) * (H - T - B);
+  /* Đường gãy khúc: nhấc bút ở điểm NaN (không có cao độ) như bản gốc. */
+  let d = '';
+  let pen = false;
+  z.forEach((v, i) => {
+    const sv = s[i];
+    if (sv == null) return;
+    if (!Number.isFinite(v)) {
+      pen = false;
+      return;
+    }
+    d += `${pen ? 'L' : 'M'}${X(sv).toFixed(1)} ${Z(v).toFixed(1)}`;
+    pen = true;
+  });
+  const buocZ = Math.max(5, Math.round((z1 - z0) / 4 / 5) * 5);
+  const vach: number[] = [];
+  for (let v = Math.ceil(z0 / buocZ) * buocZ; v <= z1; v += buocZ) vach.push(v);
+  return (
+    <figure className="wg-td">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${nhan?.truc_ngang ?? ''} → ${nhan?.truc_dung ?? ''}`}>
+        {vach.map((v) => (
+          <g key={v}>
+            <line className="wg-td-luoi" x1={L} x2={W - R} y1={Z(v)} y2={Z(v)} />
+            <text className="wg-td-chu" x={6} y={Z(v) + 3}>
+              {v}
+            </text>
+          </g>
+        ))}
+        <path className="wg-td-duong" d={d} />
+        <text className="wg-td-chu" x={L} y={H - 6}>
+          0
+        </text>
+        <text className="wg-td-chu" x={X(Lm) - 30} y={H - 6}>
+          {vn(Lm, 0)} m
+        </text>
+      </svg>
+      <figcaption>
+        {nhan?.chieu_dai}: {vn(Lm, 1)} m · {nhan?.truc_ngang} → {nhan?.truc_dung}
+      </figcaption>
+    </figure>
+  );
+}
+
 export default function WebGisPage() {
   const { data, loading, error } = useContentMany(['webgis', 'dia-hinh'] as const);
   if (loading) return <PageLoading />;
@@ -58,6 +125,10 @@ function WebGisKhoi({ wg, dh }: { wg: WebgisT; dh: DiaHinhT }) {
 
   /* Chuỗi đọc toạ độ; rỗng = chưa rê chuột → hiện câu gợi ý một lần ở dòng nhãn. */
   const [doc, setDoc] = useState('');
+  const [congCu, setCongCu] = useState<LoaiCongCu | null>(null);
+  const [kq, setKq] = useState<KetQuaDo | null>(null);
+  const phepDoRef = useRef<Array<{ loai: LoaiCongCu; diem: Array<[number, number]> }>>([]);
+  const [soPhepDo, setSoPhepDo] = useState(0);
   const [matMang, setMatMang] = useState(false);
   const [anKhung, setAnKhung] = useState(false);
   const [nen, setNen] = useState(wg.lop_nen.find((n) => n.mac_dinh)?.khoa ?? wg.lop_nen[0]?.khoa ?? '');
@@ -106,6 +177,11 @@ function WebGisKhoi({ wg, dh }: { wg: WebgisT; dh: DiaHinhT }) {
       nhanKhongRo: wg.nhan.khong_ro,
       onDoc: (s) => setDoc(s),
       onMatMang: (b) => setMatMang(b),
+      onDo: (r) => setKq(r),
+      onXongPhepDo: (loai, diem) => {
+        phepDoRef.current.push({ loai, diem });
+        setSoPhepDo(phepDoRef.current.length);
+      },
     });
     mapRef.current = m;
     const t = window.setTimeout(() => m.invalidate(), 200);
@@ -208,6 +284,37 @@ function WebGisKhoi({ wg, dh }: { wg: WebgisT; dh: DiaHinhT }) {
     }
   }, [phu, lopPhu]);
 
+  /** Bật/tắt công cụ đo; tắt công cụ cũ nếu đang bật (như `gTool()` bản gốc). */
+  const chonCongCu = (t: LoaiCongCu) => {
+    const moi = congCu === t ? null : t;
+    setCongCu(moi);
+    mapRef.current?.setCongCu(moi);
+    setKq(null);
+  };
+
+  /** Xuất GeoJSON các phép đo đã hoàn tất (WGS84, `[lon, lat]`). */
+  const xuat = () => {
+    const nhan = wg.nhan.ket_qua?.ten_lop;
+    const phep = phepDoRef.current.map((p) => ({
+      loai: (p.loai === 'do_dien_tich' ? 'dien_tich' : p.loai) as 'do_dai' | 'dien_tich' | 'trac_doc',
+      diem: p.diem,
+      ten: nhan?.[p.loai === 'do_dien_tich' ? 'dien_tich' : p.loai] ?? p.loai,
+    }));
+    const blob = new Blob([xuatGeoJson(phep)], { type: 'application/geo+json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'HoaTrung_WebGIS.geojson';
+    document.body.appendChild(a);
+    a.click();
+    window.setTimeout(() => {
+      URL.revokeObjectURL(url);
+      a.remove();
+    }, 500);
+  };
+
+  const kqNhan = wg.nhan.ket_qua;
+
   return (
     <div className="page wg">
       <div className="wg-body">
@@ -226,6 +333,9 @@ function WebGisKhoi({ wg, dh }: { wg: WebgisT; dh: DiaHinhT }) {
             </div>
           )}
           <p className="wg-crs">{wg.crs_band}</p>
+          {kq?.loai === 'trac_doc' && kq.s && kq.z && kq.z.length > 1 && (
+            <TracDoc s={kq.s} z={kq.z} nhan={wg.nhan.ket_qua} />
+          )}
         </div>
 
         <aside className="wg-panel" data-an={anKhung ? '1' : '0'} aria-label={wg.nhan.lop_du_lieu}>
@@ -242,6 +352,54 @@ function WebGisKhoi({ wg, dh }: { wg: WebgisT; dh: DiaHinhT }) {
           </div>
           {!anKhung && (
             <>
+              <h3>{wg.nhan.cong_cu}</h3>
+              <div className="wg-tools" role="group" aria-label={wg.nhan.cong_cu}>
+                {(['do_dai', 'do_dien_tich', 'trac_doc'] as const).map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    className={`btn sm${congCu === t ? ' on' : ''}`}
+                    aria-pressed={congCu === t}
+                    onClick={() => chonCongCu(t)}
+                  >
+                    {wg.cong_cu[t]}
+                  </button>
+                ))}
+                <button type="button" className="btn sm" onClick={xuat} disabled={soPhepDo === 0}>
+                  {wg.cong_cu.xuat_geojson}
+                </button>
+              </div>
+              {congCu && wg.nhan.huong_dan && (
+                <p className="wg-hd" role="status">
+                  {wg.nhan.huong_dan[congCu]}
+                </p>
+              )}
+              {kqNhan && kq && (
+                <div className="wg-kq" aria-live="polite">
+                  {kq.loai === 'do_dien_tich' && kq.A_m2 != null ? (
+                    <>
+                      <div>
+                        <span>{kqNhan.dien_tich}</span>
+                        <b>
+                          {vn(kq.A_m2, 1)} m² <small>≈ {vn(kq.A_m2 / 1e4, 3)} ha</small>
+                        </b>
+                      </div>
+                      <div>
+                        <span>{kqNhan.chu_vi}</span>
+                        <b>{vn(kq.chuVi_m ?? 0, 1)} m</b>
+                      </div>
+                    </>
+                  ) : (
+                    <div>
+                      <span>{kqNhan.chieu_dai}</span>
+                      <b>
+                        {vn(kq.dai, 2)} m <small>({kq.n} {kqNhan.diem})</small>
+                      </b>
+                    </div>
+                  )}
+                </div>
+              )}
+
               <h3>{wg.nhan.nen_ban_do}</h3>
               <div className="seg wg-nen" role="group" aria-label={wg.nhan.nen_ban_do}>
                 {wg.lop_nen.map((n) => (

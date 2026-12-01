@@ -338,6 +338,13 @@ Các phép vi sai tất định cho `lin`/`interp`/`xHit`/`simulateFlood`/thốn
 - **Lỗi thật đã sửa trong lúc làm:** tick lớp phủ thứ hai không thêm lớp (handler gọi nhầm instance bị StrictMode gỡ) → đồng bộ trạng thái lớp phủ xuống Leaflet bằng `useEffect`; và tách `nguon` sai vì dạng `2023.map.anh` (3 phần) nên danh sách lớp trống lúc đầu.
 - `tests/e2e/webgis.spec.ts` (mới, 4 ca): đổi nền Esri ↔ OSM có `aria-pressed` + ghi công; hai lớp phủ thêm/bớt đúng và đổi độ đục (40 %); đọc X/Y/Z rồi popup trùng giá trị; chặn toàn bộ tile → hiện đúng `thong_bao_mat_mang`. **4/4 xanh**; `npm run verify` xanh; ảnh 1366 và 390 đã soát.
 
+### Bước 7.2 — công cụ đo WebGIS (2026-12-02)
+- `src/engine/gis-do.ts` (thuần, không DOM): `doDai`, `dienTich` (shoelace + chu vi khép vòng), `tracDoc` (mẫu 1 m như `gProfile()`), `xuatGeoJson` (WGS84, `[lon, lat]`), giữ đúng ngữ nghĩa `gAdd`/`gProfile`/`gExport` của bản gốc.
+- `tests/unit/gis-do.test.ts` (7 ca): hình vuông 100 m → **10.000 m²**, chu vi 400 m; đa giác ngược chiều; tuyến 10 m cho 11 mẫu; NaN khi ô không có cao độ; Polygon khép kín `[lon, lat]`.
+- Trang WebGIS: thanh công cụ (đo dài, đo diện tích, trắc dọc, xuất GeoJSON), kết quả `m² / ha / chu vi`, số điểm, biểu đồ trắc dọc SVG nhẹ, bấm lại nút để tắt công cụ; nhãn mới nằm trong `content/webgis.json` (`cong_cu`, `nhan.huong_dan`, `nhan.ket_qua`).
+- Thử tay trên bản đồ thật: đo dài 819,48 m (3 điểm); diện tích 48.705,3 m² ≈ 4,871 ha, chu vi 1.072,9 m; trắc dọc 615,25 m có biểu đồ; `.geojson` đúng `FeatureCollection`.
+- `webgis.spec.ts` **8/8 xanh**; `npm run verify` xanh.
+
 ### Chưa làm (sang giai đoạn 9)
 - Xem 360° từng hạng mục, ghi hình WebM: thuộc giai đoạn 9 (Trình chiếu, 360°, xuất ảnh/video).
 

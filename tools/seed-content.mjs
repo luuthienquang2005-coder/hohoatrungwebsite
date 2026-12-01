@@ -978,6 +978,23 @@ writeJson('content/webgis.json', {
     nen_ban_do: 'Nền bản đồ',
     lop_phu: 'Lớp phủ địa hình',
     do_duc: 'độ đục',
+    huong_dan: {
+      do_dai: 'Đo chiều dài: bấm các điểm, bấm đúp để kết thúc.',
+      do_dien_tich: 'Đo diện tích: bấm các đỉnh, bấm đúp để khép vùng.',
+      trac_doc: 'Trắc dọc địa hình: bấm các điểm của tuyến, bấm đúp để vẽ trắc dọc.',
+      tat: 'Đã tắt công cụ.',
+    },
+    ket_qua: {
+      chieu_dai: 'Chiều dài',
+      dien_tich: 'Diện tích',
+      chu_vi: 'Chu vi',
+      diem: 'điểm',
+      truc_ngang: 'Cự ly (m)',
+      truc_dung: 'Cao trình (m)',
+      cao_do: 'Cao độ',
+      khong_co_du_lieu: 'Không có dữ liệu cao độ',
+      ten_lop: { do_dai: 'Đường đo', dien_tich: 'Vùng đo', trac_doc: 'Tuyến trắc dọc' },
+    },
   },
 });
 

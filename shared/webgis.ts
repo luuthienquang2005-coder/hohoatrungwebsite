@@ -46,6 +46,29 @@ export const WebgisSchema = z.object({
     nen_ban_do: z.string().default('Nền bản đồ'),
     lop_phu: z.string().default('Lớp phủ địa hình'),
     do_duc: z.string().default('độ đục'),
+    /** Hướng dẫn từng công cụ (nhãn mới cho công cụ mới — CLAUDE.md §1.7). */
+    huong_dan: z
+      .object({
+        do_dai: z.string(),
+        do_dien_tich: z.string(),
+        trac_doc: z.string(),
+        tat: z.string(),
+      })
+      .optional(),
+    /** Nhãn kết quả đo. */
+    ket_qua: z
+      .object({
+        chieu_dai: z.string(),
+        dien_tich: z.string(),
+        chu_vi: z.string(),
+        diem: z.string(),
+        truc_ngang: z.string(),
+        truc_dung: z.string(),
+        cao_do: z.string(),
+        khong_co_du_lieu: z.string(),
+        ten_lop: z.object({ do_dai: z.string(), dien_tich: z.string(), trac_doc: z.string() }),
+      })
+      .optional(),
   }),
 });
 
