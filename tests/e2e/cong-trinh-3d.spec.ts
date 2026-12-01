@@ -29,7 +29,8 @@ interface CongTrinhT {
     muc_nuoc_ho: string;
     dien_tich: string;
     dung_tich: string;
-    mat_cat: { ve: string; xuat_png: string; xoa: string };
+    mat_cat: string;
+    mat_cat_ct: { ve: string; xuat_png: string; xoa: string; doi_chieu: string; chon_a: string; chon_b: string; tu_a: string; cuon: string; tieu_de: string };
     vat_lieu: string;
     chon: string;
     xoay_tu_dong: string;
@@ -187,6 +188,52 @@ test.describe('Công trình 3D — ViewCube và 7 hướng nhìn', () => {
     await expect(page.locator('.ct-tong')).toContainText(String(soDap) + ' cấu kiện');
     await nhomHangMuc.getByRole('button', { name: /^Toàn bộ/ }).click();
     await expect(page.locator('.ct-tong')).toContainText(String(ct.bim.so_cau_kien) + ' cấu kiện');
+    expect((page as Page & { __loi?: string[] }).__loi ?? []).toEqual([]);
+  });
+});
+
+test.describe('Công trình 3D — mặt cắt công trình', () => {
+  test('vẽ mặt cắt A→B qua đập, đổi chiều, xuất PNG', async ({ page }) => {
+    await vaoCt3d(page);
+    const muc = ct.nhan.mat_cat_ct;
+    /* Tách riêng đập đất để mặt cắt chắc chắn cắt qua thân đập. */
+    const nhomHangMuc = page.getByRole('group', { name: 'Hạng mục' });
+    await nhomHangMuc.getByRole('button', { name: /^Đập đất/ }).click();
+    await page.waitForTimeout(1200);
+
+    await page.getByRole('button', { name: muc.ve, exact: true }).click();
+    await expect(page.getByText(muc.chon_a)).toBeVisible();
+    const canvas = page.locator('canvas.ct-cv');
+    const bb = await canvas.boundingBox();
+    expect(bb).not.toBeNull();
+    /* A ở nửa trái thân đập, B ở nửa phải (mô hình đã bay tới hộp bao của đập). */
+    await page.mouse.click(bb!.x + bb!.width * 0.42, bb!.y + bb!.height * 0.56);
+    await expect(page.getByText(muc.chon_b)).toBeVisible({ timeout: 10_000 });
+    await page.mouse.click(bb!.x + bb!.width * 0.62, bb!.y + bb!.height * 0.42);
+
+    const khung = page.locator('.ct-catpn');
+    await expect(khung).toBeVisible({ timeout: 30_000 });
+    await expect(khung.locator('canvas.ct-catpn-cv')).toBeVisible();
+    /* Toạ độ A/B + độ dài do máy chủ tính, hiện dưới tiêu đề khung. */
+    await expect(khung.locator('.ct-catpn-toa')).toContainText(muc.tu_a.slice(0, 1));
+
+    /* Đổi chiều A ↔ B: khung vẫn còn, không lỗi. */
+    await khung.getByRole('button', { name: muc.doi_chieu }).click();
+    await page.waitForTimeout(800);
+    await expect(khung).toBeVisible();
+
+    /* Xuất PNG: tệp tải về đúng tên và có dữ liệu. */
+    const tai = page.waitForEvent('download', { timeout: 30_000 });
+    await khung.getByRole('button', { name: muc.xuat_png }).click();
+    const tep = await tai;
+    expect(tep.suggestedFilename()).toMatch(/^MatCat_CongTrinh_.*\.png$/);
+    const duong = await tep.path();
+    expect(duong).toBeTruthy();
+    expect(fs.statSync(duong as string).size).toBeGreaterThan(1000);
+    /* Ảnh PNG có chữ ký đúng. */
+    const dau = fs.readFileSync(duong as string).subarray(0, 8);
+    expect([...dau]).toEqual([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
     expect((page as Page & { __loi?: string[] }).__loi ?? []).toEqual([]);
   });
 });

@@ -317,6 +317,10 @@ Các phép vi sai tất định cho `lin`/`interp`/`xHit`/`simulateFlood`/thốn
 - Ghi chú D2 giờ có mặt trên màn hình (`flow.m_nguon`) ngay dưới câu nguyên văn của bản gốc (câu gốc vẫn nói 0,387).
 - `tests/e2e/cong-trinh-3d.spec.ts`: **7/7 xanh**; `npm run verify` xanh.
 
+### Bước 6.4 — mặt cắt công trình A→B (2026-12-01)
+- Thêm ca e2e "vẽ mặt cắt A→B qua đập, đổi chiều, xuất PNG": tách Đập đất, bấm "Vẽ mặt cắt" rồi bấm A và B trên canvas; khung `.ct-catpn` hiện canvas mặt cắt + toạ độ A/B; "Đổi chiều A ↔ B" giữ khung; "Xuất PNG" tải `MatCat_CongTrinh_<z>.png` — kiểm **chữ ký PNG** `89 50 4E 47` và kích thước > 1 kB.
+- Phần vẽ đã có sẵn trong `bim-viewer.ts` (cắt tam giác qua worker, tô chẵn–lẻ, thứ tự vật liệu, địa hình 2023, nước lan, mốc thiết kế, zoom Shift/Ctrl, Cắt 3D, khung kéo thả) — bước này bổ sung kiểm chứng end-to-end. **8/8 ca xanh.**
+
 ### Chưa làm (sang giai đoạn 9)
 - Xem 360° từng hạng mục, ghi hình WebM: thuộc giai đoạn 9 (Trình chiếu, 360°, xuất ảnh/video).
 
