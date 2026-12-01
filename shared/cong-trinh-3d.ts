@@ -4,6 +4,11 @@ import { z } from 'zod';
  * cong-trinh-3d.json — siêu dữ liệu BIM, tên/màu nhóm, TOD, tham số flow, góc bay, điểm nóng.
  * Nguồn: `core.slim.json → bim`, `hardcoded-constants.json → bim.mau_hang_muc`, `bim.TOD`.
  * Quyết định D2: flow.m hiển thị/tính dùng 0,385 (không phải 0,387 trong core.bim.flow).
+ *
+ * `bim.meshes` và `bim.els` là siêu dữ liệu của mô hình — chép nguyên văn từ `core.bim`
+ * (không phải số mới): `meshes[]` cho biết mỗi khối hình học nằm từ đỉnh nào (o) dài bao nhiêu
+ * đỉnh (n), màu vật liệu (c), độ trong suốt (t), tên vật liệu (m), hạng mục (g);
+ * `els[]` là bảng cấu kiện `[hạng mục, loại, family, type, tên, ID Revit, mô hình]`.
  */
 
 export const NhomBim = z.object({
@@ -33,6 +38,33 @@ export const ThoiDiem = z.object({
   sp: z.tuple([z.number(), z.number(), z.number()]),
 });
 
+/** Một khối hình học của mô hình — nguyên văn `core.bim.meshes[k]`. */
+export const BimMesh = z.object({
+  /** Hạng mục: dap | tran | cong | nql | nen. */
+  g: z.string(),
+  /** Tên vật liệu trong Revit. */
+  m: z.string(),
+  /** Màu vật liệu RGB 0–255. */
+  c: z.tuple([z.number(), z.number(), z.number()]),
+  /** Độ trong suốt 0–100 (0 = đặc); gốc đặt `transparent: t>0`, `opacity: 1−t/100`. */
+  t: z.number(),
+  /** Đỉnh bắt đầu (chỉ số đỉnh, không phải float). */
+  o: z.number(),
+  /** Số đỉnh của khối. */
+  n: z.number(),
+});
+
+/** Một dòng bảng cấu kiện — nguyên văn `core.bim.els[e]`. */
+export const BimEntity = z.tuple([
+  z.string(), // hạng mục
+  z.string(), // loại
+  z.string(), // family
+  z.string(), // type
+  z.string(), // tên
+  z.number(), // ID Revit
+  z.string(), // mô hình
+]);
+
 export const CongTrinh3dSchema = z.object({
   _ghi_chu: z.string().default(''),
   bim: z.object({
@@ -51,6 +83,10 @@ export const CongTrinh3dSchema = z.object({
     nhom: z.array(NhomBim),
     /** Các hạng mục để tách lẻ / bay tới. */
     hang_muc: z.array(z.object({ g: z.string(), ten: z.string(), huong: z.tuple([z.number(), z.number()]), z: z.number() })),
+    /** 75 khối hình học (thứ tự = thứ tự ghép đỉnh trong `b64`). */
+    meshes: z.array(BimMesh),
+    /** 1 172 cấu kiện (chỉ số tam giác → cấu kiện qua `eb64`). */
+    els: z.array(BimEntity),
   }),
   flow: z.object({
     /** Ngưỡng tràn (41,10) — tính Q. */
@@ -83,20 +119,113 @@ export const CongTrinh3dSchema = z.object({
   thoi_diem_mac_dinh: z.string(),
   /** Góc bay camera mỗi hạng mục. */
   camera: z.object({ fov: z.number(), near: z.number(), far: z.number(), max_polar: z.number() }),
-  /** Nhãn giao diện. */
+  /** Nhãn giao diện (nhãn mới cho điều khiển mới — CLAUDE.md §1.7). */
   nhan: z.object({
+    tieu_de: z.string(),
     hang_muc: z.string(),
+    toan_bo: z.string(),
     huong_nhin: z.string(),
     trinh_dien: z.string(),
     mat_cat: z.string(),
     muc_nuoc_ho: z.string(),
     hien_mat_nuoc: z.string(),
     dia_hinh: z.string(),
+    dia_hinh_2023: z.string(),
+    dien_tich: z.string(),
+    dung_tich: z.string(),
     luu_luong_xa: z.string(),
+    /** Chú thích cạnh Q khi hồ dưới ngưỡng tràn: `{z}` = cao trình ngưỡng. */
+    duoi_nguong: z.string(),
     xoay_tu_dong: z.string(),
     tham_quan: z.string(),
+    dung_tham_quan: z.string(),
     chup_4k: z.string(),
     xem_360: z.string(),
+    dung_xem_360: z.string(),
+    vat_lieu: z.string(),
+    cau_kien: z.string(),
+    tong_ket: z.string(),
+    chon_cau_kien: z.string(),
+    bo_chon: z.string(),
+    phong_toi: z.string(),
+    bang_thuoc_tinh: z.object({
+      hang_muc: z.string(),
+      loai: z.string(),
+      family: z.string(),
+      type: z.string(),
+      ten: z.string(),
+      id_revit: z.string(),
+      mo_hinh: z.string(),
+      kich_thuoc: z.string(),
+      cao_trinh: z.string(),
+      tam_xy: z.string(),
+    }),
+    /** "{a} × {b} m" + ghi chú "(mặt bằng × cao)" của bảng gốc. */
+    kich_thuoc_gia_tri: z.string(),
+    cao_trinh_gia_tri: z.string(),
+    mat_cat_ct: z.object({
+      tieu_de: z.string(),
+      ve: z.string(),
+      dang_chon: z.string(),
+      chon_a: z.string(),
+      chon_b: z.string(),
+      xoa: z.string(),
+      doi_chieu: z.string(),
+      cat_3d: z.string(),
+      xuat_png: z.string(),
+      phong_to: z.string(),
+      thu_nho: z.string(),
+      thu_gon: z.string(),
+      dong: z.string(),
+      keo_cao: z.string(),
+      keo_di: z.string(),
+      cuon: z.string(),
+      dai: z.string(),
+      tu_a: z.string(),
+      tu_b: z.string(),
+      mat_ground: z.string(),
+      muc_nuoc: z.string(),
+      /** Trục ngang/dọc của khung vẽ mặt cắt. */
+      truc_ngang: z.string(),
+      truc_dung: z.string(),
+      /** Tooltip con trỏ trong khung mặt cắt. */
+      cu_ly: z.string(),
+      con_tro: z.string(),
+      huong_tc: z.string(),
+      huong_dd: z.string(),
+      dinh_a: z.string(),
+      dinh_b: z.string(),
+      khong_co: z.string(),
+    }),
+    tour: z.object({
+      cum: z.string(),
+      toan_canh: z.string(),
+      n_cau_kien: z.string(),
+      n_cau_kien_4: z.string(),
+    }),
+    hud: z.string(),
+    tip: z.object({
+      x: z.string(),
+      y: z.string(),
+      z: z.string(),
+      nhom: z.string(),
+    }),
+    diem_nong_the: z.string(),
+    nguon_du_lieu: z.string(),
+    ghi_chu: z.string(),
+    /** Nhãn hướng nhìn cố định của Revit (giữ nguyên chữ tiếng Anh như bản gốc). */
+    huong: z.array(z.object({ khoa: z.string(), nhan: z.string() })),
+    /** Nút "3D" về hướng nhìn mặc định. */
+    ve_3d: z.string(),
+    quay_360: z.string(),
+    /** Chữ "B" (Bắc) trên vòng la bàn của ViewCube. */
+    huong_bac: z.string(),
+    /** Gợi ý khi rê lên ViewCube (thuộc tính `title`). */
+    vc_hint: z.string(),
+    /** Gợi ý của 4 mũi tên lật. */
+    vc_lat: z.object({ up: z.string(), down: z.string(), left: z.string(), right: z.string() }),
+    /** Nhãn bật/tắt nhãn điểm nóng trên mô hình. */
+    hien_diem_nong: z.string(),
   }),
 });
 

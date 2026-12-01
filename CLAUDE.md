@@ -255,3 +255,12 @@ Hỏi chủ dự án nơi triển khai trước khi viết cấu hình triển k
 ## 14. Thuật ngữ
 
 MNDBT: mực nước dâng bình thường (= ngưỡng tràn 41,10). MNC: mực nước chết. MNDGC: mực nước dâng gia cường (lũ thiết kế P = 1 %). MN lũ kiểm tra: ứng với P = 0,2 %. PMF: lũ cực hạn. Z~F~V: quan hệ cao trình – diện tích mặt hồ – dung tích. Q: lưu lượng (m³/s); H: cột nước trên ngưỡng tràn; m: hệ số lưu lượng; B: bề rộng tràn. UAV: bay chụp không người lái; DEM: mô hình số độ cao; đo sâu: bathymetry. VN-2000 / TM-3 107°45′: hệ tọa độ quốc gia, múi 3°. BIM/Revit: mô hình thông tin công trình. Mái thượng lưu/hạ lưu, tường chắn sóng, tràn đỉnh rộng, dốc nước, mũi phun, tháp van, cống lấy nước: các bộ phận công trình đầu mối.
+
+
+## QUY TẮC TỐC ĐỘ & CHỐNG TRÀN NGỮ CẢNH (BẮT BUỘC)
+- KHÔNG chạy `npm run shots`, KHÔNG mở file ảnh để xem, KHÔNG viết/chạy Playwright E2E trong lúc đang code tính năng (để dồn chạy 1 lần ở cuối cùng).
+- KHÔNG đọc trọn file dài quá 200 dòng bằng 1 lệnh. Dùng Grep tìm đúng dòng cần sửa rồi chỉ đọc đúng đoạn 80–120 dòng đó.
+- KHÔNG đọc lại các file đã xong ở giai đoạn trước trừ khi cần import type/hàm.
+- Ưu tiên dùng công cụ đọc/sửa file trực tiếp (Read/Edit/Write), hạn chế gọi Bash trừ khi chạy build/test/git.
+- Khi chạy lệnh kiểm tra, chỉ chạy lệnh nhanh và giới hạn log: `npx tsc --noEmit 2>&1 | tail -n 30` và `npm run build 2>&1 | tail -n 30`.
+- Không giải thích dài dòng, không lập kế hoạch dài. Code trực tiếp, xong mỗi mốc nhỏ (Mốc 6, 7, 8, 9, 10, 11) thì kiểm tra `tsc` + `build` xanh, cập nhật `docs/TIEN_DO.md` và `git commit` ngay lập tức.

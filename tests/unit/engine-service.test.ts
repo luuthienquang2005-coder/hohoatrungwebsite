@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
-import zlib from 'node:zlib';
 
 import { EngineService } from '../../src/workers/engine-service.ts';
 import type { TerrainMeta } from '../../src/engine/types.ts';
@@ -53,22 +52,27 @@ describe('EngineService — worker path', () => {
   });
 
   it('nạp BIM + cắt mặt cắt: có khối, bao trên, nước', async () => {
-    const core = read<{ bim: { C: number[]; q: number; meshes: Array<{ g: string; m: string; c: number[]; t: number; o: number; n: number }>; els: unknown[] } }>('reference/data/core.slim.json');
+    const core = read<{ bim: { C: number[]; q: number; nv: number; meshes: Array<{ g: string; m: string; c: number[]; t: number; o: number; n: number }>; els: unknown[] } }>('reference/data/core.slim.json');
     const metas = core.bim.meshes.map((m) => ({ g: m.g, m: m.m, c: [m.c[0] ?? 0, m.c[1] ?? 0, m.c[2] ?? 0] as [number, number, number], t: m.t, o: m.o, n: m.n }));
-    const res = svc.loadBim({
+    const res = await svc.loadBim({
       type: 'load-bim',
       id: 20,
       q: core.bim.q,
       cz: core.bim.C[2] ?? 0,
       meshes: metas,
-      b64: new Uint8Array(fs.readFileSync(path.join(ROOT, 'public/data/bim/b64.bin.gz')).length ? zlib.gunzipSync(fs.readFileSync(path.join(ROOT, 'public/data/bim/b64.bin.gz'))) : new Uint8Array()),
-      eb64: new Uint8Array(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, 'public/data/bim/eb64.bin.gz')))),
+      // Truyền NGUYÊN byte file `.bin.gz` — đúng giao kèo của `load-bim` (worker tự giải nén).
+      b64: new Uint8Array(fs.readFileSync(path.join(ROOT, 'public/data/bim/b64.bin.gz'))),
+      eb64: new Uint8Array(fs.readFileSync(path.join(ROOT, 'public/data/bim/eb64.bin.gz'))),
       entityCount: core.bim.els.length,
     });
     expect(res.type).toBe('bim-loaded');
     if (res.type !== 'bim-loaded') throw new Error('bim load failed');
     expect(res.meshes).toBe(75);
     expect(res.entities).toBe(1172);
+    // Đỉnh đã giải mã + chỉ số cấu kiện mỗi tam giác đi kèm để luồng chính dựng hình.
+    expect(res.vertices.length).toBe(core.bim.nv * 3);
+    expect(res.TE.length).toBe(core.bim.meshes.reduce((s, m) => s + m.n, 0) / 3);
+    expect(res.boxes.length).toBe(core.bim.els.length * 6);
 
     // lấy hộp đập để chọn A/B giữa đập
     const EB = res.boxes;
@@ -76,10 +80,6 @@ describe('EngineService — worker path', () => {
     let maxX = -Infinity;
     let cy = 0;
     let nDap = 0;
-    for (let e = 0; e < core.bim.els.length; e++) {
-      // hạng mục đập có o theo nhóm: dùng meshes g='dap'
-      void e;
-    }
     for (let e = 0; e < core.bim.els.length; e++) {
       if ((EB[e * 6] as number) === 1e9) continue;
       minX = Math.min(minX, EB[e * 6] as number);

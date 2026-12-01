@@ -39,15 +39,21 @@ ctx.addEventListener('message', (ev: MessageEvent<EngineRequest>) => {
       } else reply(res);
       break;
     }
-    case 'load-bim': {
-      const res = service.loadBim(req);
-      if (res.type === 'bim-loaded') reply(res, [res.boxes.buffer]);
-      else reply(res);
+    case 'load-bim':
+      void service.loadBim(req).then((res) => {
+        if (res.type === 'bim-loaded') reply(res, [res.boxes.buffer, res.vertices.buffer, res.TE.buffer]);
+        else reply(res);
+      });
       break;
-    }
     case 'cut': {
       const res = service.cut(req);
-      reply(res);
+      if (res.type === 'cut') {
+        // Các mảng của kết quả cắt đều dựng mới trong lần gọi này — transfer để khỏi chép.
+        const transfer: Transferable[] = [res.env.buffer];
+        for (const p of res.cut.polys) transfer.push(p.s.buffer);
+        if (res.water) transfer.push(res.water.bot.buffer, res.water.wet.buffer);
+        reply(res, transfer);
+      } else reply(res);
       break;
     }
     case 'profile': {

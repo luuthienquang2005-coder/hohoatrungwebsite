@@ -254,6 +254,61 @@ describe('seed — siêu dữ liệu BIM', () => {
     expect(ngay.hs).toBe('#' + hc['bim.TOD'].ngay.hs.toString(16).padStart(6, '0'));
     expect(ngay.sp).toEqual(hc['bim.TOD'].ngay.sp);
   });
+
+  it('siêu dữ liệu hình học meshes[] + els[] chép nguyên văn core.bim', () => {
+    expect(congTrinh3d.bim.meshes).toEqual(
+      core.bim.meshes.map((m: { g: string; m: string; c: number[]; t: number; o: number; n: number }) => ({
+        g: m.g,
+        m: m.m,
+        c: m.c,
+        t: m.t,
+        o: m.o,
+        n: m.n,
+      })),
+    );
+    expect(congTrinh3d.bim.els).toEqual(core.bim.els);
+    expect(congTrinh3d.bim.els.length).toBe(1172);
+    // Tổng số đỉnh theo `n` phải bằng nv — bằng chứng các khối không chồng/không hụt.
+    const tongDinh = congTrinh3d.bim.meshes.reduce((s: number, m: { n: number }) => s + m.n, 0);
+    expect(tongDinh).toBe(congTrinh3d.bim.nv);
+  });
+
+  it('nhãn giao diện đủ khoá mà trang Công trình 3D dùng', () => {
+    const n = congTrinh3d.nhan;
+    for (const k of [
+      'tieu_de',
+      'hang_muc',
+      'toan_bo',
+      'huong_nhin',
+      'trinh_dien',
+      'mat_cat',
+      'muc_nuoc_ho',
+      'hien_mat_nuoc',
+      'dia_hinh',
+      'dia_hinh_2023',
+      'dien_tich',
+      'dung_tich',
+      'luu_luong_xa',
+      'xoay_tu_dong',
+      'tham_quan',
+      'chup_4k',
+      'xem_360',
+      'vat_lieu',
+      'cau_kien',
+      'chon_cau_kien',
+      'bo_chon',
+      'phong_toi',
+      'hud',
+      'nguon_du_lieu',
+    ])
+      expect(n[k], k).toBeTruthy();
+    for (const k of ['x', 'y', 'z', 'nhom']) expect(n.tip[k], k).toBeTruthy();
+    for (const k of ['tieu_de', 've', 'dang_chon', 'chon_a', 'chon_b', 'xoa', 'doi_chieu', 'cat_3d', 'xuat_png', 'dong', 'dai', 'tu_a', 'tu_b', 'muc_nuoc'])
+      expect(n.mat_cat_ct[k], `mat_cat_ct.${k}`).toBeTruthy();
+    for (const k of ['hang_muc', 'loai', 'family', 'type', 'ten', 'id_revit', 'mo_hinh', 'kich_thuoc', 'cao_trinh', 'tam_xy'])
+      expect(n.bang_thuoc_tinh[k], `bang_thuoc_tinh.${k}`).toBeTruthy();
+    expect(n.huong.map((h: { khoa: string }) => h.khoa)).toEqual(['3d', 'top', 'bottom', 'front', 'back', 'left', 'right']);
+  });
 });
 
 describe('seed — cao-trinh.json (sổ mốc + ghi đè D1/D10)', () => {

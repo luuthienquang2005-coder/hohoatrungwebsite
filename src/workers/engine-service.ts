@@ -72,6 +72,10 @@ export interface CutRequest {
   flip: boolean;
   /** Hạng mục đang tách lẻ; rỗng = toàn bộ. */
   solo: string;
+  /** Khoá bộ địa hình lấy đường mặt đất (rỗng = không có). */
+  terrainKey?: string;
+  /** Mực nước hồ đang xem để tô nước trong mặt cắt (D10: đúng mực nước đặt, không hạ). */
+  wl?: number;
 }
 
 /** Yêu cầu mặt cắt địa hình nhiều bộ. */
@@ -115,7 +119,17 @@ export interface TerrainPayload extends TerrainStats {
 export type EngineResponse =
   | { type: 'loaded'; id: number; stats: TerrainStats; payload: TerrainPayload }
   | { type: 'flooded'; id: number; key: string; z0: number; cells: number; F_km2: number; W_tr_m3: number; mask?: Uint8Array; tex?: Uint8ClampedArray }
-  | { type: 'bim-loaded'; id: number; meshes: number; entities: number; boxes: Float32Array }
+  | {
+      type: 'bim-loaded';
+      id: number;
+      meshes: number;
+      entities: number;
+      boxes: Float32Array;
+      /** Toạ độ đỉnh đã giải mã (mảng phẳng xyz, mỗi mesh là một đoạn `o·3 … (o+n)·3`). */
+      vertices: Float32Array;
+      /** Chỉ số cấu kiện cho từng tam giác. */
+      TE: Uint16Array;
+    }
   | { type: 'cut'; id: number; cut: CutResult; ter: Array<{ s: number; z: number; wet: boolean }>; env: Float32Array; water: { bot: Float32Array; wet: Uint8Array } | null }
   | { type: 'profile'; id: number; L: number; n: number; series: Array<{ id: string; ten: string; z: Float32Array; cur: boolean; color: string }>; wet: Uint8Array }
   | { type: 'superseded'; id: number }
@@ -230,27 +244,36 @@ export class EngineService {
     };
   }
 
-  /** Giải mã BIM + hộp bao cấu kiện. */
-  loadBim(req: LoadBimRequest): EngineResponse {
+  /**
+   * Giải nén + giải mã BIM, dựng hộp bao cấu kiện.
+   * `gunzip` nhận diện magic header nên ăn được cả file `.bin.gz` lẫn byte đã giải nén
+   * (như trong test Node, nơi `zlib` đã giải nén trước).
+   */
+  async loadBim(req: LoadBimRequest): Promise<EngineResponse> {
     try {
-      const v = decodeBimVertices(req.b64, req.q, req.cz);
-      const TE = decodeBimEntities(req.eb64);
+      const [b64, eb64] = await Promise.all([gunzip(req.b64), gunzip(req.eb64)]);
+      const v = decodeBimVertices(b64, req.q, req.cz);
+      const TE = decodeBimEntities(eb64);
       const meshes = splitMeshes(v, req.meshes);
       const boxes = entityBoxes(meshes, TE, req.entityCount);
       this.bim = { meshes, TE, boxes };
-      return { type: 'bim-loaded', id: req.id, meshes: meshes.length, entities: req.entityCount, boxes };
+      // `v` (đỉnh đã giải mã) và một BẢN SAO của `TE` (cấu kiện mỗi tam giác) được gửi kèm để
+      // luồng chính dựng BufferGeometry và tô cấu kiện mà không phải giải mã lại lần hai.
+      // `splitMeshes` đã `slice()` từng khối nên service vẫn giữ bản gốc sau khi transfer.
+      return { type: 'bim-loaded', id: req.id, meshes: meshes.length, entities: req.entityCount, boxes, vertices: v, TE: TE.slice() };
     } catch (e) {
       return { type: 'error', id: req.id, message: String(e) };
     }
   }
 
   /** Cắt mặt cắt BIM (kèm địa hình + nước của bộ đang xem nếu có). */
-  cut(req: CutRequest, terrainKey = ''): EngineResponse {
+  cut(req: CutRequest): EngineResponse {
     const b = this.bim;
     if (!b) return { type: 'error', id: req.id, message: 'Chưa nạp mô hình BIM' };
     if (!this.markLatest('cut', req.id)) return { type: 'superseded', id: req.id };
     const cut = cutModel(b.meshes, (m) => !req.solo || m.mesh.g === req.solo, req.A, req.B, req.flip);
     if (!cut) return { type: 'error', id: req.id, message: 'A và B quá gần nhau' };
+    const terrainKey = req.terrainKey ?? '';
     const g = this.grids.get(terrainKey);
     let ter: Array<{ s: number; z: number; wet: boolean }> = [];
     if (g) {
@@ -269,7 +292,7 @@ export class EngineService {
       ter = sampleSectionTerrain(cut.A, cut.ux, cut.uy, cut.t0, cut.t1, zAt, wetAt);
     }
     const env = upperEnvelope(cut.polys, cut.t0, cut.t1, ter.length || 2);
-    const wl = this.wl.get(terrainKey) ?? 41.1;
+    const wl = req.wl ?? this.wl.get(terrainKey) ?? 41.1;
     const water = ter.length ? floodSection(ter, env, wl) : null;
     return { type: 'cut', id: req.id, cut, ter, env, water };
   }

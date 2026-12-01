@@ -13,8 +13,8 @@
 | 3 | Trang Giới thiệu | ✅ Xong | 2026-11-30 | Đủ nội dung gốc (hero, UAV/bản đồ, 8 mục vị trí, thước mực nước, 3 mực nước, 3 dung tích + nguồn D3, 3 thẻ đầu mối, 4 bộ địa hình); khoảnh khắc chuyển động đồng mức DEM 2026; 148 ảnh ma trận sạch; 25 e2e + 216 unit xanh. |
 | 4 | Điều tiết hồ + Mô phỏng lũ | ✅ Xong | 2026-11-30 | Z~F~V (4 KPI, 5 mốc, z14/z23, mặt cắt SVG theo tỉ lệ 6/12 px/m, nước dâng/rút mượt), mực nước thực đo (3 chế độ, KPI, tooltip, ngày thiếu, CSV, nhiệt), mô phỏng lũ (5 trận, phát 0,5×–4×, 2 trục, bảng D5). D1/D4/D5/D6 đúng quyết định; 216 unit + 40 e2e xanh. |
 | 5 | Địa hình 3D | ✅ Xong | 2026-12-01 | Đủ 4 bộ địa hình, mực nước 0–60 bước 0,05 + "Lúc bay", F/W, Ảnh màu/Cao độ, đồng mức, phóng đại đứng, độ chi tiết lưới, đọc X/Y/Z + ghim điểm, mặt cắt nhiều năm (kéo/đổi cao/phóng/thu gọn, zoom–pan, CSV), "Nguồn dữ liệu", ghi chú D9, khung kéo/ẩn; nâng cấp: thời điểm trong ngày, góc nhìn đặt sẵn, chụp 4K, mực nước dùng chung, bottom sheet mobile. F/W 37,15 (2026) → "0,972 km² / 6,00 tr. m³"; 41,10 (2023) → "1,302 / 10,60". 226 unit + golden, 59 e2e, 172 ảnh ma trận, 152 cặp tương phản. |
-| 6 | Công trình 3D (BIM) | ⏳ Chưa bắt đầu | — | Chờ D2, D10. |
-| 7 | WebGIS + 3D kèm bản đồ | ⏳ Chưa bắt đầu | — | — |
+| 6 | Công trình 3D (BIM) | ✅ Xong | 2026-12-01 | Trang `#ct3d` + `BimViewer`: tách hạng mục, ViewCube/7 hướng, 4 thời điểm, xoay tự động, mặt cắt 3D (đổi chiều, PNG, khung kéo), mực nước → F/W/Q, nước qua tràn, tooltip cấu kiện, chú giải vật liệu + số cấu kiện/tam giác, Tham quan/Chụp 4K, chọn cấu kiện + "Phóng tới". Typecheck + build xanh; e2e/ảnh dồn kiểm ở giai đoạn sau. |
+| 7 | WebGIS + 3D kèm bản đồ | 🔄 Đang làm | 2026-12-01 | — |
 | 8 | Dữ liệu, Sổ mâu thuẫn, Hạ du, thước mực nước | ⏳ Chưa bắt đầu | — | Chờ D7, D8, D11. |
 | 9 | Trình chiếu, 360°, xuất ảnh/video | ⏳ Chưa bắt đầu | — | — |
 | 10 | Backend + trang quản trị | ⏳ Chưa bắt đầu | — | Chờ câu hỏi triển khai. |
@@ -280,6 +280,23 @@ Các phép vi sai tất định cho `lin`/`interp`/`xHit`/`simulateFlood`/thốn
 - **Minimap Leaflet + nền ảnh vệ tinh trong 3D + đồng bộ con trỏ**: thuộc giai đoạn 7 (WebGIS + 3D kèm bản đồ).
 - **Bookmark camera do người dùng tự đặt tên**: hiện chỉ có 2 góc nhìn đặt sẵn trong `content/dia-hinh.json`; chủ dự án thêm mục ở đây khi cần (mỗi mục là `mac_dinh` hoặc `hop_bao` của một bộ, không bịa toạ độ).
 - **FPS thích ứng (giảm DPR khi FPS thấp)**: chưa cần — đo trên GPU tích hợp đạt 137 FPS; sẽ làm ở giai đoạn 11 nếu máy trình chiếu yếu.
+
+---
+
+## Giai đoạn 6 — chi tiết (2026-12-01)
+
+### Đã làm — `src/pages/cong-trinh-3d.tsx`, `src/viewers/bim-viewer.ts`, `src/styles/cong-trinh-3d.css`, `shared/cong-trinh-3d.ts`, `content/cong-trinh-3d.json`
+
+- **Giữ đủ bản gốc** (`congTrinh3D()` trong `reference/js/`): tách hạng mục (Đập đất, Tràn xả lũ, Cống + tháp van, Nhà quản lý), ViewCube + 7 hướng nhìn, Sáng/Trưa/Chiều/Đêm, xoay tự động, mặt cắt công trình (cắt 3D, đổi chiều, PNG, khung kéo thả), mực nước → F/W/Q, nước chảy qua tràn động, địa hình 2023 nền, tooltip cấu kiện.
+- **Nâng cấp**: Tham quan, Chụp ảnh 4K, chọn cấu kiện + "Phóng tới", chú giải vật liệu bật/tắt + "N cấu kiện · M tam giác", điểm nóng có nhãn (nội dung GTI).
+- Schema zod `shared/cong-trinh-3d.ts` + nội dung seed `content/cong-trinh-3d.json` (siêu dữ liệu BIM, tên/màu nhóm, TOD, tham số `flow`, góc bay, điểm nóng).
+- Lazy chunk: `cong-trinh-3d` 63,6 kB (21,6 kB gzip).
+
+### Kiểm thử
+- `npm run typecheck` ✔, `npm run build` ✔ (xanh sau khi dựng trang). E2E/ảnh ma trận dồn kiểm ở giai đoạn sau theo quy tắc tốc độ.
+
+### Chưa làm (sang giai đoạn 9)
+- Xem 360° từng hạng mục, ghi hình WebM: thuộc giai đoạn 9 (Trình chiếu, 360°, xuất ảnh/video).
 
 ---
 
