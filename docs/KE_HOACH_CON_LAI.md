@@ -55,7 +55,8 @@ Tham chiếu: CLAUDE.md mục 5–6; PHAN_TICH §2.3, §3.3, §5.
 
 Tham chiếu: CLAUDE.md mục 5, 6.3; PHAN_TICH §3.4.
 
-- [ ] 7.1 WebGIS: nền Esri (mặc định)/OSM có ghi công, 2 lớp phủ 2023 + thanh độ đục, ô đọc X/Y/Z VN-2000 (X = Northing), popup, thước tỉ lệ, thông báo mất mạng như bản gốc, panel thu gọn/bottom sheet. Xong khi: ảnh 2 khung hình đạt; không lỗi console khi tắt mạng.
+- [x] 7.1 WebGIS: nền Esri (mặc định)/OSM có ghi công, 2 lớp phủ 2023 + thanh độ đục, ô đọc X/Y/Z VN-2000 (X = Northing), popup, thước tỉ lệ, thông báo mất mạng như bản gốc, panel thu gọn/bottom sheet. Xong khi: ảnh 2 khung hình đạt; không lỗi console khi tắt mạng.
+  - Kết quả: trang `#/webgis` mới (`src/pages/webgis.tsx` + `src/viewers/webgis-map.ts` + `webgis.css`), nền Esri mặc định / OpenStreetMap có ghi công, 2 lớp phủ địa hình 2023 (ảnh màu, cao độ + đồng mức 5 m) bật/tắt + thanh độ đục, ô đọc X/Y/Z VN-2000 (`X = Northing`), popup khi bấm, thước tỉ lệ, thông báo mất mạng của bản gốc, panel gập được. Ảnh 1366 + 390 sạch; e2e `webgis.spec.ts` **4/4 xanh** (gồm ca chặn toàn bộ tile → hiện đúng câu thông báo). **Lỗi thật đã sửa:** tick lớp phủ thứ hai không thêm lớp — đồng bộ xuống Leaflet chuyển từ handler sang effect nên không bị StrictMode dựng/ghỡ làm mất instance.
 - [ ] 7.2 Công cụ đo dài, đo diện tích (m, m², ha), trắc dọc từ DEM 2023 (engine terrain), xuất GeoJSON WGS84. Xong khi: unit test diện tích một hình vuông đã biết; e2e xuất GeoJSON.
 - [ ] 7.3 Hàm nghịch VN-2000 (nếu chưa có) + minimap trong Địa hình 3D và Công trình 3D (vị trí + hình quạt hướng nhìn, nhấp để bay tới). Xong khi: test khứ hồi sai số < 0,01 m; điểm đập trên minimap trùng marker "Đập Hòa Trung".
 - [ ] 7.4 Nền ảnh vệ tinh trong 3D khi có mạng (ghép tile Esri, nắn VN-2000, ẩn êm khi mất mạng) + nút "Mở vị trí này trên bản đồ" / "Xem điểm này trong 3D". Xong khi: chụp ảnh có mạng và không mạng đều ổn.

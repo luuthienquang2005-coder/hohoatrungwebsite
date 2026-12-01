@@ -332,6 +332,12 @@ Các phép vi sai tất định cho `lin`/`interp`/`xHit`/`simulateFlood`/thốn
 - E2E mới (3 ca): bấm nhãn mở thẻ thông số GTI (đúng `role="dialog"`, có bảng, đóng được); mực nước dùng chung 39,50 giữ khi rời màn rồi quay lại; 390 px là bottom sheet có tay nắm và **không có cặp nhãn nào chồng hộp**.
 - **`cong-trinh-3d.spec.ts` 14/14 xanh**; `npm run verify` xanh.
 
+### Bước 7.1 — WebGIS (2026-12-02)
+- Viết mới `src/pages/webgis.tsx`, `src/viewers/webgis-map.ts`, `src/styles/webgis.css`; route `#/webgis` trỏ trang thật (trước là trang chờ).
+- Giữ bản gốc: nền **Ảnh vệ tinh Esri** (mặc định) / **OpenStreetMap** có ghi công; hai lớp phủ **địa hình 2023 – ảnh màu** (bật, 100 %) và **cao độ + đồng mức 5 m** (tắt, 85 %) bật/tắt và kéo độ đục; rê chuột đọc **X/Y/Z theo VN-2000** (`X = Northing`) bằng nội suy song tuyến trên lưới DEM 2023 qua Worker; bấm mở popup cùng giá trị; thước tỉ lệ; câu thông báo mất mạng nguyên văn của bản gốc; khung điều khiển gập được, dưới 768 px xếp dưới bản đồ.
+- **Lỗi thật đã sửa trong lúc làm:** tick lớp phủ thứ hai không thêm lớp (handler gọi nhầm instance bị StrictMode gỡ) → đồng bộ trạng thái lớp phủ xuống Leaflet bằng `useEffect`; và tách `nguon` sai vì dạng `2023.map.anh` (3 phần) nên danh sách lớp trống lúc đầu.
+- `tests/e2e/webgis.spec.ts` (mới, 4 ca): đổi nền Esri ↔ OSM có `aria-pressed` + ghi công; hai lớp phủ thêm/bớt đúng và đổi độ đục (40 %); đọc X/Y/Z rồi popup trùng giá trị; chặn toàn bộ tile → hiện đúng `thong_bao_mat_mang`. **4/4 xanh**; `npm run verify` xanh; ảnh 1366 và 390 đã soát.
+
 ### Chưa làm (sang giai đoạn 9)
 - Xem 360° từng hạng mục, ghi hình WebM: thuộc giai đoạn 9 (Trình chiếu, 360°, xuất ảnh/video).
 

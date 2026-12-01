@@ -43,6 +43,9 @@ export const WebgisSchema = z.object({
     cong_cu: z.string(),
     doc_toa_do: z.string(),
     khong_ro: z.string(),
+    nen_ban_do: z.string().default('Nền bản đồ'),
+    lop_phu: z.string().default('Lớp phủ địa hình'),
+    do_duc: z.string().default('độ đục'),
   }),
 });
 

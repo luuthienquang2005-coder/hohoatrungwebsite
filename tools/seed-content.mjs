@@ -975,6 +975,9 @@ writeJson('content/webgis.json', {
     cong_cu: 'Công cụ',
     doc_toa_do: 'Rê chuột trên bản đồ để đọc tọa độ và cao độ',
     khong_ro: '—',
+    nen_ban_do: 'Nền bản đồ',
+    lop_phu: 'Lớp phủ địa hình',
+    do_duc: 'độ đục',
   },
 });
 
