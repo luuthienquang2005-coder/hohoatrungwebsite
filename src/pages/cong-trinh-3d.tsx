@@ -162,6 +162,8 @@ function CtKhoi({ ct, dh, gt, ui }: CtKhoiProps) {
   const [diaHinh, setDiaHinh] = useState(true);
   const [matNuoc, setMatNuoc] = useState(true);
   const [xoay360, setXoay360] = useState(false);
+  /** Hướng nhìn đang chọn (nút trong nhóm "Hướng nhìn"), nguyên văn `.on` của bản gốc. */
+  const [huongDang, setHuongDang] = useState('3d');
 
   const [dangNap, setDangNap] = useState(true);
   const [loiWebgl, setLoiWebgl] = useState(false);
@@ -422,7 +424,8 @@ function CtKhoi({ ct, dh, gt, ui }: CtKhoiProps) {
     viewerRef.current = v;
     if (v) {
       v.datOnDiemCat(() => void tinhCat());
-      v.datOnHuongDoi(() => undefined);
+      /* Mũi tên lật trên ViewCube đổi hướng nhìn → đồng bộ nút trong nhóm "Hướng nhìn". */
+      v.datOnHuongDoi((k) => setHuongDang(k ?? '3d'));
     }
     const nap = napRef;
     return () => {
@@ -675,6 +678,7 @@ function CtKhoi({ ct, dh, gt, ui }: CtKhoiProps) {
   };
 
   const chonHuong = (khoa: string) => {
+    setHuongDang(khoa);
     if (khoa === '3d') viewerRef.current?.veMacDinh();
     else viewerRef.current?.nhinTheo(khoa);
   };
@@ -931,6 +935,7 @@ function CtKhoi({ ct, dh, gt, ui }: CtKhoiProps) {
           quay360={quay360}
           chup4k={() => void chup4k()}
           chonHuong={chonHuong}
+          huongDang={huongDang}
           diemNongBat={diemNongBat}
           doiDiemNong={setDiemNongBat}
           vt={vt}
@@ -980,6 +985,7 @@ interface KhungCtProps {
   quay360: () => void;
   chup4k: () => void;
   chonHuong: (k: string) => void;
+  huongDang: string;
   diemNongBat: boolean;
   doiDiemNong: (v: boolean) => void;
   vt: MaterialRow[];
@@ -1025,6 +1031,7 @@ const KhungCt = memo(function KhungCt({
   quay360,
   chup4k,
   chonHuong,
+  huongDang,
   diemNongBat,
   doiDiemNong,
   vt,
@@ -1075,7 +1082,13 @@ const KhungCt = memo(function KhungCt({
       <h3>{n.huong_nhin}</h3>
       <div className="ct-vc-hang" role="group" aria-label={n.huong_nhin}>
         {n.huong.map((h) => (
-          <button key={h.khoa} type="button" className="btn sm" onClick={() => chonHuong(h.khoa)}>
+          <button
+            key={h.khoa}
+            type="button"
+            className={`btn sm${huongDang === h.khoa ? ' on' : ''}`}
+            aria-pressed={huongDang === h.khoa}
+            onClick={() => chonHuong(h.khoa)}
+          >
             {h.nhan}
           </button>
         ))}

@@ -305,6 +305,11 @@ Các phép vi sai tất định cho `lin`/`interp`/`xHit`/`simulateFlood`/thốn
 - Kiểm khung nhìn: ảnh 1366 và 1920 của bản mới khớp `docs/anh-goc/ct3d-sang.png` (cùng hướng nhìn, cùng tỉ lệ đập); công thức `fly()` của engine cho cùng toạ độ camera với mã gốc (tính tay: cam ≈ 896,8 / −688,9 / 949,2 với tâm 1172 cấu kiện).
 - Dữ liệu hiển thị đúng: 1172 cấu kiện · 231.165 tam giác; tại 41,10 → F **1,302 km²**, W **10,60 tr. m³** (khớp golden loang DEM 2023).
 
+### Bước 6.2 — ViewCube và 7 hướng nhìn (2026-12-01)
+- Thêm `tests/e2e/cong-trinh-3d.spec.ts` (6 ca, đọc nhãn từ `content/cong-trinh-3d.json`, số từ `reference/golden`/`content`): mô hình đủ 4 hạng mục + dòng tổng kết; mực nước mặc định 41,10 với F/W khớp golden; bấm lần lượt 7 hướng; mũi tên lật ViewCube; canvas ViewCube + nút "3D"; tách hạng mục đổi tổng kết. **6/6 xanh.**
+- **Hai lỗi thật đã sửa:** (1) nhóm nút "Hướng nhìn" không có trạng thái đang chọn — bản gốc bật `.on` cho nút vừa bấm (`home()`/`look()`), nay có `aria-pressed` + `.on`; (2) mũi tên lật trên ViewCube đổi hướng nhìn nhưng không báo lại cho trang, nên nút trong nhóm vẫn chỉ nút cũ — nay `datOnHuongDoi` nối vào `setHuongDang`.
+- `npm run verify` xanh sau thay đổi.
+
 ### Chưa làm (sang giai đoạn 9)
 - Xem 360° từng hạng mục, ghi hình WebM: thuộc giai đoạn 9 (Trình chiếu, 360°, xuất ảnh/video).
 
