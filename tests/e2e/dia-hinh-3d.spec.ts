@@ -312,3 +312,29 @@ test.describe('Địa hình 3D — nâng cấp được phép', () => {
     expect(tran).toBe(false);
   });
 });
+
+test.describe('Địa hình 3D — bản đồ nhỏ (bước 7.3)', () => {
+  test('minimap hiện tâm nhìn + hình quạt, nhấp để bay tới không lỗi', async ({ page }) => {
+    const loi: string[] = [];
+    page.on('pageerror', (e) => loi.push(e.message));
+    await page.goto('/#/antoan');
+    const mini = page.locator('.dh-mini .mm-map');
+    await expect(mini).toBeVisible({ timeout: 60_000 });
+    /* Leaflet dựng xong: lớp phủ chứa ít nhất 2 hình (chấm tâm + hình quạt).
+       Thân pane luôn 0×0 nên phải kiểm phần tử vẽ bên trong, không kiểm pane. */
+    await expect
+      .poll(async () => mini.locator('.leaflet-overlay-pane path, .leaflet-overlay-pane canvas').count(), { timeout: 30_000 })
+      .toBeGreaterThanOrEqual(2);
+    const bb = await mini.boundingBox();
+    expect(bb).not.toBeNull();
+    const truoc = await page.evaluate(() => document.querySelector('.dh-mini .mm-map')?.getAttribute('class') ?? '');
+    await page.mouse.click(bb!.x + bb!.width * 0.7, bb!.y + bb!.height * 0.35);
+    await page.waitForTimeout(1200);
+    expect(truoc).toContain('leaflet-container');
+    /* Tắt bản đồ nhỏ: ô chọn nằm trong khung sẽ biến mất, nên dùng click()
+       (uncheck() chờ input còn tồn tại nên sẽ treo). */
+    await page.locator('.dh-mini-ck input').click();
+    await expect(page.locator('.dh-mini .mm-map')).toHaveCount(0);
+    expect(loi).toEqual([]);
+  });
+});

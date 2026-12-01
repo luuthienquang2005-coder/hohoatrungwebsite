@@ -898,3 +898,40 @@
     transition: none;
   }
 }
+
+/* ---------- bản đồ nhỏ góc cảnh BIM ---------- */
+.ct-mini {
+  position: absolute;
+  right: 12px;
+  bottom: 52px;
+  z-index: 400;
+  display: grid;
+  gap: 4px;
+  width: 232px;
+  padding: 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-2);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+}
+
+.ct-mini .mm-map {
+  width: 100%;
+  height: 150px;
+  border-radius: var(--r-1);
+  overflow: hidden;
+}
+
+.ct-mini-ck {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .ct-mini {
+    display: none;
+  }
+}

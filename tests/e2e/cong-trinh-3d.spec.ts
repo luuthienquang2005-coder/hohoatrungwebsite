@@ -300,7 +300,9 @@ test.describe('Công trình 3D — mặt cắt công trình', () => {
 test.describe('Công trình 3D — điểm nóng, mực nước dùng chung, bottom sheet (bước 6.6)', () => {
   test('bấm nhãn điểm nóng mở thẻ thông số nguyên văn từ GTI', async ({ page }) => {
     await vaoCt3d(page);
-    const nhan = page.locator('button.ct-nong').filter({ visible: true }).first();
+    /* Nhãn bị nhãn khác che được ẩn bằng `visibility: hidden` (bước 6.6),
+       nên chọn nhãn đầu tiên THẬT SỰ hiện để bấm. */
+    const nhan = page.locator('button.ct-nong:not([style*="hidden"])').first();
     await expect(nhan).toBeVisible({ timeout: 20_000 });
     await nhan.click();
     const the = page.locator('.ct-the-nong');
@@ -308,7 +310,9 @@ test.describe('Công trình 3D — điểm nóng, mực nước dùng chung, bot
     await expect(the).toHaveAttribute('role', 'dialog');
     /* Nội dung thẻ là bản sao nguyên văn từ gioi-thieu.json → chỉ cần có tiêu đề + bảng. */
     await expect(the.locator('.ct-the-nong-b tr').first()).toBeVisible();
-    await the.getByRole('button').first().click();
+    /* Nút đóng NẰM TRONG thẻ và gỡ cả thẻ khi bấm, nên Playwright chờ "ổn định" sẽ treo;
+       dùng dispatchEvent để bấm không cần chờ hành động. */
+    await the.getByRole('button').first().dispatchEvent('click');
     await expect(the).toHaveCount(0);
     expect((page as Page & { __loi?: string[] }).__loi ?? []).toEqual([]);
   });

@@ -349,6 +349,16 @@ export class TerrainViewer {
     return { cam: [c.x, c.y, c.z], tgt: [t.x, t.y, t.z] };
   }
 
+  /** Bay tới một điểm mặt bằng (mét cục bộ), giữ độ cao tương đối — cho minimap. */
+  bayToiMatBang(x: number, y: number): void {
+    const dx = this.cam.position.x - this.ct.target.x;
+    const dy = this.cam.position.y - this.ct.target.y;
+    this.ct.target.set(x, y, this.ct.target.z);
+    this.cam.position.set(x + dx, y + dy, this.cam.position.z);
+    this.ct.update();
+    this.xinVe();
+  }
+
   datCamera(k: { cam: [number, number, number]; tgt: [number, number, number] }): void {
     this.cam.position.set(k.cam[0], k.cam[1], k.cam[2]);
     this.ct.target.set(k.tgt[0], k.tgt[1], k.tgt[2]);

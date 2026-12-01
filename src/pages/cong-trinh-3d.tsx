@@ -45,6 +45,8 @@ import {
 import type { CongTrinh3dT } from '@shared/cong-trinh-3d.ts';
 import type { DiaHinhT, BoDiaHinhT } from '@shared/dia-hinh.ts';
 import type { GioiThieuT } from '@shared/gioi-thieu.ts';
+import type { WebgisT } from '@shared/webgis.ts';
+import { Minimap3D } from '../viewers/minimap-3d.tsx';
 import type { UiT } from '@shared/ui.ts';
 import type { TerrainMeta } from '../engine/types.ts';
 import type { EngineResponse, TerrainPayload } from '../workers/engine-service.ts';
@@ -112,22 +114,23 @@ function taiXuong(blob: Blob, ten: string): void {
 
 export default function CongTrinh3d() {
   const { ui } = useApp();
-  const { data, loading, error } = useContentMany(['cong-trinh-3d', 'dia-hinh', 'gioi-thieu'] as const);
+  const { data, loading, error } = useContentMany(['cong-trinh-3d', 'dia-hinh', 'gioi-thieu', 'webgis'] as const);
 
   if (loading) return <div className="page"><PageLoading inline /></div>;
   if (error || !data) return <div className="page"><PageError error={error} /></div>;
 
-  return <CtKhoi ct={data['cong-trinh-3d']} dh={data['dia-hinh']} gt={data['gioi-thieu']} ui={ui} />;
+  return <CtKhoi ct={data['cong-trinh-3d']} dh={data['dia-hinh']} gt={data['gioi-thieu']} wg={data['webgis']} ui={ui} />;
 }
 
 interface CtKhoiProps {
   ct: CongTrinh3dT;
   dh: DiaHinhT;
   gt: GioiThieuT;
+  wg: WebgisT;
   ui: UiT;
 }
 
-function CtKhoi({ ct, dh, gt, ui }: CtKhoiProps) {
+function CtKhoi({ ct, dh, gt, wg, ui }: CtKhoiProps) {
   const [params] = useSearchParams();
   const n = ct.nhan;
   const bim = ct.bim;
@@ -200,6 +203,8 @@ function CtKhoi({ ct, dh, gt, ui }: CtKhoiProps) {
   const [sheet, setSheet] = useState(khoi.sheet);
 
   const [hostEl, setHostEl] = useState<HTMLDivElement | null>(null);
+  const [camState, setCamState] = useState<{ tgt: [number, number, number]; cam: [number, number, number] } | null>(null);
+  const [hienMini, setHienMini] = useState(true);
   const [vcEl, setVcEl] = useState<HTMLCanvasElement | null>(null);
   const [pnEl, setPnEl] = useState<HTMLDivElement | null>(null);
   const [catCvEl, setCatCvEl] = useState<HTMLCanvasElement | null>(null);
@@ -219,6 +224,20 @@ function CtKhoi({ ct, dh, gt, ui }: CtKhoiProps) {
   });
 
   const soCauKien = useMemo(() => entityCountByGroup(bim.els), [bim.els]);
+  /** Tâm khung cục bộ của BIM = gốc C (E, N) trong VN-2000. */
+  const tamMini = useMemo(() => ({ Ec: bim.C[0], Nc: bim.C[1] }), [bim.C]);
+
+  /* Camera cho minimap (mẫu 200 ms; camera bay vẫn cập nhật đều). */
+  useEffect(() => {
+    if (!hostEl) return;
+    const id = window.setInterval(() => {
+      const v = viewerRef.current;
+      if (!v) return;
+      const k = v.layCamera();
+      setCamState((c) => (c && c.tgt[0] === k.tgt[0] && c.tgt[1] === k.tgt[1] && c.cam[2] === k.cam[2] ? c : k));
+    }, 200);
+    return () => window.clearInterval(id);
+  }, [hostEl]);
 
   /* ---------------------------------------------------------------- */
   /* Nạp địa hình 2023 + mô hình BIM                                  */
@@ -778,6 +797,23 @@ function CtKhoi({ ct, dh, gt, ui }: CtKhoiProps) {
           </div>
 
           <div className="ct-hud">{n.hud}</div>
+          {hienMini && camState && (
+            <div className="ct-mini">
+              <Minimap3D
+                tgt={camState.tgt}
+                cam={camState.cam}
+                tam={tamMini}
+                nenUrl={wg.lop_nen.find((x) => x.mac_dinh)?.url ?? wg.lop_nen[0]?.url ?? ''}
+                ghiCong={wg.ghi_cong}
+                nhanTruyCap={wg.nhan.ban_do_nho_mo_ta}
+                onBayToi={(x, y) => viewerRef.current?.bayToiMatBang(x, y)}
+              />
+              <label className="ct-mini-ck">
+                <input type="checkbox" checked={hienMini} onChange={(e) => setHienMini(e.currentTarget.checked)} />
+                {wg.nhan.ban_do_nho}
+              </label>
+            </div>
+          )}
           <p className="sr-only">
             {`${ui.a11y.canh_3d_mo_ta}: ${nhanNhom[nhom] ?? n.toan_bo}. ${n.muc_nuoc_ho} ${vn(z)} ${ui.chung.don_vi_m}.`}
           </p>

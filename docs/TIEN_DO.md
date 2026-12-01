@@ -345,6 +345,14 @@ Các phép vi sai tất định cho `lin`/`interp`/`xHit`/`simulateFlood`/thốn
 - Thử tay trên bản đồ thật: đo dài 819,48 m (3 điểm); diện tích 48.705,3 m² ≈ 4,871 ha, chu vi 1.072,9 m; trắc dọc 615,25 m có biểu đồ; `.geojson` đúng `FeatureCollection`.
 - `webgis.spec.ts` **8/8 xanh**; `npm run verify` xanh.
 
+### Bước 7.3 — bản đồ nhỏ trong cảnh 3D (2026-12-02)
+- `src/viewers/minimap-3d.tsx` (Leaflet 1.9.4): chấm tâm nhìn camera + hình quạt ±22° theo hướng nhìn, nhấp bản đồ để camera bay tới (giữ khoảng cách/độ cao tương đối), ô "Bản đồ nhỏ" bật/tắt. Gắn vào **Địa hình 3D** (góc phải-dưới, cùng cụm với ô chọn) và **Công trình 3D** (phải-dưới; ẩn dưới 768 px để không chắn cảnh).
+- Hai viewer có thêm `layCamera()` / `bayToiMatBang(x, y)`; trang lấy mẫu camera 200 ms và chỉ cập nhật state khi giá trị đổi.
+- `tests/unit/minimap.test.ts` (2 ca): khứ hồi `fwd → inv` quanh hồ sai số **< 0,01 m**, lệch < 1e-8°; marker "Đập Hòa Trung" đổi WGS84 → VN-2000 → mét cục bộ BIM → ngược lại vẫn đúng chỗ. (`inv()` đã có sẵn từ giai đoạn 2 — bước này chỉ kiểm chứng lại cho minimap.)
+- E2E mới ở `dia-hinh-3d.spec.ts`: minimap hiện ≥ 2 hình vẽ (chấm + quạt), bấm bay tới không lỗi, tắt bằng ô chọn.
+- **Sửa 3 lỗi thật:** (1) minimap gọi `inv` sai chiều khi nhấp bản đồ (phải là `fwd` lat/lon → VN-2000 rồi mới trừ gốc); (2) test 6.6 dùng `filter({ visible: true })` — không phải cú pháp Playwright nên treo; (3) nút đóng thẻ điểm nóng nằm trong chính thẻ và tự gỡ thẻ khi bấm → Playwright chờ "ổn định" vô hạn, đã đổi sang `dispatchEvent('click')`.
+- Hai bộ e2e 3D **34/34 xanh**; `npm test` 237 ca; `npm run verify` + `npm run build` xanh.
+
 ### Chưa làm (sang giai đoạn 9)
 - Xem 360° từng hạng mục, ghi hình WebM: thuộc giai đoạn 9 (Trình chiếu, 360°, xuất ảnh/video).
 

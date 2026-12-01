@@ -51,6 +51,8 @@
     "nen_ban_do": "Nền bản đồ",
     "lop_phu": "Lớp phủ địa hình",
     "do_duc": "độ đục",
+    "ban_do_nho": "Bản đồ nhỏ",
+    "ban_do_nho_mo_ta": "Bản đồ nhỏ — vị trí và hướng nhìn camera",
     "huong_dan": {
       "do_dai": "Đo chiều dài: bấm các điểm, bấm đúp để kết thúc.",
       "do_dien_tich": "Đo diện tích: bấm các đỉnh, bấm đúp để khép vùng.",

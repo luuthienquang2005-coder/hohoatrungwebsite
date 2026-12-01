@@ -944,6 +944,23 @@ export class BimViewer {
   }
 
   /** Bật/tắt lớp địa hình 2023 (`bTer`). */
+  /** Camera hiện tại (mét cục bộ, cùng hệ với toạ độ đỉnh BIM) — cho minimap. */
+  layCamera(): { cam: [number, number, number]; tgt: [number, number, number] } {
+    const c = this.cam.position;
+    const t = this.ct.target;
+    return { cam: [c.x, c.y, c.z], tgt: [t.x, t.y, t.z] };
+  }
+
+  /** Bay tới một điểm mặt bằng (mét cục bộ), giữ độ cao tương đối hiện tại. */
+  bayToiMatBang(x: number, y: number): void {
+    const c = this.cam.position.clone().sub(this.ct.target);
+    this.ct.target.x = x;
+    this.ct.target.y = y;
+    this.cam.position.set(x + c.x, y + c.y, this.cam.position.z);
+    this.ct.update();
+    this.xinVe();
+  }
+
   setDiaHinh(bat: boolean): void {
     this.diaBat = bat;
     this.apDungBoiCanh();

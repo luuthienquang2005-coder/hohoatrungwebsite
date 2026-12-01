@@ -25,6 +25,7 @@ import {
 import { useSearchParams } from 'react-router';
 import { ChevronLeft, ChevronRight, ImageDown, Loader2, Scissors, Trash2 } from 'lucide-react';
 import type { DiaHinhT, BoDiaHinhT } from '@shared/dia-hinh.ts';
+import type { WebgisT } from '@shared/webgis.ts';
 import type { CongTrinh3dT } from '@shared/cong-trinh-3d.ts';
 import type { SiteT } from '@shared/site.ts';
 import type { UiT } from '@shared/ui.ts';
@@ -43,6 +44,7 @@ import { dataUrl } from '../content/content-registry.ts';
 import { useContentMany } from '../content/useContentMany.ts';
 import { PageError, PageLoading } from '../components/page-states.tsx';
 import { MatCatKhung } from '../components/mat-cat-khung.tsx';
+import { Minimap3D } from '../viewers/minimap-3d.tsx';
 import { TerrainViewer } from '../viewers/terrain-viewer.ts';
 import { TerrainClient } from '../workers/terrain-client.ts';
 import { profileToCsv } from '../engine/terrain.ts';
@@ -108,22 +110,23 @@ function taiXuong(blob: Blob, ten: string): void {
 
 export default function DiaHinh3D() {
   const { site, ui } = useApp();
-  const { data, loading, error } = useContentMany(['dia-hinh', 'cong-trinh-3d'] as const);
+  const { data, loading, error } = useContentMany(['dia-hinh', 'cong-trinh-3d', 'webgis'] as const);
 
   if (loading) return <div className="page"><PageLoading inline /></div>;
   if (error || !data) return <div className="page"><PageError error={error} /></div>;
 
-  return <DiaHinhKhoi dh={data['dia-hinh']} cp={data['cong-trinh-3d']} site={site} ui={ui} />;
+  return <DiaHinhKhoi dh={data['dia-hinh']} cp={data['cong-trinh-3d']} wg={data['webgis']} site={site} ui={ui} />;
 }
 
 interface DiaHinhKhoiProps {
   dh: DiaHinhT;
   cp: CongTrinh3dT;
+  wg: WebgisT;
   site: SiteT;
   ui: UiT;
 }
 
-function DiaHinhKhoi({ dh, cp, site, ui }: DiaHinhKhoiProps) {
+function DiaHinhKhoi({ dh, cp, wg, site, ui }: DiaHinhKhoiProps) {
   const [params] = useSearchParams();
   const danhSach = dh.bo;
   const boMap = useMemo(() => new Map(danhSach.map((b) => [b.id, b])), [danhSach]);
@@ -176,6 +179,9 @@ function DiaHinhKhoi({ dh, cp, site, ui }: DiaHinhKhoiProps) {
   const [sheet, setSheet] = useState(44);
 
   const [hostEl, setHostEl] = useState<HTMLDivElement | null>(null);
+  /** Tâm nhìn camera theo mét cục bộ, cập nhật để minimap bám theo. */
+  const [cam, setCam] = useState<{ tgt: [number, number, number]; cam: [number, number, number] } | null>(null);
+  const [hienMini, setHienMini] = useState(true);
   const viewerRef = useRef<TerrainViewer | null>(null);
   const clientRef = useRef<TerrainClient | null>(null);
   const cacheRef = useRef(new Map<string, { p: Promise<TerrainPayload | null>; co: boolean }>());
@@ -375,6 +381,23 @@ function DiaHinhKhoi({ dh, cp, site, ui }: DiaHinhKhoiProps) {
       setSanSang(false);
     };
   }, [hostEl, khung, hy, todList, dh.thang_mau.WS_do_sau_nuoc]);
+
+  /* Camera cho minimap: lấy mẫu 200 ms (OrbitControls phát `change`, không có vòng lặp riêng). */
+  useEffect(() => {
+    if (!hostEl) return;
+    const id = window.setInterval(() => {
+      const v = viewerRef.current;
+      if (!v) return;
+      const k = v.layCamera();
+      setCam((c) => (c && c.tgt[0] === k.tgt[0] && c.tgt[1] === k.tgt[1] && c.cam[2] === k.cam[2] ? c : k));
+    }, 200);
+    return () => window.clearInterval(id);
+  }, [hostEl]);
+
+  const tamMini = useMemo(() => {
+    const rf = danhSach[0] as BoDiaHinhT;
+    return { Ec: rf.E0 + ((rf.nx - 1) * rf.dx) / 2, Nc: rf.N0 - ((rf.ny - 1) * rf.dx) / 2 };
+  }, [danhSach]);
 
   /* ---------- nạp bộ địa hình đang xem ---------- */
 
@@ -675,6 +698,23 @@ function DiaHinhKhoi({ dh, cp, site, ui }: DiaHinhKhoiProps) {
             )}
           </div>
           <div className="dh-hud">{nhan.hud}</div>
+          {hienMini && cam && (
+            <div className="dh-mini">
+              <Minimap3D
+                tgt={cam.tgt}
+                cam={cam.cam}
+                tam={tamMini}
+                nenUrl={wg.lop_nen.find((n) => n.mac_dinh)?.url ?? wg.lop_nen[0]?.url ?? ''}
+                ghiCong={wg.ghi_cong}
+                nhanTruyCap={wg.nhan.ban_do_nho_mo_ta}
+                onBayToi={(x, y) => viewerRef.current?.bayToiMatBang(x, y)}
+              />
+              <label className="dh-mini-ck">
+                <input type="checkbox" checked={hienMini} onChange={(e) => setHienMini(e.currentTarget.checked)} />
+                {wg.nhan.ban_do_nho}
+              </label>
+            </div>
+          )}
           <p className="sr-only">
             {`${ui.a11y.canh_3d_mo_ta}: ${bo.ten}. ${nhan.muc_nuoc_ho} ${vn(z)} ${ui.chung.don_vi_m}.`}
           </p>
