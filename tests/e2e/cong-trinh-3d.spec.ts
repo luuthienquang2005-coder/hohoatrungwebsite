@@ -296,3 +296,53 @@ test.describe('Công trình 3D — mặt cắt công trình', () => {
     expect((page as Page & { __loi?: string[] }).__loi ?? []).toEqual([]);
   });
 });
+
+test.describe('Công trình 3D — điểm nóng, mực nước dùng chung, bottom sheet (bước 6.6)', () => {
+  test('bấm nhãn điểm nóng mở thẻ thông số nguyên văn từ GTI', async ({ page }) => {
+    await vaoCt3d(page);
+    const nhan = page.locator('button.ct-nong').filter({ visible: true }).first();
+    await expect(nhan).toBeVisible({ timeout: 20_000 });
+    await nhan.click();
+    const the = page.locator('.ct-the-nong');
+    await expect(the).toBeVisible();
+    await expect(the).toHaveAttribute('role', 'dialog');
+    /* Nội dung thẻ là bản sao nguyên văn từ gioi-thieu.json → chỉ cần có tiêu đề + bảng. */
+    await expect(the.locator('.ct-the-nong-b tr').first()).toBeVisible();
+    await the.getByRole('button').first().click();
+    await expect(the).toHaveCount(0);
+    expect((page as Page & { __loi?: string[] }).__loi ?? []).toEqual([]);
+  });
+
+  test('mực nước dùng chung: kéo ở Công trình 3D rồi quay lại vẫn giữ giá trị', async ({ page }) => {
+    await vaoCt3d(page);
+    await page.getByLabel(ct.nhan.muc_nuoc_ho).fill('39.5');
+    await page.waitForTimeout(500);
+    await page.goto('/#/mucnuoc');
+    await page.goto('/#/ct3d');
+    await expect(page.locator('.ct-wl > b')).toContainText('39,50', { timeout: 60_000 });
+  });
+
+  test('điện thoại: khung điều khiển là bottom sheet, không tràn ngang, nhãn không đè nhau', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await vaoCt3d(page);
+    await expect(page.locator('.ct-sheet-grip')).toBeVisible();
+    const tran = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    expect(tran).toBe(false);
+    /* Không có hai nhãn điểm nóng hiện cùng lúc mà chồng hộp nhau. */
+    const chong = await page.evaluate(() => {
+      const hop = Array.from(document.querySelectorAll('button.ct-nong'))
+        .filter((el) => (el as HTMLElement).getClientRects().length && getComputedStyle(el).visibility !== 'hidden')
+        .map((el) => el.getBoundingClientRect());
+      for (let i = 0; i < hop.length; i += 1) {
+        for (let j = i + 1; j < hop.length; j += 1) {
+          const a = hop[i] as DOMRect;
+          const b = hop[j] as DOMRect;
+          if (a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top) return true;
+        }
+      }
+      return false;
+    });
+    expect(chong).toBe(false);
+    expect((page as Page & { __loi?: string[] }).__loi ?? []).toEqual([]);
+  });
+});

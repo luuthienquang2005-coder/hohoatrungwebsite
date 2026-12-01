@@ -326,6 +326,12 @@ Các phép vi sai tất định cho `lin`/`interp`/`xHit`/`simulateFlood`/thốn
 - "Tham quan" đổi nhãn sang **"Dừng tham quan"** khi chạy và dừng được như bản gốc; "Chụp ảnh 4K" tải PNG **rộng đúng 3840 px** (kiểm trực tiếp trường IHDR của tệp tải về, không chỉ tên tệp).
 - **`tests/e2e/cong-trinh-3d.spec.ts` 11/11 xanh**; `npm run verify` và `npm run build` xanh (`index` 114,37 kB gzip).
 
+### Bước 6.6 — điểm nóng, mực nước dùng chung, bottom sheet (2026-12-01)
+- **Lỗi trình bày đã sửa:** nhãn điểm nóng CSS2D đè lên nhau ở 390 px (bản gốc cũng chồng: "Đập đất", "Cống + tháp van", "Nhà quản lý" đè). Thêm `chongLanNhan()` chạy trước mỗi lượt vẽ nhãn: sắp theo khoảng cách tới camera, giữ nhãn gần nhất, ẩn nhãn còn lại (nhãn ẩn vẫn dùng được qua nút hạng mục). Số liệu và vị trí điểm nóng không đổi.
+- Ảnh ma trận `ct3d` ở **390** và **1366** đã mở và soát: không nhãn nào đè nhau, không tràn ngang, bottom sheet đúng.
+- E2E mới (3 ca): bấm nhãn mở thẻ thông số GTI (đúng `role="dialog"`, có bảng, đóng được); mực nước dùng chung 39,50 giữ khi rời màn rồi quay lại; 390 px là bottom sheet có tay nắm và **không có cặp nhãn nào chồng hộp**.
+- **`cong-trinh-3d.spec.ts` 14/14 xanh**; `npm run verify` xanh.
+
 ### Chưa làm (sang giai đoạn 9)
 - Xem 360° từng hạng mục, ghi hình WebM: thuộc giai đoạn 9 (Trình chiếu, 360°, xuất ảnh/video).
 

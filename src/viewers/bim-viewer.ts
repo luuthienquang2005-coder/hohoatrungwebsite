@@ -490,7 +490,33 @@ export class BimViewer {
   veNgay(): void {
     if (this.huy) return;
     this.r.render(this.sc, this.cam);
+    this.chongLanNhan();
     this.lbl.render(this.sc, this.cam);
+  }
+
+  /**
+   * Ẩn nhãn điểm nóng bị nhãn khác che, ưu tiên nhãn gần camera (bản gốc để chồng nhau;
+   * đây là sửa lỗi trình bày, không đổi số liệu — nhãn ẩn vẫn bấm được qua nút hạng mục).
+   */
+  private chongLanNhan(): void {
+    if (!this.nong.length) return;
+    const hop: Array<{ el: HTMLElement; x: number; y: number; w: number; h: number; s: number }> = [];
+    const v = new THREE.Vector3();
+    for (const o of this.nong) {
+      const el = o.element as HTMLElement;
+      if (!o.visible) continue;
+      const b = el.getBoundingClientRect();
+      if (!b.width) continue;
+      o.getWorldPosition(v);
+      hop.push({ el, x: b.left, y: b.top, w: b.width, h: b.height, s: v.distanceTo(this.cam.position) });
+    }
+    hop.sort((a, b) => a.s - b.s);
+    const daDat: typeof hop = [];
+    for (const n of hop) {
+      const chong = daDat.some((d) => n.x < d.x + d.w && n.x + n.w > d.x && n.y < d.y + d.h && n.y + n.h > d.y);
+      n.el.style.visibility = chong ? 'hidden' : '';
+      if (!chong) daDat.push(n);
+    }
   }
 
   /* ---------------------------------------------------------------- */
@@ -1579,6 +1605,7 @@ export class BimViewer {
       this.raf = 0;
       if (this.huy) return;
       this.r.render(this.sc, this.cam);
+      this.chongLanNhan();
       this.lbl.render(this.sc, this.cam);
     });
   };

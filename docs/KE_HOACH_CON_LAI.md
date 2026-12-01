@@ -48,7 +48,8 @@ Tham chiếu: CLAUDE.md mục 5–6; PHAN_TICH §2.3, §3.3, §5.
   - Kết quả: e2e "vẽ mặt cắt A→B qua đập, đổi chiều, xuất PNG" xanh — tách Đập đất, bấm A và B trên canvas, khung mặt cắt hiện canvas vẽ + toạ độ A/B, đổi chiều A↔B giữ khung, nút Xuất PNG tải `MatCat_CongTrinh_<z>.png` có chữ ký PNG hợp lệ. Cả bộ `cong-trinh-3d.spec.ts` 8/8 xanh.
 - [x] 6.5 Kích hoạt phần có sẵn nhưng bị ẩn ở bản gốc: Tham quan, Chụp ảnh 4K, chọn cấu kiện + bảng thuộc tính Revit + Phóng tới, danh sách vật liệu bật/tắt, "N cấu kiện · M tam giác". Xong khi: e2e chọn một cấu kiện hiện đúng ID Revit.
   - Kết quả: e2e chọn cấu kiện trên canvas → bảng thuộc tính Revit 7 dòng, cột ID Revit đúng dãy số; "Phóng tới" bay tới tâm cấu kiện; "Tham quan" đổi nhãn sang "Dừng tham quan" và dừng được; "Chụp ảnh 4K" tải PNG rộng đúng 3840 px (đọc IHDR). Cả bộ `cong-trinh-3d.spec.ts` **11/11 xanh**; `npm run verify` + `npm run build` xanh.
-- [ ] 6.6 Điểm nóng CSS2D 4 hạng mục (thẻ thông số nguyên văn từ GTI), đồng bộ "mực nước đang xem", khung điều khiển thành bottom sheet < 768 px. Xong khi: ảnh 2 khung hình không tràn/chồng; `npm run verify` xanh.
+- [x] 6.6 Điểm nóng CSS2D 4 hạng mục (thẻ thông số nguyên văn từ GTI), đồng bộ "mực nước đang xem", khung điều khiển thành bottom sheet < 768 px. Xong khi: ảnh 2 khung hình không tràn/chồng; `npm run verify` xanh.
+  - Kết quả: thêm `chongLanNhan()` — ẩn nhãn điểm nóng bị nhãn gần camera hơn che (bản gốc để chồng nhau); ảnh 390 và 1366 sạch, không nhãn nào đè nhau. E2E mới: bấm nhãn mở thẻ thông số GTI (đóng được), mực nước dùng chung giữ khi rời màn rồi quay lại (39,50), 390 px là bottom sheet + không tràn ngang + kiểm chồng hộp nhãn. `cong-trinh-3d.spec.ts` **14/14 xanh**; `npm run verify` xanh.
 
 ## Giai đoạn 7 — WebGIS và 3D kèm bản đồ
 
