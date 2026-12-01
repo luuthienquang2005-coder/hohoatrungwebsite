@@ -295,6 +295,16 @@ Các phép vi sai tất định cho `lin`/`interp`/`xHit`/`simulateFlood`/thốn
 ### Kiểm thử
 - `npm run typecheck` ✔, `npm run build` ✔ (xanh sau khi dựng trang). E2E/ảnh ma trận dồn kiểm ở giai đoạn sau theo quy tắc tốc độ.
 
+### Bước 6.0–6.1 — kiểm kê và sửa lỗi (2026-12-01, chạy tự động)
+- `npm run verify` (lint + typecheck + unit + golden) xanh: **228 unit + 129 golden**. `npm run build` ✔ (`index` 114,38 kB gzip).
+- Thêm `tools/tmp/` vào `.gitignore` và danh sách bỏ qua ESLint; dời `tools/_probe.mjs`, `tools/_vc.mjs` (script dò tạm, đã commit nhầm) vào đó.
+- **Ba lỗi thật của màn `#ct3d` đã sửa:**
+  1. Mực nước mặc định là 37,15 (lấy `wl_bay` của địa hình) trong khi bản gốc đặt `S.wl = 41,1` cho cảnh BIM → đổi về **41,10** (MNDBT).
+  2. Loang nước chạy trước khi địa hình 2023 vào worker → lần đầu trả "Chưa nạp địa hình" và **F/W trống vĩnh viễn**; nay chờ cờ `sanSangLoang`.
+  3. Chú giải vật liệu + dòng "N cấu kiện · M tam giác" đọc viewer một lần lúc mount, trước khi mô hình nạp xong → hiện **"0 tam giác"**; nay đọc lại sau khi nạp (`moDaNap`).
+- Kiểm khung nhìn: ảnh 1366 và 1920 của bản mới khớp `docs/anh-goc/ct3d-sang.png` (cùng hướng nhìn, cùng tỉ lệ đập); công thức `fly()` của engine cho cùng toạ độ camera với mã gốc (tính tay: cam ≈ 896,8 / −688,9 / 949,2 với tâm 1172 cấu kiện).
+- Dữ liệu hiển thị đúng: 1172 cấu kiện · 231.165 tam giác; tại 41,10 → F **1,302 km²**, W **10,60 tr. m³** (khớp golden loang DEM 2023).
+
 ### Chưa làm (sang giai đoạn 9)
 - Xem 360° từng hạng mục, ghi hình WebM: thuộc giai đoạn 9 (Trình chiếu, 360°, xuất ảnh/video).
 
@@ -324,8 +334,3 @@ Chi tiết console + danh sách canvas từng ảnh: `docs/anh-goc/_console-log.
 - [ ] D6, D7, D8 còn cần dữ liệu/duyệt từ chủ dự án trước khi xuất bản màn liên quan (giai đoạn 4/8).
 
 ---
-
-## 2026-12-01 — Bước 6.0 (kiểm kê giai đoạn 6)
-- `npm run verify` xanh: 228 unit + 129 golden; `npm run build` xanh (index 114,38 kB gzip).
-- Thêm `tools/tmp/` vào `.gitignore` và danh sách bỏ qua của ESLint; dời script dò tạm `_probe.mjs`/`_vc.mjs` vào đó.
-- Sửa 3 lỗi thật màn `#ct3d`: (1) mực nước mặc định 41,10 đúng `S.wl` của bản gốc (đang là 37,15); (2) loang nước chỉ chạy sau khi địa hình 2023 vào worker nên F/W hết trống; (3) chú giải vật liệu + dòng "N cấu kiện · M tam giác" nạp lại sau khi mô hình dựng xong (trước hiện "0 tam giác").
