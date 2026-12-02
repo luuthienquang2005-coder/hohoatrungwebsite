@@ -47,6 +47,8 @@ export const WebgisSchema = z.object({
     lop_phu: z.string().default('Lớp phủ địa hình'),
     /** Nhãn bản đồ nhỏ trong cảnh 3D (nhãn mới cho điều khiển mới). */
     ban_do_nho: z.string().default('Bản đồ nhỏ'),
+    /** Nhãn nút mở điểm đang đọc trên cảnh Địa hình 3D (nhãn mới). */
+    xem_trong_3d: z.string().default('Xem điểm này trong 3D'),
     ban_do_nho_mo_ta: z.string().default('Bản đồ nhỏ — vị trí và hướng nhìn camera'),
     do_duc: z.string().default('độ đục'),
     /** Hướng dẫn từng công cụ (nhãn mới cho công cụ mới — CLAUDE.md §1.7). */

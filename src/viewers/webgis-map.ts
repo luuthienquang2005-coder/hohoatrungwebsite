@@ -48,7 +48,7 @@ export interface WebGisOptions {
   /** Nhãn ô đọc khi chưa có cao độ. */
   nhanKhongRo: string;
   /** Gọi khi đổi kết quả đọc toạ độ (để trang dựng phần hiển thị). */
-  onDoc: (s: string) => void;
+  onDoc: (s: string, en: { E: number; N: number }) => void;
   /** Gọi khi trạng thái nền đổi: `true` = mất mạng/không tải được nền. */
   onMatMang: (mat: boolean) => void;
   /** Báo kết quả đo sau mỗi điểm bấm (null = chưa có điểm nào). */
@@ -296,7 +296,8 @@ export class WebGisMap {
 
   private doc(ll: L.LatLng): void {
     if (!this.hoatDong) return;
-    this.opt.onDoc(this.chuoi(ll));
+    const p = fwd(ll.lat, ll.lng);
+    this.opt.onDoc(this.chuoi(ll), { E: p.E, N: p.N });
   }
 
   /** Tạm dừng đọc toạ độ (khi trang ẩn). */

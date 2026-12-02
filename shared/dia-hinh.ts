@@ -167,6 +167,10 @@ export const DiaHinhSchema = z.object({
     chon_diem: z.string(),
     /** Thông báo khi probe không chạm địa hình (nguyên văn bản gốc). */
     khong_chon_duoc: z.string(),
+    /** Nhãn nút mở vị trí đang ghim trên WebGIS (nhãn mới cho điều khiển mới). */
+    mo_tren_ban_do: z.string().default('Mở vị trí này trên bản đồ'),
+    /** Nhãn ô bật nền ảnh vệ tinh trong cảnh 3D (nhãn mới). */
+    nen_ve_tinh: z.string().default('Nền ảnh vệ tinh (cần mạng)'),
     /** Khuôn tooltip khi rê chuột: `{v}` = số đã định dạng kiểu VN. */
     tip: z.object({ x: z.string(), y: z.string(), z: z.string() }),
     /** Nhãn nguồn ô: bảng đầy đủ và nhãn ngắn khi rê chuột. */

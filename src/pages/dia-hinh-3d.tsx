@@ -23,7 +23,8 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from 'react';
 import { useSearchParams } from 'react-router';
-import { ChevronLeft, ChevronRight, ImageDown, Loader2, Scissors, Trash2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ImageDown, Loader2, MapPin, Scissors, Trash2 } from 'lucide-react';
+import { Link } from 'react-router';
 import type { DiaHinhT, BoDiaHinhT } from '@shared/dia-hinh.ts';
 import type { WebgisT } from '@shared/webgis.ts';
 import type { CongTrinh3dT } from '@shared/cong-trinh-3d.ts';
@@ -182,6 +183,8 @@ function DiaHinhKhoi({ dh, cp, wg, site, ui }: DiaHinhKhoiProps) {
   /** Tâm nhìn camera theo mét cục bộ, cập nhật để minimap bám theo. */
   const [cam, setCam] = useState<{ tgt: [number, number, number]; cam: [number, number, number] } | null>(null);
   const [hienMini, setHienMini] = useState(true);
+  /** Bật nền ảnh vệ tinh trong cảnh 3D (cần mạng; mất mạng thì không có nền). */
+  const [nenVeTinh, setNenVeTinh] = useState(false);
   const viewerRef = useRef<TerrainViewer | null>(null);
   const clientRef = useRef<TerrainClient | null>(null);
   const cacheRef = useRef(new Map<string, { p: Promise<TerrainPayload | null>; co: boolean }>());
@@ -382,6 +385,23 @@ function DiaHinhKhoi({ dh, cp, wg, site, ui }: DiaHinhKhoiProps) {
     };
   }, [hostEl, khung, hy, todList, dh.thang_mau.WS_do_sau_nuoc]);
 
+  /* `?x=&y=` (VN-2000, từ nút "Xem điểm này trong 3D" ở WebGIS): ghim điểm + bay tới,
+     chỉ chạy một lần khi cảnh đã sẵn sàng. */
+  const daGhimParam = useRef(false);
+  useEffect(() => {
+    if (!sanSang || daGhimParam.current) return;
+    const x = Number(params.get('x'));
+    const y = Number(params.get('y'));
+    if (!Number.isFinite(x) || !Number.isFinite(y) || !x || !y) return;
+    const v = viewerRef.current;
+    if (!v) return;
+    const d = v.ghimTheoToaDo(x, y);
+    if (d) {
+      daGhimParam.current = true;
+      setPin(d);
+    }
+  }, [sanSang, params]);
+
   /* Camera cho minimap: lấy mẫu 200 ms (OrbitControls phát `change`, không có vòng lặp riêng). */
   useEffect(() => {
     if (!hostEl) return;
@@ -393,6 +413,26 @@ function DiaHinhKhoi({ dh, cp, wg, site, ui }: DiaHinhKhoiProps) {
     }, 200);
     return () => window.clearInterval(id);
   }, [hostEl]);
+
+  /* Nền ảnh vệ tinh: chỉ tải khi người dùng bật (tránh tốn băng thông). */
+  useEffect(() => {
+    const v = viewerRef.current;
+    if (!v || !nenVeTinh) return;
+    const b = bo0?.bounds;
+    const nen = wg.lop_nen.find((x) => x.mac_dinh) ?? wg.lop_nen[0];
+    if (!b || b.length !== 2 || !nen) return;
+    const p0 = b[0];
+    const p1 = b[1];
+    if (!p0 || !p1) return;
+    v.napNenVeTinh(nen.url, [
+      [p0[0], p0[1]],
+      [p1[0], p1[1]],
+    ]);
+  }, [nenVeTinh, bo0, wg]);
+
+  useEffect(() => {
+    viewerRef.current?.setNenVeTinh(nenVeTinh);
+  }, [nenVeTinh]);
 
   const tamMini = useMemo(() => {
     const rf = danhSach[0] as BoDiaHinhT;
@@ -781,6 +821,8 @@ function DiaHinhKhoi({ dh, cp, wg, site, ui }: DiaHinhKhoiProps) {
           doiStep={doiStep}
           water={water}
           doiWater={setWater}
+          nenVeTinh={nenVeTinh}
+          doiNenVeTinh={setNenVeTinh}
           dangLuoi={dangLuoi}
           tod={tod}
           doiTod={setTod}
@@ -841,6 +883,8 @@ interface KhungDhProps {
   doiStep: (n: number) => void;
   water: boolean;
   doiWater: (v: boolean) => void;
+  nenVeTinh: boolean;
+  doiNenVeTinh: (v: boolean) => void;
   dangLuoi: boolean;
   tod: string;
   doiTod: (k: string) => void;
@@ -882,6 +926,8 @@ const KhungDh = memo(function KhungDh({
   doiStep,
   water,
   doiWater,
+  nenVeTinh,
+  doiNenVeTinh,
   dangLuoi,
   tod,
   doiTod,
@@ -961,6 +1007,10 @@ const KhungDh = memo(function KhungDh({
       <label className="dh-ck">
         <input type="checkbox" checked={water} onChange={(e) => doiWater(e.currentTarget.checked)} />
         {n.hien_mat_nuoc}
+      </label>
+      <label className="dh-ck">
+        <input type="checkbox" checked={nenVeTinh} onChange={(e) => doiNenVeTinh(e.currentTarget.checked)} />
+        {n.nen_ve_tinh}
       </label>
 
       <div className="dh-res">
@@ -1099,6 +1149,12 @@ const KhungDh = memo(function KhungDh({
         </table>
       ) : (
         <p className="dh-ghi-chu">{n.chon_diem}</p>
+      )}
+      {pin && (
+        <Link className="btn sm dh-di-map" to={`/webgis?x=${pin.N.toFixed(2)}&y=${pin.E.toFixed(2)}`}>
+          <MapPin size={14} aria-hidden />
+          {n.mo_tren_ban_do}
+        </Link>
       )}
 
       <p className="dh-ghi-chu">

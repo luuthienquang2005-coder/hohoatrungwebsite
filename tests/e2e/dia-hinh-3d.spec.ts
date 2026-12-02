@@ -338,3 +338,63 @@ test.describe('Địa hình 3D — bản đồ nhỏ (bước 7.3)', () => {
     expect(loi).toEqual([]);
   });
 });
+
+test.describe('Địa hình 3D — nền ảnh vệ tinh và liên kết bản đồ (bước 7.4)', () => {
+  test('bật nền ảnh vệ tinh khi có mạng; mất mạng thì cảnh vẫn mở, không lỗi', async ({ page }) => {
+    const loi: string[] = [];
+    page.on('pageerror', (e) => loi.push(e.message));
+    await page.goto('/#/antoan');
+    const ck = page.getByLabel(/Nền ảnh vệ tinh/);
+    await expect(ck).toBeVisible({ timeout: 60_000 });
+    await ck.check();
+    await page.waitForTimeout(4000);
+    await expect(page.locator('canvas.dh-cv')).toBeVisible();
+    await ck.uncheck();
+    await expect(ck).not.toBeChecked();
+    expect(loi).toEqual([]);
+  });
+
+  test('chặn tile: bật nền không ném lỗi, cảnh vẫn dùng được', async ({ page }) => {
+    const loi: string[] = [];
+    page.on('pageerror', (e) => loi.push(e.message));
+    await page.route(/arcgisonline/, (r) => r.abort());
+    await page.goto('/#/antoan');
+    const ck = page.getByLabel(/Nền ảnh vệ tinh/);
+    await expect(ck).toBeVisible({ timeout: 60_000 });
+    await ck.check();
+    await page.waitForTimeout(3000);
+    await expect(page.locator('canvas.dh-cv')).toBeVisible();
+    expect(loi).toEqual([]);
+  });
+
+  test('ghim điểm rồi mở trên bản đồ: sang WebGIS đúng toạ độ và hiện nút về 3D', async ({ page }) => {
+    await page.goto('/#/antoan');
+    await expect(page.locator('canvas.dh-cv')).toBeVisible({ timeout: 60_000 });
+    /* Chờ lưới địa hình dựng xong (chỉ báo "đang nạp" mất) rồi mới bấm ghim. */
+    await expect(page.locator('.dh-cho')).toHaveCount(0, { timeout: 60_000 });
+    await page.waitForTimeout(1500);
+    const cv = page.locator('canvas.dh-cv');
+    const bb = await cv.boundingBox();
+    expect(bb).not.toBeNull();
+    /* ghim một điểm giữa cảnh */
+    await page.mouse.click(bb!.x + bb!.width * 0.5, bb!.y + bb!.height * 0.5);
+    const nut = page.getByRole('link', { name: /Mở vị trí này trên bản đồ/ });
+    await expect(nut).toBeVisible({ timeout: 15_000 });
+    await nut.click();
+    await expect(page).toHaveURL(/#\/webgis\?x=.*&y=/);
+    await expect(page.locator('.wg-map.leaflet-container')).toBeVisible({ timeout: 30_000 });
+  });
+
+  test('WebGIS: rê chuột hiện nút "Xem điểm này trong 3D" trỏ đúng cảnh Địa hình 3D', async ({ page }) => {
+    await page.goto('/#/webgis');
+    const map = page.locator('.wg-map.leaflet-container');
+    await expect(map).toBeVisible({ timeout: 30_000 });
+    const bb = await map.boundingBox();
+    await page.mouse.move(bb!.x + bb!.width * 0.5, bb!.y + bb!.height * 0.5);
+    const lien = page.getByRole('link', { name: /Xem điểm này trong 3D/ });
+    await expect(lien).toBeVisible({ timeout: 20_000 });
+    await expect(lien).toHaveAttribute('href', /#\/antoan\?x=.*&y=/);
+    await lien.click();
+    await expect(page.locator('canvas.dh-cv')).toBeVisible({ timeout: 60_000 });
+  });
+});

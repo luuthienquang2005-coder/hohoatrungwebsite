@@ -10,6 +10,8 @@
  * Không có chuỗi tiếng Việt viết cứng — mọi nhãn lấy từ `content/`.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router';
+import { Box } from 'lucide-react';
 import { useContentMany } from '../content/useContentMany.ts';
 import { dataUrl } from '../content/content-registry.ts';
 import { PageError, PageLoading } from '../components/page-states.tsx';
@@ -19,6 +21,7 @@ import type { TerrainGrid, TerrainMeta } from '../engine/types.ts';
 import type { WebgisT } from '@shared/webgis.ts';
 import type { DiaHinhT } from '@shared/dia-hinh.ts';
 import { vn } from '../engine/format.ts';
+import { inv } from '../engine/vn2000.ts';
 import { xuatGeoJson } from '../engine/gis-do.ts';
 import '../styles/webgis.css';
 
@@ -124,7 +127,18 @@ function WebGisKhoi({ wg, dh }: { wg: WebgisT; dh: DiaHinhT }) {
   const gridRef = useRef<TerrainGrid | null>(null);
 
   /* Chuỗi đọc toạ độ; rỗng = chưa rê chuột → hiện câu gợi ý một lần ở dòng nhãn. */
+  const [params] = useSearchParams();
+  /* `?x=&y=` (VN-2000, từ nút "Mở vị trí này trên bản đồ" ở cảnh 3D) → mở đúng chỗ. */
+  const tamTuParam = useMemo<[number, number] | null>(() => {
+    const x = Number(params.get('x'));
+    const y = Number(params.get('y'));
+    if (!Number.isFinite(x) || !Number.isFinite(y) || !x || !y) return null;
+    const p = inv(x, y);
+    return [p.lat, p.lon];
+  }, [params]);
   const [doc, setDoc] = useState('');
+  /** Toạ độ VN-2000 đang đọc (để mở sang cảnh 3D đúng điểm). */
+  const [diemDoc, setDiemDoc] = useState<{ E: number; N: number } | null>(null);
   const [congCu, setCongCu] = useState<LoaiCongCu | null>(null);
   const [kq, setKq] = useState<KetQuaDo | null>(null);
   const phepDoRef = useRef<Array<{ loai: LoaiCongCu; diem: Array<[number, number]> }>>([]);
@@ -166,7 +180,7 @@ function WebGisKhoi({ wg, dh }: { wg: WebgisT; dh: DiaHinhT }) {
     const el = hostEl;
     if (!el || !bo2023) return;
     const m = new WebGisMap(el, {
-      tam: tam2023,
+      tam: tamTuParam ?? tam2023,
       zoom: 15,
       lopNen,
       nenMacDinh: nen,
@@ -175,7 +189,10 @@ function WebGisKhoi({ wg, dh }: { wg: WebgisT; dh: DiaHinhT }) {
       matMang: wg.thong_bao_mat_mang,
       grid: gridRef.current,
       nhanKhongRo: wg.nhan.khong_ro,
-      onDoc: (s) => setDoc(s),
+      onDoc: (s, en) => {
+        setDoc(s);
+        setDiemDoc(en);
+      },
       onMatMang: (b) => setMatMang(b),
       onDo: (r) => setKq(r),
       onXongPhepDo: (loai, diem) => {
@@ -194,7 +211,7 @@ function WebGisKhoi({ wg, dh }: { wg: WebgisT; dh: DiaHinhT }) {
     };
     // Nhãn/lớp là bất biến trong phiên; đổi nền/lớp đi qua set* bên dưới.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hostEl, bo2023, lopNen, lopPhu, wg, tam2023]);
+  }, [hostEl, bo2023, lopNen, lopPhu, wg, tam2023, tamTuParam]);
 
   /* Nạp lưới DEM 2023 để đọc Z (nền tảng của bản gốc `decodeTerrain`). */
   useEffect(() => {
@@ -398,6 +415,18 @@ function WebGisKhoi({ wg, dh }: { wg: WebgisT; dh: DiaHinhT }) {
                     </div>
                   )}
                 </div>
+              )}
+
+              {diemDoc && (
+                <p className="wg-di3d">
+                  <Link
+                    className="btn sm"
+                    to={`/antoan?x=${diemDoc.N.toFixed(2)}&y=${diemDoc.E.toFixed(2)}`}
+                  >
+                    <Box size={14} aria-hidden />
+                    {wg.nhan.xem_trong_3d}
+                  </Link>
+                </p>
               )}
 
               <h3>{wg.nhan.nen_ban_do}</h3>

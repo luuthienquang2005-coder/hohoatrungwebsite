@@ -22,6 +22,8 @@
  *  - gỡ sạch listener/geometry/texture khi rời màn (bản gốc rò rỉ).
  */
 import * as THREE from 'three';
+import { taiNenVeTinh } from './nen-ve-tinh.ts';
+import { fwd } from '../engine/vn2000.ts';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import {
   buildTerrainMesh,
@@ -155,6 +157,8 @@ export class TerrainViewer {
   private tex: THREE.CanvasTexture | null = null;
   private texCv: HTMLCanvasElement | null = null;
   private wm: THREE.Mesh | null = null;
+  /** Mặt phẳng nền ảnh vệ tinh (ẩn khi mất mạng hoặc chưa nạp xong). */
+  private nen: THREE.Mesh | null = null;
   private mtex: THREE.CanvasTexture | null = null;
   private mcv: HTMLCanvasElement | null = null;
 
@@ -350,6 +354,26 @@ export class TerrainViewer {
   }
 
   /** Bay tới một điểm mặt bằng (mét cục bộ), giữ độ cao tương đối — cho minimap. */
+  /**
+   * Ghim một điểm theo toạ độ VN-2000 (từ `?x=&y=` của WebGIS) và bay tới.
+   * Trả thông tin điểm để trang cập nhật bảng "Điểm chọn" như khi bấm chuột.
+   */
+  ghimTheoToaDo(E: number, N: number): DiemDoc | null {
+    const g = this.bo?.grid;
+    const o = this.oTai(E, N);
+    if (!g || !o) return null;
+    const z = o.z;
+    const zz = z === z ? z : 40;
+    this.mk.userData.E = E;
+    this.mk.userData.N = N;
+    this.mk.userData.z = zz;
+    this.mk.position.copy(this.wpos(E, N, zz));
+    this.mk.visible = true;
+    this.bayToiMatBang(E - this.Ec, N - this.Nc);
+    this.xinVe();
+    return { E, N, z, src: g.SRC[o.i] ?? 255, clientX: 0, clientY: 0 };
+  }
+
   bayToiMatBang(x: number, y: number): void {
     const dx = this.cam.position.x - this.ct.target.x;
     const dy = this.cam.position.y - this.ct.target.y;
@@ -675,6 +699,54 @@ export class TerrainViewer {
     img.data.set(data);
     ctx.putImageData(img, 0, 0);
     this.tex.needsUpdate = true;
+    this.xinVe();
+  }
+
+  /**
+   * Nền ảnh vệ tinh: ghép tile Esri cho khung địa lý của bộ, đặt mặt phẳng ở cao độ
+   * thấp hơn `zmin` để không cắt qua địa hình. Lỗi mạng → im lặng, không có nền.
+   */
+  napNenVeTinh(url: string, bounds: [[number, number], [number, number]]): void {
+    void taiNenVeTinh(url, bounds).then((kq) => {
+      if (this.huy || !kq) return;
+      this.boNen(kq);
+    });
+  }
+
+  private boNen(kq: { canvas: HTMLCanvasElement; bounds: [[number, number], [number, number]] }): void {
+    if (this.nen) {
+      this.sc.remove(this.nen);
+      this.nen.geometry.dispose();
+      const m = this.nen.material as THREE.MeshBasicMaterial;
+      m.map?.dispose();
+      m.dispose();
+      this.nen = null;
+    }
+    const g = this.bo?.grid;
+    if (!g || !this.bo) return;
+    /* Bốn góc khung ảnh (WGS84) → VN-2000 → mét cục bộ, để đặt mặt phẳng đúng vị trí. */
+    const [namTay, bacDong] = kq.bounds;
+    const p = (lat: number, lon: number): [number, number] => {
+      const en = fwd(lat, lon);
+      return [en.E - this.Ec, en.N - this.Nc];
+    };
+    const a = p(namTay[0], namTay[1]);
+    const b = p(bacDong[0], bacDong[1]);
+    const rong = Math.abs(b[0] - a[0]);
+    const cao = Math.abs(b[1] - a[1]);
+    if (!(rong > 0 && cao > 0)) return;
+    const tex = new THREE.CanvasTexture(kq.canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const mat = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false });
+    this.nen = new THREE.Mesh(new THREE.PlaneGeometry(rong, cao), mat);
+    this.nen.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, this.bo.zmin - 12);
+    this.sc.add(this.nen);
+    this.xinVe();
+  }
+
+  /** Bật/tắt nền ảnh vệ tinh. */
+  setNenVeTinh(bat: boolean): void {
+    if (this.nen) this.nen.visible = bat;
     this.xinVe();
   }
 

@@ -353,6 +353,15 @@ Các phép vi sai tất định cho `lin`/`interp`/`xHit`/`simulateFlood`/thốn
 - **Sửa 3 lỗi thật:** (1) minimap gọi `inv` sai chiều khi nhấp bản đồ (phải là `fwd` lat/lon → VN-2000 rồi mới trừ gốc); (2) test 6.6 dùng `filter({ visible: true })` — không phải cú pháp Playwright nên treo; (3) nút đóng thẻ điểm nóng nằm trong chính thẻ và tự gỡ thẻ khi bấm → Playwright chờ "ổn định" vô hạn, đã đổi sang `dispatchEvent('click')`.
 - Hai bộ e2e 3D **34/34 xanh**; `npm test` 237 ca; `npm run verify` + `npm run build` xanh.
 
+### Bước 7.4 — nền ảnh vệ tinh trong 3D + liên kết chéo (2026-12-02)
+- `src/viewers/nen-ve-tinh.ts`: tải tile Esri World Imagery (`{z}/{y}/{x}`), tự chọn mức zoom sao cho ≤ 6×6 tile, ghép thành một ảnh; lỗi mạng trả `null` (không ném lỗi).
+- `TerrainViewer`: `napNenVeTinh()` đặt mặt phẳng nền ở `zmin − 12` (không cắt qua địa hình), đổi khung WGS84 → VN-2000 bằng `fwd` rồi về mét cục bộ; `setNenVeTinh()` bật/tắt. Thêm `ghimTheoToaDo(E, N)` để ghim điểm từ URL và bay tới.
+- Trang Địa hình 3D: ô "Nền ảnh vệ tinh (cần mạng)" (mặc định tắt, chỉ tải khi bật); đọc `?x=&y=` (từ WebGIS) → ghim điểm + bay tới, điền bảng "Điểm chọn"; nút **"Mở vị trí này trên bản đồ"** khi đã ghim.
+- Trang WebGIS: đọc `?x=&y=` để mở đúng chỗ; khi rê chuột hiện nút **"Xem điểm này trong 3D"** trỏ `#/antoan?x=&y=`; callback `onDoc` giờ trả thêm toạ độ VN-2000.
+- Nhãn mới vào `content/dia-hinh.json` (`mo_tren_ban_do`, `nen_ve_tinh`) và `content/webgis.json` (`xem_trong_3d`).
+- Ảnh soát: **có mạng** thấy nền vệ tinh quanh mô hình; **chặn toàn bộ arcgisonline/OSM** thì nền tự ẩn, cảnh + minimap vẫn chạy, **0 pageerror**.
+- E2E mới 4 ca (bật/tắt nền; chặn tile; ghim → WebGIS giữ `?x=&y=`; WebGIS rê chuột → liên kết về `#/antoan?x=&y=`); `npm run verify` xanh.
+
 ### Chưa làm (sang giai đoạn 9)
 - Xem 360° từng hạng mục, ghi hình WebM: thuộc giai đoạn 9 (Trình chiếu, 360°, xuất ảnh/video).
 

@@ -488,6 +488,8 @@
     "hien_thi": "Hiển thị",
     "chon_diem": "Nhấp lên địa hình để đọc cao độ.",
     "khong_chon_duoc": "Không chọn được điểm địa hình.",
+    "mo_tren_ban_do": "Mở vị trí này trên bản đồ",
+    "nen_ve_tinh": "Nền ảnh vệ tinh (cần mạng)",
     "tip": {
       "x": "X = {v}",
       "y": "Y = {v}",

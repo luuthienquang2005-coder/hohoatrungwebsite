@@ -715,6 +715,8 @@ writeJson('content/dia-hinh.json', {
     hien_thi: 'Hiển thị',
     chon_diem: 'Nhấp lên địa hình để đọc cao độ.',
     khong_chon_duoc: 'Không chọn được điểm địa hình.',
+    mo_tren_ban_do: 'Mở vị trí này trên bản đồ',
+    nen_ve_tinh: 'Nền ảnh vệ tinh (cần mạng)',
     tip: { x: 'X = {v}', y: 'Y = {v}', z: 'Z = {v} m' },
     nguon_o: {
       uav: 'UAV trên cạn',
@@ -979,6 +981,7 @@ writeJson('content/webgis.json', {
     lop_phu: 'Lớp phủ địa hình',
     do_duc: 'độ đục',
     ban_do_nho: 'Bản đồ nhỏ',
+    xem_trong_3d: 'Xem điểm này trong 3D',
     ban_do_nho_mo_ta: 'Bản đồ nhỏ — vị trí và hướng nhìn camera',
     huong_dan: {
       do_dai: 'Đo chiều dài: bấm các điểm, bấm đúp để kết thúc.',
