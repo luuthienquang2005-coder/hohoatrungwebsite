@@ -17,7 +17,7 @@
 | 7 | WebGIS + 3D kèm bản đồ | 🔄 Đang làm | 2026-12-01 | — |
 | 8 | Dữ liệu, Sổ mâu thuẫn, Hạ du, thước mực nước | ⏳ Chưa bắt đầu | — | Chờ D7, D8, D11. |
 | 9 | Trình chiếu, 360°, xuất ảnh/video | ✅ Xong | 2026-12-02 | Khung trình chiếu (phím, nạp trước, tự chuyển cảnh), kịch bản 9 cảnh + biểu thức `{{…}}`, xem 360° quanh hộp bao (tốc độ, phương vị/độ cao, dừng khi chạm), chụp 4K từng cảnh + ghi WebM, chế độ máy chiếu. E2E 11 ca trình chiếu + 2 ca 360°; 152/152 tương phản. |
-| 10 | Backend + trang quản trị | 🔄 Đang làm | 2026-12-02 | 10.1 backend xác thực + 10.2 API nội dung đã xong; còn 10.3–10.6. Vẫn chờ B1 (nơi triển khai). |
+| 10 | Backend + trang quản trị | ✅ Xong (chờ B1 để cấu hình triển khai) | 2026-12-02 | Fastify + SQLite (argon2id, phiên, CSRF, khoá đăng nhập, helmet+CSP), API nháp/xuất bản/lịch sử/khôi phục/nhật ký, `#/quan-tri` (form sinh từ zod cho 14 tài liệu, bảng số CSV, quản lý tệp, sao lưu zip, đổi mật khẩu), `docs/HUONG_DAN_QUAN_TRI.md`; 121 e2e + 295 unit; `npm audit` 0 lỗ hổng. Chưa có ảnh chụp trong tài liệu. |
 | 11 | Offline 1 file, hiệu năng, bàn giao | ⏳ Chưa bắt đầu | — | Chờ câu hỏi máy trình chiếu. |
 
 Chú thích: ✅ xong · 🔄 đang làm · ⏸ tạm dừng chờ quyết định · ⏳ chưa bắt đầu · ❌ lỗi/tắc
@@ -463,7 +463,12 @@ Các phép vi sai tất định cho `lin`/`interp`/`xHit`/`simulateFlood`/thốn
 - `tests/unit/files.test.ts` **11 ca** với kích thước thật (2026 → 2 275 056 byte; BIM → 4 160 970 byte). `tests/e2e/quan-tri.spec.ts` **6/6 xanh**, thêm ca ảnh `.txt` bị từ chối và `z` 3 byte bị từ chối kèm số byte cần.
 - Kết quả: **121/121 e2e**, **295/295 unit**, lint + typecheck + build sạch.
 
-### Chưa làm (sang bước 10.6)
+### Bước 10.6 — tài liệu hướng dẫn quản trị + kiểm bảo mật phụ thuộc (2026-12-02)
+- `docs/HUONG_DAN_QUAN_TRI.md` (mới, tiếng Việt, 13 mục): nguyên tắc không bịa số; đăng nhập/khoá tạm/phiên 8 giờ; phân biệt **Lưu bản nháp** và **Xuất bản**; form sửa 14 tài liệu với quy ước số/mảng `|`/thẻ `<sub>`; bảng số + CSV + **ý nghĩa từng cảnh báo** + "ô trống = ngày thiếu"; Sổ mâu thuẫn; lịch sử/so sánh/tải/khôi phục; nhật ký; thay tệp địa hình/BIM/ảnh (kèm kích thước byte cần); sao lưu/khôi phục zip; đổi mật khẩu; kịch bản trình chiếu với `{{khoá}}`; danh sách kiểm ngày trình chiếu; FAQ. Nhãn nút trong tài liệu lấy đúng theo `src/admin/quan-tri-nhan.ts`.
+- **Chưa có ảnh chụp minh hoạ trong tài liệu** — môi trường chạy tự động này không mở được trình duyệt có giao diện để chụp màn quản trị. Tài liệu ghi rõ mô tả bằng lời; cần bổ sung ảnh khi chủ dự án chạy `npm start` trên máy thật.
+- `npm audit` và `npm audit --audit-level=high`: **0 lỗ hổng**.
+
+### Chưa làm (sang giai đoạn 11)
 
 ---
 
