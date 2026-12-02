@@ -17,7 +17,7 @@
 | 7 | WebGIS + 3D kèm bản đồ | 🔄 Đang làm | 2026-12-01 | — |
 | 8 | Dữ liệu, Sổ mâu thuẫn, Hạ du, thước mực nước | ⏳ Chưa bắt đầu | — | Chờ D7, D8, D11. |
 | 9 | Trình chiếu, 360°, xuất ảnh/video | ✅ Xong | 2026-12-02 | Khung trình chiếu (phím, nạp trước, tự chuyển cảnh), kịch bản 9 cảnh + biểu thức `{{…}}`, xem 360° quanh hộp bao (tốc độ, phương vị/độ cao, dừng khi chạm), chụp 4K từng cảnh + ghi WebM, chế độ máy chiếu. E2E 11 ca trình chiếu + 2 ca 360°; 152/152 tương phản. |
-| 10 | Backend + trang quản trị | ⏳ Chưa bắt đầu | — | Chờ câu hỏi triển khai. |
+| 10 | Backend + trang quản trị | 🔄 Đang làm | 2026-12-02 | 10.1 backend xác thực + 10.2 API nội dung đã xong; còn 10.3–10.6. Vẫn chờ B1 (nơi triển khai). |
 | 11 | Offline 1 file, hiệu năng, bàn giao | ⏳ Chưa bắt đầu | — | Chờ câu hỏi máy trình chiếu. |
 
 Chú thích: ✅ xong · 🔄 đang làm · ⏸ tạm dừng chờ quyết định · ⏳ chưa bắt đầu · ❌ lỗi/tắc
@@ -416,6 +416,20 @@ Các phép vi sai tất định cho `lin`/`interp`/`xHit`/`simulateFlood`/thốn
 - **Lỗi thật đã sửa:** ca e2e ghi WebM đầu tiên treo — `canvas.captureStream()` trên canvas 3D của site không phát khung nào vì các viewer chỉ vẽ khi có thay đổi (`xinVe()`). Cách sửa: dựng canvas đệm 1280×720, vẽ lại 30 khung/giây từ canvas đang hiện rồi `CanvasCaptureMediaStreamTrack.requestFrame()`; `MediaRecorder` gom dữ liệu mỗi 1 s; dừng khi bấm nút hoặc rời chế độ trình chiếu (huỷ `requestAnimationFrame` + `stop()`).
 - Nhãn mới `chup_4k_canh`, `ghi_hinh`, `dung_ghi`, `dang_ghi`, `khong_co_canh_vc`, `loi_ghi_hinh` trong `shared/ui.ts`, seed, `content/ui.json`.
 - `tests/e2e/trinh-chieu.spec.ts` **9/9 xanh**, thêm 2 ca: PNG tải về có chữ ký PNG và **chiều rộng IHDR = 3840**; WebM có chữ ký `1A 45 DF A3`, > 200 byte, tên tệp `.webm`. `npm run verify` xanh (252 unit + 129 golden).
+
+### Bước 10.1 — backend xác thực (2026-12-02)
+- Cài `fastify`, `@fastify/cookie|helmet|rate-limit|multipart|static`, `better-sqlite3` (+ `@types/better-sqlite3`), `@node-rs/argon2`.
+- `server/db.ts`: bảng `admin / session / version / draft / audit`, WAL, khoá ngoại.
+- `server/auth.ts`: argon2id; phiên 256 bit hết hạn **8 giờ** và **xoá phiên cũ khi đăng nhập lại** (đổi ID mỗi lần); token CSRF kép 48 hex; **giới hạn đăng nhập theo IP** — quá 5 lần/phút thì chặn `30 s × 2ⁿ` (tối đa 15 phút), IP khác không bị ảnh hưởng; mật khẩu ≥ 12 ký tự.
+- `server/api.ts`: Fastify + cookie (HttpOnly, SameSite=Strict, Secure khi `HT_HTTPS=1`), helmet + CSP (cho phép tile Esri/OSM, cấm object/frame), rate-limit toàn cục, phục vụ `dist/`.
+- `npm start` → `server/main.ts`; `npm run admin:create` → `server/admin-create.ts` (gõ ẩn mật khẩu; **không có mật khẩu mặc định**, không ghi bí mật vào repo).
+- `tests/unit/server-auth.test.ts` **8/8 xanh**, gồm: argon2id khác bản rõ; mật khẩu ngắn bị từ chối; phiên đổi ID + hết hạn; **đăng nhập sai 401, đúng 200, thiếu CSRF 403, sai CSRF 403, đúng CSRF 200, nội dung sai schema 422**; sai 6 lần → **429**; route quản trị chưa đăng nhập 401; cookie `HttpOnly` + `SameSite=Strict`.
+- Đã thêm `server` vào `tsconfig.app.json`, tắt `no-console` cho `server/**` (tiến trình máy chủ cần in địa chỉ), và `.gitignore` thêm `tests/unit/tmp-*/`.
+
+### Bước 10.2 — API nội dung (2026-12-02)
+- `server/content-store.ts`: nhập `content/` lần đầu thành **phiên bản 1 "Dữ liệu gốc từ HoaTrung-Twin_DiaHinh_mucnuoc.html"**; bản nháp riêng; `xuatBan()` ghi tệp kiểu **tmp + rename** (không để tệp nửa vời) và thêm một phiên bản; so sánh đệ quy ra danh sách đường dẫn khác nhau; khôi phục bản cũ; nhật ký thao tác; zip sao lưu tự dựng (không thêm thư viện).
+- API: `GET/PUT /api/draft`, `POST /api/publish` (lấy nội dung từ payload, qua zod **cả 14 tài liệu** ở server), `GET /api/versions`, `GET /api/versions/:id`, `GET /api/versions/:a/:b`, `POST /api/restore/:id`, `GET /api/audit`, `GET /api/backup`, `GET /api/content/:k` (công khai).
+- `tests/unit/content-store.test.ts` **6 ca** + `tests/unit/server-content-api.test.ts` **2 ca**: lưu nháp không đụng `content/`; xuất bản ghi đúng tệp + xuống dòng cuối; `/api/content/ui` trả bản mới; lịch sử 2 → 3 bản qua khôi phục; so sánh ra `ui.chung.trinh_chieu`; nhật ký có đủ `luu-nhap/xuat-ban/khoi-phuc`; khôi phục thiếu CSRF 403, bản không có 404; xuất bản sai schema 422 và **tệp giữ nguyên**. `npm test` **268/268**; `npm run verify` và `npm run lint` xanh.
 
 ### Bước 9.5 — chế độ máy chiếu (2026-12-02)
 - Nút **máy chiếu** trên top bar (icon `Projector`, `aria-pressed`) dùng chung store `theme.projector` với phím `M` trong khung trình chiếu và nút trên thanh trình chiếu → bật/tắt được ở mọi màn.

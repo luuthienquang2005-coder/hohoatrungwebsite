@@ -27,3 +27,6 @@ Thumbs.db
 .vscode/*.local.json
 
 # LƯU Ý: reference/ được commit (không bỏ qua) — đó là nguồn đối chiếu đã khoá.
+
+# thư mục tạm do test backend tạo
+tests/unit/tmp-*/

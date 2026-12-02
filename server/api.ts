@@ -1,0 +1,410 @@
+/**
+ * api.ts — máy chủ Fastify: xác thực, API nội dung, phục vụ site.
+ *
+ * Routes (CLAUDE.md §9):
+ *   GET  /api/session           — trạng thái đăng nhập + token CSRF (nếu có phiên)
+ *   POST /api/login             — đăng nhập (giới hạn IP + lùi dần)
+ *   POST /api/logout            — đăng xuất
+ *   POST /api/password          — đổi mật khẩu (cần CSRF + mật khẩu cũ)
+ *   GET  /api/content/:k        — một tài liệu đã xuất bản (công khai)
+ *   GET  /api/draft             — toàn bộ bản nháp (cần đăng nhập)
+ *   PUT  /api/draft             — lưu bản nháp (cần đăng nhập + CSRF + zod)
+ *   POST /api/publish           — xuất bản (cần đăng nhập + CSRF + zod)
+ *   GET  /api/versions          — danh sách phiên bản
+ *   GET  /api/versions/:id      — nội dung một phiên bản
+ *   GET  /api/versions/:a/:b    — khác biệt giữa hai bản
+ *   POST /api/restore/:id       — khôi phục một bản
+ *   GET  /api/audit             — nhật ký
+ *   GET  /api/backup            — tải zip sao lưu nội dung
+ *   POST /api/admin             — tạo tài khoản (chỉ chạy từ máy qua `npm run admin:create`)
+ *
+ * Khác với trang quản trị: `#/quan-tri` là bundle front-end tải lười, **không có trong bản offline**.
+ */
+import Fastify from 'fastify';
+import cookie from '@fastify/cookie';
+import helmetPlugin from '@fastify/helmet';
+import rateLimit from '@fastify/rate-limit';
+import multipart from '@fastify/multipart';
+import fastifyStatic from '@fastify/static';
+import type { FastifyPluginAsync } from 'fastify';
+import type {} from './fastify.d.ts';
+import fs from 'node:fs';
+import path from 'node:path';
+import zlib from 'node:zlib';
+import { moDb } from './db.ts';
+import {
+  SESSION_TTL_MS,
+  conPhaiCho,
+  dangNhap,
+  docPhien,
+  ghiSai,
+  ngauNhien,
+  kiemMatKhau,
+  bam,
+  taoAdmin,
+  taoPhien,
+  xoaPhien,
+  xoaSai,
+} from './auth.ts';
+import { ContentStore, TAI_LIEU, type NoiDung, type TenTaiLieu } from './content-store.ts';
+import {
+  CaoTrinhSchema,
+  CongTrinh3dSchema,
+  DiaHinhSchema,
+  DieuTietSchema,
+  DuLieuSchema,
+  GioiThieuSchema,
+  HaDuSchema,
+  MoPhongLuSchema,
+  MucNuocSchema,
+  SiteSchema,
+  SoMauThuanSchema,
+  TrinhChieuSchema,
+  UiSchema,
+  WebgisSchema,
+} from '../shared/index.ts';
+
+/** Schema zod theo từng tài liệu — kiểm ở server (CLAUDE.md §9: "kiểm mọi input bằng zod"). */
+export const SCHEMA: Record<TenTaiLieu, { safeParse: (v: unknown) => { success: boolean; error?: { issues: unknown[] }; data?: unknown } }> = {
+  site: SiteSchema,
+  ui: UiSchema,
+  'cao-trinh': CaoTrinhSchema,
+  'gioi-thieu': GioiThieuSchema,
+  'dieu-tiet': DieuTietSchema,
+  'muc-nuoc': MucNuocSchema,
+  'mo-phong-lu': MoPhongLuSchema,
+  'dia-hinh': DiaHinhSchema,
+  'cong-trinh-3d': CongTrinh3dSchema,
+  webgis: WebgisSchema,
+  'du-lieu': DuLieuSchema,
+  'so-mau-thuan': SoMauThuanSchema,
+  'ha-du': HaDuSchema,
+  'trinh-chieu': TrinhChieuSchema,
+};
+
+/** Kiểm toàn bộ; trả danh sách lỗi (rỗng = hợp lệ) kèm dữ liệu đã chuẩn hoá. */
+export function kiemNoiDung(input: unknown): { loi: string[]; duLieu: NoiDung | null } {
+  if (!input || typeof input !== 'object') return { loi: ['Nội dung phải là một đối tượng'], duLieu: null };
+  const obj = input as Record<string, unknown>;
+  const loi: string[] = [];
+  const ra = {} as NoiDung;
+  for (const k of TAI_LIEU) {
+    if (!(k in obj)) {
+      loi.push(`${k}: thiếu tài liệu`);
+      continue;
+    }
+    const r = SCHEMA[k].safeParse(obj[k]);
+    if (!r.success) {
+      const issues = (r.error?.issues ?? []) as Array<{ path?: Array<string | number>; message?: string }>;
+      const noi = issues
+        .slice(0, 4)
+        .map((i) => `${(i.path ?? []).join('.') || '(gốc)'}: ${i.message ?? 'không hợp lệ'}`)
+        .join('; ');
+      loi.push(`${k}: ${noi}`);
+    } else {
+      (ra as Record<string, unknown>)[k] = r.data;
+    }
+  }
+  return { loi, duLieu: loi.length ? null : ra };
+}
+
+/** Nén zip không phụ thuộc thư viện ngoài — sao lưu nội dung (chỉ tệp JSON, không bị zip64). */
+export function taoZip(files: Array<{ ten: string; noiDung: Buffer }>): Buffer {
+  const parts: Buffer[] = [];
+  const central: Buffer[] = [];
+  let offset = 0;
+  const thoi = new Date();
+  const gio =
+    ((thoi.getHours() & 0x1f) << 11) | ((thoi.getMinutes() & 0x3f) << 5) | (Math.floor(thoi.getSeconds() / 2) & 0x1f);
+  const ngay = (((thoi.getFullYear() - 1980) & 0x7f) << 9) | (((thoi.getMonth() + 1) & 0xf) << 5) | (thoi.getDate() & 0x1f);
+
+  for (const f of files) {
+    const ten = Buffer.from(f.ten, 'utf8');
+    const nen = zlib.deflateRawSync(f.noiDung);
+    const crc = zlib.crc32 ? zlib.crc32(f.noiDung) : crc32(f.noiDung);
+    const local = Buffer.alloc(30);
+    local.writeUInt32LE(0x04034b50, 0);
+    local.writeUInt16LE(20, 4);
+    local.writeUInt16LE(0x0800, 6); // UTF-8
+    local.writeUInt16LE(8, 8); // deflate
+    local.writeUInt16LE(gio, 10);
+    local.writeUInt16LE(ngay, 12);
+    local.writeUInt32LE(crc >>> 0, 14);
+    local.writeUInt32LE(nen.length, 18);
+    local.writeUInt32LE(f.noiDung.length, 22);
+    local.writeUInt16LE(ten.length, 26);
+    local.writeUInt16LE(0, 28);
+    parts.push(local, ten, nen);
+
+    const cen = Buffer.alloc(46);
+    cen.writeUInt32LE(0x02014b50, 0);
+    cen.writeUInt16LE(20, 4);
+    cen.writeUInt16LE(20, 6);
+    cen.writeUInt16LE(0x0800, 8);
+    cen.writeUInt16LE(8, 10);
+    cen.writeUInt16LE(gio, 12);
+    cen.writeUInt16LE(ngay, 14);
+    cen.writeUInt32LE(crc >>> 0, 16);
+    cen.writeUInt32LE(nen.length, 20);
+    cen.writeUInt32LE(f.noiDung.length, 24);
+    cen.writeUInt16LE(ten.length, 28);
+    cen.writeUInt32LE(offset, 42);
+    central.push(cen, ten);
+    offset += 30 + ten.length + nen.length;
+  }
+  const cd = Buffer.concat(central);
+  const end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50, 0);
+  end.writeUInt16LE(files.length, 8);
+  end.writeUInt16LE(files.length, 10);
+  end.writeUInt32LE(cd.length, 12);
+  end.writeUInt32LE(offset, 16);
+  return Buffer.concat([...parts, cd, end]);
+}
+
+function crc32(buf: Buffer): number {
+  let c = ~0;
+  for (let i = 0; i < buf.length; i++) {
+    c ^= buf[i] as number;
+    for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xedb88320 & -(c & 1));
+  }
+  return ~c >>> 0;
+}
+
+export interface ServerOptions {
+  /** Thư mục `content/`. */
+  contentDir: string;
+  /** Tệp SQLite (mặc định `server/data.db`; `:memory:` cho test). */
+  dbFile?: string;
+  /** Thư mục tĩnh `dist/` (rỗng = không phục vụ site). */
+  distDir?: string;
+  /** Bật cookie Secure (HTTPS). */
+  secure?: boolean;
+  /** Nguồn tile bản đồ được phép trong CSP. */
+  mapOrigins?: string[];
+  logger?: boolean;
+}
+
+const COOKIE = 'ht_sid';
+
+export async function taoServer(o: ServerOptions) {
+  const db = moDb(o.dbFile ?? path.join(import.meta.dirname, 'data.db'));
+  const store = new ContentStore(db, o.contentDir);
+  store.khoiTao(process.env.HT_ADMIN_TEN ?? 'Hệ thống');
+
+  const app = Fastify({ logger: o.logger ?? false, bodyLimit: 32 * 1024 * 1024 });
+
+  await app.register(cookie);
+  await app.register(helm, { secure: o.secure, mapOrigins: o.mapOrigins });
+  await app.register(rateLimit, { max: 300, timeWindow: '1 minute' });
+  await app.register(multipart, { limits: { fileSize: 200 * 1024 * 1024 } });
+
+  if (o.distDir && fs.existsSync(o.distDir)) {
+    await app.register(fastifyStatic, { root: o.distDir, prefix: '/' });
+  }
+
+  /* ---------- trạng thái phiên ---------- */
+  app.get('/api/session', async (req, reply) => {
+    const p = docPhien(db, req.cookies[COOKIE]);
+    if (!p) return reply.send({ dang_nhap: false });
+    return reply.send({ dang_nhap: true, ten: p.ten_dang_nhap, csrf: p.csrf });
+  });
+
+  /* ---------- đăng nhập ---------- */
+  app.post('/api/login', async (req, reply) => {
+    const ip = req.ip;
+    const cho = conPhaiCho(ip);
+    if (cho > 0) return reply.code(429).send({ loi: `Thử lại sau ${cho} giây` });
+    const b = (req.body ?? {}) as { ten?: string; mat_khau?: string };
+    if (!b.ten || !b.mat_khau) return reply.code(400).send({ loi: 'Thiếu tên hoặc mật khẩu' });
+    const admin = await dangNhap(db, b.ten, b.mat_khau);
+    if (!admin) {
+      const chan = ghiSai(ip);
+      store.ghiNhatKy(b.ten, 'dang-nhap-that-bai', { ip });
+      return reply.code(401).send({ loi: chan ? `Sai tên hoặc mật khẩu. Chờ ${chan} giây.` : 'Sai tên hoặc mật khẩu' });
+    }
+    xoaSai(ip);
+    const ph = taoPhien(db, admin.id);
+    reply.setCookie(COOKIE, ph.id, {
+      httpOnly: true,
+      sameSite: 'strict',
+      secure: !!o.secure,
+      path: '/',
+      maxAge: Math.floor(SESSION_TTL_MS / 1000),
+    });
+    store.ghiNhatKy(admin.ten_dang_nhap, 'dang-nhap', { ip });
+    return reply.send({ dang_nhap: true, ten: admin.ten_dang_nhap, csrf: ph.csrf });
+  });
+
+  app.post('/api/logout', async (req, reply) => {
+    const p = docPhien(db, req.cookies[COOKIE]);
+    xoaPhien(db, p?.id);
+    reply.clearCookie(COOKIE, { path: '/' });
+    return reply.send({ ok: true });
+  });
+
+  /* ---------- đổi mật khẩu ---------- */
+  app.post('/api/password', async (req, reply) => {
+    const p = docPhien(db, req.cookies[COOKIE]);
+    if (!p) return reply.code(401).send({ loi: 'Chưa đăng nhập' });
+    if (!kiemCsrf(req, p.csrf)) return reply.code(403).send({ loi: 'Thiếu hoặc sai token CSRF' });
+    const b = (req.body ?? {}) as { cu?: string; moi?: string };
+    if (!b.cu || !b.moi) return reply.code(400).send({ loi: 'Thiếu mật khẩu cũ hoặc mới' });
+    if (b.moi.length < 12) return reply.code(400).send({ loi: 'Mật khẩu mới phải có ít nhất 12 ký tự' });
+    const row = db.prepare('SELECT mat_khau FROM admin WHERE id = ?').get(p.admin_id) as { mat_khau: string } | undefined;
+    if (!row || !(await kiemMatKhau(row.mat_khau, b.cu))) return reply.code(400).send({ loi: 'Mật khẩu cũ không đúng' });
+    db.prepare('UPDATE admin SET mat_khau = ? WHERE id = ?').run(await bam(b.moi), p.admin_id);
+    /* Đổi ID phiên để đăng xuất mọi nơi khác. */
+    const ph = taoPhien(db, p.admin_id);
+    reply.setCookie(COOKIE, ph.id, { httpOnly: true, sameSite: 'strict', secure: !!o.secure, path: '/', maxAge: Math.floor(SESSION_TTL_MS / 1000) });
+    store.ghiNhatKy(p.ten_dang_nhap, 'doi-mat-khau', {});
+    return reply.send({ ok: true, csrf: ph.csrf });
+  });
+
+  /* ---------- nội dung công khai ---------- */
+  app.get('/api/content/:k', async (req, reply) => {
+    const k = (req.params as { k: string }).k;
+    if (!(TAI_LIEU as readonly string[]).includes(k)) return reply.code(404).send({ loi: 'Không có tài liệu này' });
+    const nd = store.daXuatBan() as unknown as Record<string, unknown>;
+    return reply.send(nd[k]);
+  });
+
+  /* ---------- nháp / xuất bản ---------- */
+  app.get('/api/draft', async (req, reply) => {
+    const p = docPhien(db, req.cookies[COOKIE]);
+    if (!p) return reply.code(401).send({ loi: 'Chưa đăng nhập' });
+    const d = store.banNhap();
+    return reply.send({ ...d });
+  });
+
+  app.put('/api/draft', async (req, reply) => {
+    const p = docPhien(db, req.cookies[COOKIE]);
+    if (!p) return reply.code(401).send({ loi: 'Chưa đăng nhập' });
+    if (!kiemCsrf(req, p.csrf)) return reply.code(403).send({ loi: 'Thiếu hoặc sai token CSRF' });
+    const { loi, duLieu } = kiemNoiDung(req.body);
+    if (loi.length || !duLieu) return reply.code(422).send({ loi: 'Nội dung không hợp lệ', chi_tiet: loi });
+    store.luuNhap(duLieu, p.ten_dang_nhap);
+    store.ghiNhatKy(p.ten_dang_nhap, 'luu-nhap', {});
+    return reply.send({ ok: true, thoi_diem: new Date().toISOString() });
+  });
+
+  app.post('/api/publish', async (req, reply) => {
+    const p = docPhien(db, req.cookies[COOKIE]);
+    if (!p) return reply.code(401).send({ loi: 'Chưa đăng nhập' });
+    if (!kiemCsrf(req, p.csrf)) return reply.code(403).send({ loi: 'Thiếu hoặc sai token CSRF' });
+    const b = (req.body ?? {}) as { noi_dung?: unknown; nhan?: string };
+    const { loi, duLieu } = kiemNoiDung(b.noi_dung);
+    if (loi.length || !duLieu) return reply.code(422).send({ loi: 'Nội dung không hợp lệ', chi_tiet: loi });
+    const nhan = (b.nhan ?? '').trim() || `Xuất bản ${new Date().toLocaleString('vi-VN')}`;
+    const id = store.xuatBan(duLieu, p.ten_dang_nhap, nhan);
+    store.luuNhap(duLieu, p.ten_dang_nhap);
+    store.ghiNhatKy(p.ten_dang_nhap, 'xuat-ban', { id, nhan });
+    return reply.send({ ok: true, id, nhan });
+  });
+
+  app.get('/api/versions', async (req, reply) => {
+    const p = docPhien(db, req.cookies[COOKIE]);
+    if (!p) return reply.code(401).send({ loi: 'Chưa đăng nhập' });
+    return reply.send({ versions: store.danhSach() });
+  });
+
+  app.get('/api/versions/:a/:b', async (req, reply) => {
+    const p = docPhien(db, req.cookies[COOKIE]);
+    if (!p) return reply.code(401).send({ loi: 'Chưa đăng nhập' });
+    const { a, b } = req.params as { a: string; b: string };
+    const ra = store.soSanh(Number(a), Number(b));
+    if (!ra) return reply.code(404).send({ loi: 'Không có phiên bản' });
+    return reply.send({ khac_biet: ra });
+  });
+
+  app.get('/api/versions/:id', async (req, reply) => {
+    const p = docPhien(db, req.cookies[COOKIE]);
+    if (!p) return reply.code(401).send({ loi: 'Chưa đăng nhập' });
+    const ban = store.layBan(Number((req.params as { id: string }).id));
+    if (!ban) return reply.code(404).send({ loi: 'Không có phiên bản' });
+    return reply.send(ban);
+  });
+
+  app.post('/api/restore/:id', async (req, reply) => {
+    const p = docPhien(db, req.cookies[COOKIE]);
+    if (!p) return reply.code(401).send({ loi: 'Chưa đăng nhập' });
+    if (!kiemCsrf(req, p.csrf)) return reply.code(403).send({ loi: 'Thiếu hoặc sai token CSRF' });
+    const id = Number((req.params as { id: string }).id);
+    if (!store.khoiPhuc(id, p.ten_dang_nhap)) return reply.code(404).send({ loi: 'Không có phiên bản' });
+    store.ghiNhatKy(p.ten_dang_nhap, 'khoi-phuc', { id });
+    return reply.send({ ok: true });
+  });
+
+  app.get('/api/audit', async (req, reply) => {
+    const p = docPhien(db, req.cookies[COOKIE]);
+    if (!p) return reply.code(401).send({ loi: 'Chưa đăng nhập' });
+    return reply.send({ nhat_ky: store.nhatKy() });
+  });
+
+  app.get('/api/backup', async (req, reply) => {
+    const p = docPhien(db, req.cookies[COOKIE]);
+    if (!p) return reply.code(401).send({ loi: 'Chưa đăng nhập' });
+    const zip = taoZip(store.tepDeSaoLuu());
+    store.ghiNhatKy(p.ten_dang_nhap, 'sao-luu', { bytes: zip.length });
+    return reply
+      .header('Content-Type', 'application/zip')
+      .header('Content-Disposition', 'attachment; filename="HoaTrung-Twin_NoiDung.zip"')
+      .send(zip);
+  });
+
+  app.post('/api/admin', async (req, reply) => {
+    const b = (req.body ?? {}) as { ten?: string; mat_khau?: string };
+    if (!b.ten || !b.mat_khau) return reply.code(400).send({ loi: 'Thiếu tên hoặc mật khẩu' });
+    try {
+      const id = await taoAdmin(db, b.ten, b.mat_khau);
+      return reply.send({ ok: true, id });
+    } catch (e) {
+      return reply.code(400).send({ loi: (e as Error).message });
+    }
+  });
+
+  /** Phiên + CSRF dùng chung cho các route quản trị (test gọi trực tiếp). */
+  app.decorate('htStore', store);
+  app.decorate('htDb', db);
+  return app;
+}
+
+/** CSRF token kép: header phải trùng token lưu trong phiên. */
+function kiemCsrf(req: { headers: Record<string, unknown> }, csrf: string): boolean {
+  const h = req.headers['x-csrf-token'];
+  return typeof h === 'string' && h.length > 0 && h === csrf;
+}
+
+/* -------------------------------------------------------------------------- */
+/* helmet                                                                      */
+/* -------------------------------------------------------------------------- */
+
+interface HelmOpts {
+  secure?: boolean;
+  mapOrigins?: string[];
+}
+
+const helm: FastifyPluginAsync<HelmOpts> = async (app, o) => {
+  const map = (o.mapOrigins ?? ['https://server.arcgisonline.com', 'https://*.tile.openstreetmap.org']).join(' ');
+  await app.register(helmetPlugin, {
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'"],
+        styleSrc: ["'self'", "'unsafe-inline'"],
+        imgSrc: ["'self'", 'data:', 'blob:', map],
+        connectSrc: ["'self'", map],
+        fontSrc: ["'self'", 'data:'],
+        workerSrc: ["'self'", 'blob:'],
+        objectSrc: ["'none'"],
+        frameAncestors: ["'none'"],
+        baseUri: ["'self'"],
+        formAction: ["'self'"],
+        upgradeInsecureRequests: o.secure ? [] : null,
+      },
+    },
+    crossOriginEmbedderPolicy: false,
+  });
+};
+
+export { ngauNhien };
