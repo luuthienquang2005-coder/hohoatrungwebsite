@@ -236,6 +236,13 @@ export const UiSchema = z.object({
     may_chieu_tat: z.string(),
     tam_dung: z.string(),
     tiep_tuc: z.string(),
+    /** Chụp ảnh 4K từng cảnh + ghi hình WebM cả kịch bản (CLAUDE.md §6.1). */
+    chup_4k_canh: z.string(),
+    ghi_hinh: z.string(),
+    dung_ghi: z.string(),
+    dang_ghi: z.string(),
+    khong_co_canh_vc: z.string(),
+    loi_ghi_hinh: z.string(),
     /** Mô tả từng phím trong bảng phím tắt (CLAUDE.md §6.1). Chỉ NÊU PHÍM — tên hành động
         nằm ở cột trái (taken from `ui.trinh_chieu.*`), không lặp chữ. */
     phim: z.object({
@@ -457,6 +464,12 @@ export const UI_DEFAULT: UiT = {
     may_chieu_tat: 'Tắt chế độ máy chiếu',
     tam_dung: 'Tạm dừng',
     tiep_tuc: 'Tiếp tục',
+    chup_4k_canh: 'Chụp ảnh 4K cảnh này',
+    ghi_hinh: 'Ghi hình cả kịch bản (WebM)',
+    dung_ghi: 'Dừng ghi hình',
+    dang_ghi: 'Đang ghi hình…',
+    khong_co_canh_vc: 'Trình duyệt không hỗ trợ ghi hình',
+    loi_ghi_hinh: 'Không ghi được hình',
     phim: {
       tiep: '→, PageDown, Space',
       truoc: '←, PageUp',

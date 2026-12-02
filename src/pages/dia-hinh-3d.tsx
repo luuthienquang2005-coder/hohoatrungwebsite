@@ -52,6 +52,7 @@ import { profileToCsv } from '../engine/terrain.ts';
 import { vn } from '../engine/format.ts';
 import { dienMau } from '../engine/template.ts';
 import { KHOA, luu, useMucNuoc } from '../state/muc-nuoc.ts';
+import { dangKyChup4k } from '../state/chup-anh.ts';
 import '../styles/dia-hinh-3d.css';
 
 /** Ánh sáng cố định của `terrain3D()` — mặc định để ảnh so với bản gốc khớp. */
@@ -683,6 +684,18 @@ function DiaHinhKhoi({ dh, cp, wg, site, ui }: DiaHinhKhoiProps) {
     const blob = await v.chup4k(chuThich);
     if (blob) taiXuong(blob, `HoaTrung-Twin_DiaHinh_${id}_${vn(z).replace(',', '-')}.png`);
   };
+
+  /* Chế độ trình chiếu chụp ảnh cảnh: dùng đúng hàm 4K của cảnh đang mở (bước 9.4). */
+  useEffect(
+    () =>
+      dangKyChup4k(async () => {
+        const v = viewerRef.current;
+        if (!v) return null;
+        const chuThich = [site.ten_en, bo.ten, `${nhan.muc_nuoc_ho} ${vn(z)} ${ui.chung.don_vi_m}`].join(' · ');
+        return v.chup4k(chuThich);
+      }),
+    [site.ten_en, bo.ten, nhan.muc_nuoc_ho, z, ui.chung.don_vi_m],
+  );
 
   /* ---------- thanh chia / bottom sheet ---------- */
 

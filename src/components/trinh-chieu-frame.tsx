@@ -12,9 +12,9 @@
  *
  * Mọi nhãn đọc từ `content/ui.json`; tiêu đề/chú thích cảnh từ `content/trinh-chieu.json`.
  */
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { ChevronLeft, ChevronRight, MonitorPlay, Pause, Play, X } from 'lucide-react';
+import { Camera, ChevronLeft, ChevronRight, MonitorPlay, Pause, Play, Square, Video, X } from 'lucide-react';
 import type { TrinhChieuT, CanhT } from '@shared/trinh-chieu.ts';
 import { useApp } from '../app/app-ctx.ts';
 import { useContent } from '../content/useContent.ts';
@@ -25,6 +25,7 @@ import { useTheme } from '../state/theme.ts';
 import { useMucNuoc } from '../state/muc-nuoc.ts';
 import { duongCanh, phanGiaiChuThich, canhTheoPhim, type Cay } from '../engine/trinh-chieu.ts';
 import { dienMau } from '../engine/template.ts';
+import { chupCanh4k } from '../state/chup-anh.ts';
 import '../styles/trinh-chieu.css';
 
 /* -------------------------------------------------------------------------- */
@@ -134,6 +135,126 @@ export function TrinhChieuFrame() {
   const rcData = rc.status === 'ready' ? rc.data : null;
   const canh = rcData?.canh ?? [];
   const n = canh.length;
+
+  /* ---------- 9.4: chụp ảnh 4K từng cảnh + ghi WebM cả kịch bản ---------- */
+  const [dangGhi, setDangGhi] = useState(false);
+  const [trangThaiGhi, setTrangThaiGhi] = useState('');
+  const rec = useRef<MediaRecorder | null>(null);
+  const recChunks = useRef<Blob[]>([]);
+  const rafGhi = useRef(0);
+
+  const canhHienTai = canh[i];
+
+  const chupCanh = useCallback(async () => {
+    const c = canhHienTai;
+    if (!c) return;
+    setTrangThaiGhi('');
+    const blob = await chupCanh4k(c.tieu_de);
+    if (blob) {
+      const ten = `HoaTrung-Twin_TrinhChieu_${String(i + 1).padStart(2, '0')}_${c.id}.png`;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = ten;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } else {
+      setTrangThaiGhi(ui.trinh_chieu.loi_ghi_hinh);
+    }
+  }, [canhHienTai, i, ui.trinh_chieu.loi_ghi_hinh]);
+
+  /**
+   * Ghi hình cả kịch bản (WebM). Canvas 3D của site chỉ vẽ khi cần, nên `captureStream` trực tiếp
+   * trên canvas đó có thể không phát khung nào. Cách làm: một canvas đệm vẽ lại 30 khung/giây
+   * (chép ảnh canvas đang hiện — hoặc nền trơn ở màn không có canvas) và gọi `requestFrame()`.
+   * Canvas đệm này là nguồn của MediaRecorder, nên ghi được cả khi chuyển cảnh sang màn khác.
+   */
+  const batDauGhi = useCallback(async () => {
+    setTrangThaiGhi('');
+    if (typeof MediaRecorder === 'undefined') {
+      setTrangThaiGhi(ui.trinh_chieu.khong_co_canh_vc);
+      return;
+    }
+    try {
+      const dem = document.createElement('canvas');
+      dem.width = 1280;
+      dem.height = 720;
+      const ctx = dem.getContext('2d');
+      if (!ctx) {
+        setTrangThaiGhi(ui.trinh_chieu.khong_co_canh_vc);
+        return;
+      }
+      const stream = dem.captureStream(0);
+      const track = stream.getVideoTracks()[0] as CanvasCaptureMediaStreamTrack | undefined;
+      if (!track) {
+        setTrangThaiGhi(ui.trinh_chieu.khong_co_canh_vc);
+        return;
+      }
+      const mime = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find((t) =>
+        MediaRecorder.isTypeSupported(t),
+      );
+      const mr = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+      recChunks.current = [];
+      mr.ondataavailable = (e) => {
+        if (e.data && e.data.size) recChunks.current.push(e.data);
+      };
+      mr.onstop = () => {
+        const blob = new Blob(recChunks.current, { type: 'video/webm' });
+        recChunks.current = [];
+        if (blob.size) {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'HoaTrung-Twin_TrinhChieu.webm';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+        setDangGhi(false);
+      };
+      /* Vòng vẽ canvas đệm — dừng ngay khi `rec.current` bị bỏ (bấm dừng / rời chế độ chiếu). */
+      const vong: () => void = () => {
+        if (!rec.current) return;
+        ctx.fillStyle = '#0b1622';
+        ctx.fillRect(0, 0, dem.width, dem.height);
+        const cv = document.querySelector<HTMLCanvasElement>('main canvas');
+        if (cv && cv.width && cv.height) {
+          try {
+            ctx.drawImage(cv, 0, 0, dem.width, dem.height);
+          } catch {
+            /* canvas nguồn chưa vẽ được — giữ nền trơn */
+          }
+        }
+        track.requestFrame();
+        rafGhi.current = requestAnimationFrame(vong);
+      };
+      mr.start(1000);
+      rec.current = mr;
+      setDangGhi(true);
+      rafGhi.current = requestAnimationFrame(vong);
+    } catch {
+      setTrangThaiGhi(ui.trinh_chieu.loi_ghi_hinh);
+    }
+  }, [ui.trinh_chieu.khong_co_canh_vc, ui.trinh_chieu.loi_ghi_hinh]);
+
+  const dungGhi = useCallback(() => {
+    cancelAnimationFrame(rafGhi.current);
+    const mr = rec.current;
+    rec.current = null;
+    if (mr && mr.state !== 'inactive') mr.stop();
+  }, []);
+
+  /* Dừng ghi khi rời chế độ trình chiếu — nút nằm ở màn đã unmount, không cần làm gì thêm. */
+  useEffect(() => {
+    if (bat) return;
+    cancelAnimationFrame(rafGhi.current);
+    const mr = rec.current;
+    rec.current = null;
+    if (mr && mr.state !== 'inactive') mr.stop();
+  }, [bat]);
 
   /* Bật: đặt cờ <html>, vào toàn màn hình (best-effort), khoá cuộn nền. */
   useEffect(() => {
@@ -350,6 +471,19 @@ export function TrinhChieuFrame() {
         <button type="button" className="btn sm ghost" onClick={toggleProjector} aria-label={projector ? ui.trinh_chieu.may_chieu_tat : ui.trinh_chieu.may_chieu_bat} aria-pressed={projector}>
           <span aria-hidden>{projector ? 'MC' : 'mc'}</span>
         </button>
+        <button type="button" className="btn sm ghost" onClick={() => void chupCanh()} aria-label={ui.trinh_chieu.chup_4k_canh} title={ui.trinh_chieu.chup_4k_canh}>
+          <Camera size={17} aria-hidden />
+        </button>
+        <button
+          type="button"
+          className={`btn sm ghost${dangGhi ? ' on' : ''}`}
+          onClick={() => (dangGhi ? dungGhi() : void batDauGhi())}
+          aria-label={dangGhi ? ui.trinh_chieu.dung_ghi : ui.trinh_chieu.ghi_hinh}
+          aria-pressed={dangGhi}
+          title={dangGhi ? ui.trinh_chieu.dung_ghi : ui.trinh_chieu.ghi_hinh}
+        >
+          {dangGhi ? <Square size={15} aria-hidden /> : <Video size={17} aria-hidden />}
+        </button>
         <button type="button" className="btn sm ghost" onClick={() => setPhim(true)} aria-label={ui.trinh_chieu.bang_phim}>
           ?
         </button>
@@ -360,6 +494,12 @@ export function TrinhChieuFrame() {
           <span style={{ width: `${n > 1 ? (i / (n - 1)) * 100 : 100}%` }} />
         </div>
       </div>
+
+      {trangThaiGhi && (
+        <p className="tc-trangthai" role="status" aria-live="polite">
+          {trangThaiGhi}
+        </p>
+      )}
 
       {phim && <BangPhim onDong={() => setPhim(false)} />}
     </div>

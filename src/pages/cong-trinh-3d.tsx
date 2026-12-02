@@ -62,6 +62,7 @@ import { useContentMany } from '../content/useContentMany.ts';
 import { PageError, PageLoading } from '../components/page-states.tsx';
 import { TerrainClient } from '../workers/terrain-client.ts';
 import { KHOA, luu, useMucNuoc } from '../state/muc-nuoc.ts';
+import { dangKyChup4k } from '../state/chup-anh.ts';
 import '../styles/cong-trinh-3d.css';
 
 /** Khoá lưu kích thước khung điều khiển (tiện ích giao diện, như màn Địa hình 3D). */
@@ -677,6 +678,13 @@ function CtKhoi({ ct, dh, gt, wg, ui }: CtKhoiProps) {
     const blob = await v.chup4k();
     if (blob) taiXuong(blob, `HoaTrung-Twin_CongTrinh_${tod}_${vn(z).replace(',', '-')}.png`);
   };
+
+  /* Chế độ trình chiếu chụp ảnh cảnh: dùng đúng hàm 4K của cảnh BIM (bước 9.4). */
+  useEffect(
+    () =>
+      dangKyChup4k(async () => viewerRef.current?.chup4k() ?? null),
+    [],
+  );
 
   const batThamQuan = () => {
     const v = viewerRef.current;

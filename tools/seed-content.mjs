@@ -456,6 +456,12 @@ writeJson('content/ui.json', {
     may_chieu_tat: 'Tắt chế độ máy chiếu',
     tam_dung: 'Tạm dừng',
     tiep_tuc: 'Tiếp tục',
+    chup_4k_canh: 'Chụp ảnh 4K cảnh này',
+    ghi_hinh: 'Ghi hình cả kịch bản (WebM)',
+    dung_ghi: 'Dừng ghi hình',
+    dang_ghi: 'Đang ghi hình…',
+    khong_co_canh_vc: 'Trình duyệt không hỗ trợ ghi hình',
+    loi_ghi_hinh: 'Không ghi được hình',
     phim: {
       tiep: '→, PageDown, Space',
       truoc: '←, PageUp',

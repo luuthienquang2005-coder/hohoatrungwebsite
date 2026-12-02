@@ -132,3 +132,53 @@ test.describe('Chế độ trình chiếu', () => {
     expect(loi).toEqual([]);
   });
 });
+
+/**
+ * Bước 9.4 — chụp ảnh 4K từng cảnh + ghi WebM cả kịch bản (MediaRecorder).
+ * Kịch bản: cảnh 3 (Địa hình năm 2026) có canvas 3D để chụp/ghi.
+ */
+test.describe('Trình chiếu — chụp 4K và ghi WebM', () => {
+  /** Nhảy tới cảnh thứ `k` (1-based) và chờ trang đích dựng xong. */
+  async function toiCanh(page: Page, k: number, man: string): Promise<void> {
+    await page.keyboard.press(String(k));
+    await expect.poll(() => demCanh(page)).toBe(k);
+    await expect.poll(() => page.url()).toContain(`#/${man}`);
+  }
+
+  test('chụp ảnh 4K của cảnh tải về PNG rộng đúng 3840 px', async ({ page }) => {
+    await moBangNut(page);
+    await toiCanh(page, 3, 'antoan');
+    await page.waitForTimeout(2500);
+
+    const tai = page.waitForEvent('download', { timeout: 60_000 });
+    await page.getByRole('button', { name: ui.trinh_chieu.chup_4k_canh }).click();
+    const file = await tai;
+    const duong = await file.path();
+    expect(duong).toBeTruthy();
+    const buf = fs.readFileSync(duong as string);
+    /* Chữ ký PNG + chiều rộng trong IHDR (byte 16–19). */
+    expect([...buf.subarray(0, 4)]).toEqual([0x89, 0x50, 0x4e, 0x47]);
+    expect(buf.readUInt32BE(16)).toBe(3840);
+  });
+
+  test('ghi WebM cả kịch bản: bật ghi, dừng ghi, tệp .webm tải về hợp lệ', async ({ page }) => {
+    await moBangNut(page);
+    await toiCanh(page, 3, 'antoan');
+    await page.waitForTimeout(2500);
+
+    const nut = page.getByRole('button', { name: ui.trinh_chieu.ghi_hinh });
+    await nut.click();
+    await expect(page.getByRole('button', { name: ui.trinh_chieu.dung_ghi })).toHaveAttribute('aria-pressed', 'true');
+    /* Quay vài giây để MediaRecorder có dữ liệu (gom mỗi 1 s). */
+    await page.waitForTimeout(3000);
+
+    const tai = page.waitForEvent('download', { timeout: 60_000 });
+    await page.getByRole('button', { name: ui.trinh_chieu.dung_ghi }).click();
+    const file = await tai;
+    expect(file.suggestedFilename()).toMatch(/\.webm$/);
+    const buf = fs.readFileSync((await file.path()) as string);
+    expect(buf.length).toBeGreaterThan(200);
+    /* WebM/Matroska: 1A 45 DF A3. */
+    expect([...buf.subarray(0, 4)]).toEqual([0x1a, 0x45, 0xdf, 0xa3]);
+  });
+});

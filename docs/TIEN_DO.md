@@ -409,7 +409,15 @@ Các phép vi sai tất định cho `lin`/`interp`/`xHit`/`simulateFlood`/thốn
 - Nhãn mới `xem_360_phuong_vi`, `xem_360_do_cao`, `xem_360_toc_do` trong `shared/cong-trinh-3d.ts`, seed và `content/cong-trinh-3d.json`.
 - `tests/e2e/cong-trinh-3d.spec.ts` **16/16 xanh**, thêm 2 ca: (1) bật 360° → thanh hiện đủ ba thanh trượt, phương vị đổi sau 1,2 s, tắt được; (2) đặt 30°/s, kéo chuột trên sân khấu → nút nhả `aria-pressed=false`, thanh ẩn, **0 pageerror**. `npm run verify` và `npm run build` xanh.
 
-### Chưa làm (sang bước 9.4–9.5)
+### Bước 9.4 — chụp ảnh 4K từng cảnh + ghi WebM (2026-12-02)
+- `src/state/chup-anh.ts`: sổ đăng ký một hàm chụp 4K cho màn đang mở (`dangKyChup4k`), và `chupCanh4k` dự phòng phóng canvas hiện có lên 3840 px cho màn không phải 3D.
+- Hai màn 3D đăng ký hàm chụp của viewer: `TerrainViewer.chup4k(chú thích)` (đã có từ giai đoạn 5) và `BimViewer.chup4k()` (giai đoạn 6).
+- Khung trình chiếu: nút **"Chụp ảnh 4K cảnh này"** tải `HoaTrung-Twin_TrinhChieu_<2 số>_<id>.png`; nút **"Ghi hình cả kịch bản (WebM)"** đổi sang "Dừng ghi hình", `aria-pressed`, có dòng trạng thái.
+- **Lỗi thật đã sửa:** ca e2e ghi WebM đầu tiên treo — `canvas.captureStream()` trên canvas 3D của site không phát khung nào vì các viewer chỉ vẽ khi có thay đổi (`xinVe()`). Cách sửa: dựng canvas đệm 1280×720, vẽ lại 30 khung/giây từ canvas đang hiện rồi `CanvasCaptureMediaStreamTrack.requestFrame()`; `MediaRecorder` gom dữ liệu mỗi 1 s; dừng khi bấm nút hoặc rời chế độ trình chiếu (huỷ `requestAnimationFrame` + `stop()`).
+- Nhãn mới `chup_4k_canh`, `ghi_hinh`, `dung_ghi`, `dang_ghi`, `khong_co_canh_vc`, `loi_ghi_hinh` trong `shared/ui.ts`, seed, `content/ui.json`.
+- `tests/e2e/trinh-chieu.spec.ts` **9/9 xanh**, thêm 2 ca: PNG tải về có chữ ký PNG và **chiều rộng IHDR = 3840**; WebM có chữ ký `1A 45 DF A3`, > 200 byte, tên tệp `.webm`. `npm run verify` xanh (252 unit + 129 golden).
+
+### Chưa làm (sang bước 9.5)
 
 ---
 
