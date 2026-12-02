@@ -20,8 +20,9 @@ for (const cd of CHE_DO) {
       await page.addInitScript(
         ([theme, mc]) => {
           try {
-            localStorage.setItem('ht-theme', theme);
-            if (mc) localStorage.setItem('ht-projector', '1');
+            localStorage.setItem('ht-theme', String(theme));
+            const mcB = Boolean(mc);
+            if (mcB) localStorage.setItem('ht-projector', '1');
             else localStorage.removeItem('ht-projector');
           } catch {
             /* ignore */

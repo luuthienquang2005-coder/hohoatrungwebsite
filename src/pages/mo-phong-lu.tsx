@@ -291,7 +291,7 @@ function MoPhongLuKhoi({ ml, bang, ui }: { ml: MoPhongLuT; bang: ZfvBundleT; ui:
         <section className="card fl-so-sanh" aria-labelledby="fl-bang-tieu-de">
           <div className="dt-hd"><h2 id="fl-bang-tieu-de">{ui.mo_phong_lu.bang_title}</h2></div>
           <div className="scr">
-            <table className="spec-table">
+            <table className="spec-table fl-bang">
               <thead>
                 <tr>
                   <th scope="col">{ui.mo_phong_lu.cot_tran}</th>
@@ -305,10 +305,11 @@ function MoPhongLuKhoi({ ml, bang, ui }: { ml: MoPhongLuT; bang: ZfvBundleT; ui:
                 {hangKiemChung.map((r) => (
                   <tr key={r.ten}>
                     <th scope="row">{r.ten}</th>
-                    <td className="n">+{vn(r.zMh)}</td>
-                    <td className="n">+{vn(r.zTk)}</td>
-                    <td className="n">{vn(r.qMh, 1)}</td>
-                    <td className="n">{vn(r.qTk, 1)}</td>
+                    {/* `data-nhan`: nhãn cột để bảng xếp dọc ở khung hẹp vẫn rõ số nào là gì. */}
+                    <td className="n" data-nhan={ui.mo_phong_lu.cot_z_mo_hinh}>+{vn(r.zMh)}</td>
+                    <td className="n" data-nhan={ui.mo_phong_lu.cot_z_thiet_ke}>+{vn(r.zTk)}</td>
+                    <td className="n" data-nhan={ui.mo_phong_lu.cot_q_mo_hinh}>{vn(r.qMh, 1)}</td>
+                    <td className="n" data-nhan={ui.mo_phong_lu.cot_q_thiet_ke}>{vn(r.qTk, 1)}</td>
                   </tr>
                 ))}
               </tbody>

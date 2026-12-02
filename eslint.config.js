@@ -26,7 +26,8 @@ export default tseslint.config(
   },
   {
     files: ['tools/**/*.mjs', '*.config.ts', 'server/**/*.ts'],
-    languageOptions: { globals: { ...globals.node } },
+    /* Script Node cũng chạy code trong trang qua `page.evaluate` (cần `document`, `Node`…). */
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
     rules: { 'no-console': 'off' },
   },
   {

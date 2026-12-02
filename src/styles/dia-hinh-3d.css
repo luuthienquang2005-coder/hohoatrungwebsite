@@ -736,4 +736,10 @@
   .mm-map {
     height: 104px;
   }
+
+  /* Khung hẹp: hộp gợi ý và bản đồ nhỏ cùng neo đáy, không đủ chỗ cho cả hai.
+     Giống màn Công trình 3D — ẩn bản đồ nhỏ, giữ hộp gợi ý đọc được trọn câu. */
+  .dh-mini {
+    display: none;
+  }
 }

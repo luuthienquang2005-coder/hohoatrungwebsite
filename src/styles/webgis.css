@@ -123,6 +123,10 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
+  /* Panel là cột flex có cuộn: thiếu `flex-shrink: 0` thì hàng nút bị ép còn vài pixel
+     và hai nút chọn nền biến mất ở khung hẹp (lỗi thật gặp ở 390 px). */
+  flex: 0 0 auto;
+  min-height: max-content;
 }
 
 .wg-lop {

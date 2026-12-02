@@ -116,6 +116,23 @@ try {
         const url = `${base}/#/${v}`;
         await page.goto(url, { waitUntil: 'load', timeout: 60_000 });
         await page.waitForTimeout(v === '_ds' ? 700 : 1200);
+        /* Màn 3D chỉ có nội dung sau khi dữ liệu nặng nạp xong — chờ đúng trạng thái, không chờ mù. */
+        if (v === 'antoan') {
+          await page
+            .locator('.dh-res')
+            .first()
+            .locator('b')
+            .filter({ hasNotText: '—' })
+            .first()
+            .waitFor({ state: 'visible', timeout: 90_000 })
+            .catch(() => {});
+        } else if (v === 'ct3d') {
+          await page
+            .locator('.ct-tong')
+            .filter({ hasNotText: '0 tam giác' })
+            .waitFor({ state: 'visible', timeout: 90_000 })
+            .catch(() => {});
+        }
 
         // Kiểm tràn ngang: rộng thân phải ≤ khung nhìn (cho phép 1 px làm tròn).
         const overflow = await page.evaluate(() => ({

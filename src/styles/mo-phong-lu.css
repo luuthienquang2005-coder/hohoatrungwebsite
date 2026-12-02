@@ -184,3 +184,55 @@
 :root[data-projector='1'] .fl-gio {
   font-size: var(--fs-2);
 }
+
+/* ---------- bảng "Mô hình ↔ Thiết kế" ở khung hẹp ----------
+ * Bảng 5 cột không vừa 390 px: thay vì cuộn ngang rồi cắt mất cột, xếp dọc mỗi trận thành một
+ * khối, mỗi số một dòng có nhãn cột (nhãn lấy từ `content/ui.json` qua `data-nhan`).
+ */
+@media (max-width: 767px) {
+  .fl-bang.table-spec,
+  table.fl-bang {
+    min-width: 0;
+  }
+
+  table.fl-bang,
+  table.fl-bang tbody {
+    display: block;
+  }
+
+  table.fl-bang thead {
+    display: none;
+  }
+
+  table.fl-bang tr {
+    display: block;
+    padding: var(--sp-2) 0;
+    border-top: 1px solid var(--line);
+  }
+
+  table.fl-bang th[scope='row'] {
+    display: block;
+    padding: 0 0 4px;
+    border: 0;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  table.fl-bang td {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    padding: 1px 0;
+    border: 0;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  table.fl-bang td::before {
+    content: attr(data-nhan);
+    text-align: left;
+    color: var(--ink-3);
+    font-family: var(--font-ui);
+    white-space: normal;
+  }
+}

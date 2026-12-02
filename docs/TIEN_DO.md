@@ -504,7 +504,19 @@ Các phép vi sai tất định cho `lin`/`interp`/`xHit`/`simulateFlood`/thốn
 không phải của sản phẩm. Không tối ưu thêm ở bước này (CLAUDE.md §8 đã có render-theo-yêu-cầu,
 DPR ≤ 2, worker, cache trong bộ nhớ — tất cả đang bật).
 
-### Chưa làm (sang giai đoạn 11.4)
+### Bước 11.4 — kiểm tra giao diện toàn diện (2026-12-02)
+- `tools/shots.mjs`: thêm màn `trinh-chieu`, cờ `--projector` (bộ máy chiếu, 8 khung × 2 chủ đề), và **chờ trạng thái nạp thật** của màn 3D (`.dh-res` có số / `.ct-tong` khác "0 tam giác") thay vì chờ mù 1,2 s.
+- Ma trận: **387 ảnh**, không tràn ngang, không lỗi console.
+- **Ba lỗi thật đã sửa (đều ở khung hẹp):**
+  1. **360 px, Địa hình 3D**: khung "Bản đồ nhỏ" (168 px) đè lên hộp gợi ý thao tác, che chữ → ẩn bản đồ nhỏ dưới 768 px, đồng bộ với màn Công trình 3D.
+  2. **390 px, WebGIS**: mục "Nền bản đồ" chỉ còn một dòng kẻ trống — `.wg-nen` mang lớp `.seg` nằm trong cột flex có cuộn nên bị `flex-shrink` ép cao **2 px**, hai nút chọn nền biến mất → `flex: 0 0 auto; min-height: max-content`.
+  3. **390 px, Mô phỏng lũ**: bảng "Mô hình ↔ Thiết kế" tràn ngang, cắt mất **hai cột Q** và cắt giữa chữ cột Z → xếp dọc mỗi trận một khối, mỗi số một dòng có nhãn cột (`data-nhan` lấy từ `content/ui.json`), thêm lớp `.fl-bang`.
+- `npm run check:contrast`: **152/152** cặp đạt AA ở 4 chế độ.
+- `tests/e2e/axe-toan-bo.spec.ts` (mới): **27/27 xanh** — 9 màn × 3 chế độ.
+- Hồi quy 3 màn vừa sửa (`mo-phong-lu`, `dia-hinh-3d`, `webgis`): **38/38 xanh**. Lint/typecheck/build sạch.
+- **Giới hạn:** subagent soát ảnh dừng do lỗi API 429 (không phải lỗi mã); danh sách lỗi trên do tự soát ảnh trực tiếp, không phải rà từng pixel của cả 387 ảnh.
+
+### Chưa làm (sang giai đoạn 11.6)
 
 ---
 
