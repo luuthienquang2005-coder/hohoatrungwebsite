@@ -315,3 +315,89 @@
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   }
 }
+
+/* ---------- bảng số (bước 10.4) ---------- */
+.qt-bangso {
+  max-width: 980px;
+}
+
+.qt-bs-chon {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  align-items: flex-end;
+  margin: var(--sp-3) 0;
+}
+
+.qt-bs-chon label {
+  display: grid;
+  gap: 3px;
+  font-size: var(--fs-1);
+  color: var(--ink-2);
+}
+
+.qt-bs-chon select {
+  font: inherit;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.qt-bs-nut {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  align-items: center;
+  margin-bottom: var(--sp-3);
+}
+
+/* Nút "Nhập CSV" là <label> bọc input file ẩn — vẫn nhận focus bàn phím. */
+.qt-nhap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.qt-nhap input[type='file'] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.qt-nhap:focus-within {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.qt-bs-xem h3 {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-2);
+  color: var(--ink-2);
+}
+
+.qt-bs-xem .qt-json {
+  max-height: 22vh;
+}
+
+.qt-canh {
+  margin-top: var(--sp-3);
+  padding: var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  font-size: var(--fs-1);
+}
+
+.qt-canh-co {
+  border-color: var(--warn);
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.qt-canh ul {
+  margin: var(--sp-2) 0 0;
+  padding-left: 20px;
+}

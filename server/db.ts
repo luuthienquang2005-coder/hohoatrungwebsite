@@ -86,6 +86,13 @@ export function moDb(tep: string) {
       nguoi TEXT NOT NULL,
       noi_dung TEXT NOT NULL
     );
+    /* Bản nháp dữ liệu nặng (mực nước theo năm) — tách khỏi content/ vì tệp nằm ở public/data. */
+    CREATE TABLE IF NOT EXISTS draft_data (
+      id INTEGER PRIMARY KEY CHECK (id = 1),
+      thoi_diem TEXT NOT NULL,
+      nguoi TEXT NOT NULL,
+      noi_dung TEXT NOT NULL
+    );
     CREATE TABLE IF NOT EXISTS audit (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       thoi_diem TEXT NOT NULL,

@@ -447,7 +447,15 @@ Các phép vi sai tất định cho `lin`/`interp`/`xHit`/`simulateFlood`/thốn
 - `playwright.config.ts`: thêm project `server` cho `quan-tri.spec.ts` (máy chủ Fastify thật trên `dist/`, `content/` là bản sao tạm), project `chromium` bỏ qua tệp này.
 - `tests/e2e/quan-tri.spec.ts` **3/3 xanh** (sửa chữ → xem trước → nháp → xuất bản → trang công khai đổi; lịch sử so sánh đúng 1 khác biệt + khôi phục; nhật ký 3 thao tác). **Toàn bộ e2e 118/118 xanh**; `npm test` 268/268; lint/typecheck/build sạch.
 
-### Chưa làm (sang bước 10.4)
+### Bước 10.4 — trình sửa bảng số bằng CSV (2026-12-02)
+- `src/admin/bang-so.ts` (thuần, không React/DOM): đọc/ghi CSV kiểu Việt Nam (BOM UTF-8, `;` phân cách, phẩy thập phân; đọc chấp nhận cả `,`/tab), ô trống giữ là "ngày thiếu" chứ không thành 0; chuyển đổi ba bảng qua lại; kiểm hợp lệ trả **cảnh báo** (không tự sửa): Z tăng, F ≥ 0, V tăng, thời gian tăng, Q ≥ 0, số ngày/năm theo năm nhuận, năm đầu, giá trị ngoài 15–60 m.
+- `tests/unit/bang-so.test.ts` **16 ca**, mấu chốt là khứ hồi **trùng từng số** trên dữ liệu thật: z14 23 dòng, z23 26 dòng, 5 trận lũ × 24 điểm, 36 năm mực nước (365/366 ngày tùy năm nhuận).
+- `src/admin/bang-so-editor.tsx` + tab "Bảng số" trong `#/quan-tri`: chọn bảng (z14/z23/quá trình/mực nước), chọn trận lũ, tải CSV, nhập CSV → **chỉ áp vào bản nháp** (phải bấm "Xuất bản" ở thanh trên mới đổi site), xem trước, khối cảnh báo kèm số dòng.
+- Mực nước theo năm nằm ở `public/data/`, ngoài `content/`: thêm bảng `draft_data`, `PUT /api/draft/data`, `ContentStore.banNhapDuLieu/luuNhapDuLieu/xuatBanDuLieu`; `GET /api/draft` trả thêm `du_lieu`; `POST /api/publish` ghi đè tệp mực nước khi có nháp dữ liệu.
+- E2E `quan-tri.spec.ts` **5/5 xanh**, thêm 2 ca: (1) CSV có Z giảm và F âm → hiện "Z không tăng"/"F âm" nhưng số trong bản nháp giữ nguyên `22,5000` (không tự sửa); (2) "Tải CSV" ra tệp `.csv` có BOM và tiêu đề `Z_m;F_km2;V_trieu_m3`.
+- Kết quả: **120/120 e2e**, **284/284 unit**, lint + typecheck + build sạch.
+
+### Chưa làm (sang bước 10.5)
 
 ---
 

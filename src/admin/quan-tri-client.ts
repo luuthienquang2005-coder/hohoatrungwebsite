@@ -96,6 +96,10 @@ export const docBanNhap = () => goi<BanNhap>('/api/draft');
 export const luuBanNhap = (noiDung: ToanBoNoiDung) =>
   goi<{ ok: boolean; thoi_diem: string }>('/api/draft', { method: 'PUT', body: JSON.stringify(noiDung) });
 
+/** Lưu bản nháp dữ liệu nặng (mực nước theo năm, tệp ngoài `content/`). */
+export const luuBanNhapDuLieu = (v: { y0: number; d: Array<Array<number | null>> }) =>
+  goi<{ ok: boolean }>('/api/draft/data', { method: 'PUT', body: JSON.stringify(v) });
+
 export const xuatBan = (noiDung: ToanBoNoiDung, nhan: string) =>
   goi<{ ok: boolean; id: number; nhan: string }>('/api/publish', {
     method: 'POST',

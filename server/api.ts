@@ -278,7 +278,25 @@ export async function taoServer(o: ServerOptions) {
     const p = docPhien(db, req.cookies[COOKIE]);
     if (!p) return reply.code(401).send({ loi: 'Chưa đăng nhập' });
     const d = store.banNhap();
-    return reply.send({ ...d });
+    /* Bản nháp dữ liệu nặng (mực nước) đi kèm để trình sửa bảng hiện bản nháp thay vì bản xuất bản. */
+    const duLieu = store.banNhapDuLieu();
+    return reply.send({ ...d, du_lieu: duLieu ? duLieu.noi_dung : null });
+  });
+
+  /** Lưu bản nháp dữ liệu nặng (mực nước theo năm) — kiểm schema tối thiểu. */
+  app.put('/api/draft/data', async (req, reply) => {
+    const p = docPhien(db, req.cookies[COOKIE]);
+    if (!p) return reply.code(401).send({ loi: 'Chưa đăng nhập' });
+    if (!kiemCsrf(req, p.csrf)) return reply.code(403).send({ loi: 'Thiếu hoặc sai token CSRF' });
+    const b = req.body as { y0?: unknown; d?: unknown } | null;
+    if (!b || typeof b.y0 !== 'number' || !Array.isArray(b.d)) {
+      return reply.code(422).send({ loi: 'Dữ liệu mực nước không hợp lệ', chi_tiet: ['y0: số', 'd: mảng'] });
+    }
+    const bad = (b.d as unknown[]).some((r) => !Array.isArray(r) || r.some((v) => v != null && typeof v !== 'number'));
+    if (bad) return reply.code(422).send({ loi: 'Dữ liệu mực nước không hợp lệ', chi_tiet: ['d: mỗi dòng là mảng số hoặc null'] });
+    store.luuNhapDuLieu(b, p.ten_dang_nhap);
+    store.ghiNhatKy(p.ten_dang_nhap, 'luu-nhap', { du_lieu: 'mucnuoc', nam: (b.d as unknown[]).length });
+    return reply.send({ ok: true });
   });
 
   app.put('/api/draft', async (req, reply) => {
@@ -302,6 +320,9 @@ export async function taoServer(o: ServerOptions) {
     const nhan = (b.nhan ?? '').trim() || `Xuất bản ${new Date().toLocaleString('vi-VN')}`;
     const id = store.xuatBan(duLieu, p.ten_dang_nhap, nhan);
     store.luuNhap(duLieu, p.ten_dang_nhap);
+    /* Xuất bản kèm dữ liệu nặng đang có trong bản nháp (nếu trình sửa bảng đã sửa). */
+    const duLieuNang = store.banNhapDuLieu();
+    if (duLieuNang) store.xuatBanDuLieu(duLieuNang.noi_dung);
     store.ghiNhatKy(p.ten_dang_nhap, 'xuat-ban', { id, nhan });
     return reply.send({ ok: true, id, nhan });
   });

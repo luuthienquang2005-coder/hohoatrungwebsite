@@ -163,6 +163,33 @@ export class ContentStore {
     return true;
   }
 
+  /* ---------------- dữ liệu nặng (mực nước theo năm) ---------------- */
+
+  /** Đường dẫn tệp dữ liệu mực nước trong `public/data/`. */
+  private tepMucNuoc(): string {
+    return path.join(this.dir, '..', 'public', 'data', 'mucnuoc.json');
+  }
+
+  banNhapDuLieu(): { noi_dung: unknown; thoi_diem: string; nguoi: string } | null {
+    const row = this.db.prepare('SELECT thoi_diem, nguoi, noi_dung FROM draft_data WHERE id = 1').get() as
+      | { thoi_diem: string; nguoi: string; noi_dung: string }
+      | undefined;
+    return row ? { noi_dung: JSON.parse(row.noi_dung), thoi_diem: row.thoi_diem, nguoi: row.nguoi } : null;
+  }
+
+  luuNhapDuLieu(nd: unknown, nguoi: string): void {
+    this.db
+      .prepare('INSERT OR REPLACE INTO draft_data (id, thoi_diem, nguoi, noi_dung) VALUES (1, ?, ?, ?)')
+      .run(new Date().toISOString(), nguoi, JSON.stringify(nd));
+  }
+
+  /** Xuất bản dữ liệu nặng: ghi `public/data/mucnuoc.json` (tmp + rename). */
+  xuatBanDuLieu(nd: unknown): void {
+    const tep = this.tepMucNuoc();
+    if (!fs.existsSync(path.dirname(tep))) return;
+    ghiAnToan(tep, nd);
+  }
+
   /** Ghi nhật ký thao tác. */
   ghiNhatKy(nguoi: string, hanhDong: string, chiTiet: unknown): void {
     this.db

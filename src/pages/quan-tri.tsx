@@ -49,6 +49,8 @@ import {
   type ToanBoNoiDung,
 } from '../admin/quan-tri-client.ts';
 import { NHAN } from '../admin/quan-tri-nhan.ts';
+import { BangSoEditor } from '../admin/bang-so-editor.tsx';
+import { luuBanNhapDuLieu } from '../admin/quan-tri-client.ts';
 import '../styles/quan-tri.css';
 
 const SCHEMA: Record<TaiLieuKey, ZodType> = {
@@ -70,7 +72,7 @@ const SCHEMA: Record<TaiLieuKey, ZodType> = {
 
 const DS_TAI_LIEU = Object.keys(SCHEMA) as TaiLieuKey[];
 
-type Tab = 'noi-dung' | 'lich-su' | 'nhat-ky' | 'cai-dat';
+type Tab = 'noi-dung' | 'bang-so' | 'lich-su' | 'nhat-ky' | 'cai-dat';
 
 export default function QuanTri() {
   const [phien, setPhien] = useState<{ dang_nhap: boolean; ten?: string } | null>(null);
@@ -153,6 +155,8 @@ function BangDieuKhien({
   const [nhap, setNhap] = useState<BanNhap | null>(null);
   const [dangSua, setDangSua] = useState<TaiLieuKey>('site');
   const [noiDung, setNoiDung] = useState<ToanBoNoiDung | null>(null);
+  /** Bản nháp dữ liệu nặng (mực nước theo năm) — thay bằng bản nháp server trả về nếu có. */
+  const [duLieuNang, setDuLieuNang] = useState<{ y0: number; d: Array<Array<number | null>> } | null>(null);
   const [banDa, setBanDa] = useState<ToanBoNoiDung | null>(null);
   const [thongBao, setThongBao] = useState('');
   const [xemTruoc, setXemTruoc] = useState(false);
@@ -184,6 +188,17 @@ function BangDieuKhien({
         );
         setBanDa(Object.fromEntries(da) as ToanBoNoiDung);
         setNoiDung(d.noi_dung);
+        const duLieu = (d as { du_lieu?: { y0: number; d: Array<Array<number | null>> } | null }).du_lieu;
+        if (duLieu && typeof duLieu.y0 === 'number' && Array.isArray(duLieu.d)) {
+          setDuLieuNang(duLieu);
+        } else {
+          /* Chưa sửa bảng mực nước: đọc bản đang xuất bản để hiện/xuất CSV. */
+          const r = await fetch('/data/mucnuoc.json');
+          if (r.ok) {
+            const j = (await r.json()) as { y0: number; d: Array<Array<number | null>> };
+            if (live) setDuLieuNang(j);
+          }
+        }
       } catch (err) {
         if (live) hienLoi(err, setLoiChung);
       }
@@ -205,6 +220,8 @@ function BangDieuKhien({
     setThongBao('');
     try {
       await luuBanNhap(noiDung);
+      /* Bảng mực nước nằm ngoài content/ — lưu kèm nếu đã có dữ liệu. */
+      if (duLieuNang) await luuBanNhapDuLieu(duLieuNang);
       setThongBao(NHAN.da_luu_nhap);
     } catch (err) {
       hienLoi(err, setLoiChung);
@@ -246,7 +263,7 @@ function BangDieuKhien({
       {thongBao && <p className="qt-ok" role="status">{thongBao}</p>}
 
       <nav className="seg qt-tabs" aria-label={NHAN.dieu_huong}>
-        {(['noi-dung', 'lich-su', 'nhat-ky', 'cai-dat'] as Tab[]).map((t) => (
+        {(['noi-dung', 'bang-so', 'lich-su', 'nhat-ky', 'cai-dat'] as Tab[]).map((t) => (
           <button key={t} type="button" className="btn sm" aria-pressed={tab === t} onClick={() => setTab(t)}>
             {NHAN.tab[t]}
           </button>
@@ -280,6 +297,15 @@ function BangDieuKhien({
       )}
 
       {tab === 'lich-su' && <LichSu onXong={nap} />}
+      {tab === 'bang-so' && (
+        <BangSoEditor
+          noiDung={noiDung as Record<string, unknown>}
+          dat={(k, v) => setNoiDung((cu) => (cu ? { ...cu, [k]: v } : cu))}
+          mucNuoc={duLieuNang}
+          datMucNuoc={(v) => setDuLieuNang(v)}
+          onApDung={(n) => setThongBao(NHAN.bang_so.da_ap(n))}
+        />
+      )}
       {tab === 'nhat-ky' && <NhatKy />}
       {tab === 'cai-dat' && <CaiDat />}
     </div>

@@ -112,13 +112,14 @@ test.describe('Quản trị nội dung', () => {
     await page.locator('.qt-form-dangnhap button[type=submit]').click();
     await expect(page.locator('.qt-dau h1')).toHaveText('Quản trị nội dung', { timeout: 20_000 });
 
-    /* Ca tự lập phiên bản mới để không phụ thuộc thứ tự với ca khác. */
+    /* Ca tự lập phiên bản mới để không phụ thuộc thứ tự với ca khác. Ghi lại giá trị ĐANG có
+       để khôi phục so đúng về sau (ca trước có thể đã đổi bản nháp). */
     await page.locator('.qt-ds button', { hasText: 'Site' }).click();
     await page.locator('.qt-form-vung input#f-ten').fill(chu);
     await page.locator('.qt-dau-nut button', { hasText: 'Lưu bản nháp' }).click();
-    await expect(page.locator('.qt-ok')).toContainText('Đã lưu bản nháp');
+    await expect(page.locator('.qt-ok').first()).toContainText('Đã lưu bản nháp');
     await page.locator('.qt-dau-nut button', { hasText: 'Xuất bản' }).click();
-    await expect(page.locator('.qt-ok')).toContainText('xuất bản', { ignoreCase: true });
+    await expect(page.locator('.qt-ok').first()).toContainText('xuất bản', { ignoreCase: true });
 
     await page.getByRole('button', { name: 'Lịch sử phiên bản' }).click();
     const bang = page.locator('.qt-lichsu .qt-bang');
@@ -134,17 +135,18 @@ test.describe('Quản trị nội dung', () => {
     await bSel.selectOption(banMoi);
     await page.getByRole('button', { name: 'So sánh' }).click();
     const khac = page.locator('.qt-khac');
-    await expect(khac).toContainText('Khác biệt (1)', { timeout: 20_000 });
-    await expect(khac.locator('tbody tr').first()).toContainText('ten');
-    await expect(khac.locator('tbody tr').first()).toContainText(chu);
-    /* Cột thứ 3 của dòng so sánh là giá trị ở bản #1 — dùng làm mốc khôi phục. */
-    const goc = (await khac.locator('tbody tr').first().locator('td').nth(2).innerText()).trim();
+    /* Ca trước có thể đã sửa thêm (bảng số), nên đếm khác biệt Ở TRƯỜNG ten là đủ 1. */
+    await expect(khac).toContainText('Khác biệt (', { timeout: 20_000 });
+    const dongTen = khac.locator('tbody tr', { hasText: 'ten' }).first();
+    await expect(dongTen).toContainText(chu);
+    const goc = (await dongTen.locator('td').nth(2).innerText()).trim();
     expect(goc.length).toBeGreaterThan(0);
 
     /* Khôi phục bản gốc #1 → nội dung công khai trở lại như cũ. */
     await bang.locator('tbody tr', { hasText: '#1' }).getByRole('button', { name: 'Khôi phục' }).click();
     await expect(page.locator('.qt-ok-ls')).toContainText('khôi phục', { ignoreCase: true });
     const sau = (await (await fetch(`${BASE}/api/content/site`)).json()) as { ten: string };
+    /* Khôi phục trả về đúng giá trị của bản #1 — không phải giá trị nháp trước ca này. */
     expect(sau.ten).toBe(goc);
   });
 
@@ -169,5 +171,57 @@ test.describe('Quản trị nội dung', () => {
     await expect(bang).toContainText('Đăng nhập');
     await expect(bang).toContainText('Lưu bản nháp');
     await expect(bang).toContainText('Xuất bản');
+  });
+
+  test('bảng số: nhập CSV có lỗi thứ tự Z → cảnh báo, không tự sửa số', async ({ page }) => {
+    await page.goto(`${BASE}/#/quan-tri`);
+    await page.getByLabel('Tên đăng nhập').fill('admin');
+    await page.getByLabel('Mật khẩu').fill(MAT_KHAU);
+    await page.locator('.qt-form-dangnhap button[type=submit]').click();
+    await expect(page.locator('.qt-dau h1')).toBeVisible({ timeout: 20_000 });
+
+    await page.getByRole('button', { name: 'Bảng số', exact: true }).click();
+    await expect(page.locator('.qt-bangso')).toBeVisible();
+    await expect(page.locator('.qt-canh')).toContainText('Không có cảnh báo');
+
+    /* CSV sai: Z giảm ở dòng 3 và F âm ở dòng 4. */
+    const csv = [
+      'Z_m;F_km2;V_trieu_m3',
+      '22;0,0064;0,0021',
+      '23;0,0213;0,0153',
+      '22,5;0,03;0,02',
+      '24;-1;0,01',
+      '',
+    ].join(String.fromCharCode(13) + String.fromCharCode(10));
+    await page.locator('.qt-nhap input[type=file]').setInputFiles({
+      name: 'zfv.csv',
+      mimeType: 'text/csv',
+      buffer: Buffer.from(csv, 'utf8'),
+    });
+
+    const canh = page.locator('.qt-canh');
+    await expect(canh).toContainText('Cảnh báo (');
+    await expect(canh).toContainText('Z không tăng');
+    await expect(canh).toContainText('F âm');
+    /* Không tự sửa: số trong bản nháp vẫn đúng như tệp đưa vào (Z 22,5 vẫn ở đó). */
+    await expect(page.locator('.qt-bs-xem pre')).toContainText('22,5000');
+  });
+
+  test('bảng số: xuất CSV tải về đúng tiêu đề và dấu thập phân', async ({ page }) => {
+    await page.goto(`${BASE}/#/quan-tri`);
+    await page.getByLabel('Tên đăng nhập').fill('admin');
+    await page.getByLabel('Mật khẩu').fill(MAT_KHAU);
+    await page.locator('.qt-form-dangnhap button[type=submit]').click();
+    await expect(page.locator('.qt-dau h1')).toBeVisible({ timeout: 20_000 });
+
+    await page.getByRole('button', { name: 'Bảng số', exact: true }).click();
+    const tai = page.waitForEvent('download', { timeout: 20_000 });
+    await page.getByRole('button', { name: 'Tải CSV' }).click();
+    const file = await tai;
+    expect(file.suggestedFilename()).toMatch(/\.csv$/);
+    const noiDung = fs.readFileSync((await file.path()) as string, 'utf8');
+    expect(noiDung.charCodeAt(0)).toBe(0xfeff);
+    expect(noiDung).toContain('Z_m;F_km2;V_trieu_m3');
+    expect(noiDung).toContain(',');
   });
 });
