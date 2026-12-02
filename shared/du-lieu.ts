@@ -41,6 +41,14 @@ export const DuLieuSchema = z.object({
     bat: z.boolean(),
     dong: z.array(z.string()),
   }),
+  /** Nhãn phụ của trang (nhãn mới cho bố cục mới — CLAUDE.md §1.7). */
+  nhan: z
+    .object({
+      nguon: z.string(),
+      dinh_vi: z.string(),
+      chua_co: z.string(),
+    })
+    .optional(),
   bang_trong: z.object({
     kiem_ke: z.string(),
     thong_so: z.string(),

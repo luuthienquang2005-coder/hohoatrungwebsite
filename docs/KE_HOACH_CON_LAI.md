@@ -66,7 +66,8 @@ Tham chiếu: CLAUDE.md mục 5, 6.3; PHAN_TICH §3.4.
 
 ## Giai đoạn 8 — Dữ liệu, Sổ mâu thuẫn, Hạ du, thước mực nước
 
-- [ ] 8.1 Dữ liệu & độ tin cậy: bảng nguồn địa hình (nguyên văn), nguồn + định vị BIM, mức trưởng thành, bảng "chưa có" có trạng thái rỗng rõ ràng, "Hệ thống không làm" hiển thị đầy đủ. Xong khi: test so chữ với content/.
+- [x] 8.1 Dữ liệu & độ tin cậy: bảng nguồn địa hình (nguyên văn), nguồn + định vị BIM, mức trưởng thành, bảng "chưa có" có trạng thái rỗng rõ ràng, "Hệ thống không làm" hiển thị đầy đủ. Xong khi: test so chữ với content/.
+  - Kết quả: trang `#/dulieu` mới (`src/pages/du-lieu.tsx` + `du-lieu.css`), thay trang chờ. Bảng nguồn địa hình **nguyên văn** cho cả 4 bộ (Trên cạn/Dưới nước/Ghép, tên tệp + ghi chú xử lý từ `dia-hinh.json`); nguồn + định vị BIM; 5 mức trưởng thành + ghi chú D8 + căn cứ đề xuất; **"Hệ thống không làm" hiển thị đầy đủ** (bản gốc bị CSS ẩn); khối "chưa có" có trạng thái rỗng rõ ràng thay bảng trống. Nhãn mới `nhan.nguon/dinh_vi/chua_co` thêm vào schema + seed + content. `tests/e2e/du-lieu.spec.ts` **7/7 xanh** — so từng chữ với `content/`, gồm ca 390 px không tràn ngang. `npm run verify` xanh.
 - [ ] 8.2 Sổ mâu thuẫn (ngăn kéo có kiểu dáng, đọc content/so-mau-thuan.json, số mục trên menu) + Cổng hạ du `#hadu` (nội dung gốc, ẩn khỏi menu theo content/site.json). Xong khi: e2e mở/đóng ngăn kéo; `#hadu` mở được.
 - [ ] 8.3 Thước mực nước cạnh sidebar (mốc từ content/cao-trinh.json + mực nước đang xem, nhấp mốc để đặt) + đưa ghi chú `.note` của bản gốc vào nút ⓘ/tooltip. Xong khi: axe không lỗi nghiêm trọng; điều khiển được bằng bàn phím.
 

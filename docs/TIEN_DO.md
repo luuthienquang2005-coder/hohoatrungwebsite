@@ -362,6 +362,14 @@ Các phép vi sai tất định cho `lin`/`interp`/`xHit`/`simulateFlood`/thốn
 - Ảnh soát: **có mạng** thấy nền vệ tinh quanh mô hình; **chặn toàn bộ arcgisonline/OSM** thì nền tự ẩn, cảnh + minimap vẫn chạy, **0 pageerror**.
 - E2E mới 4 ca (bật/tắt nền; chặn tile; ghim → WebGIS giữ `?x=&y=`; WebGIS rê chuột → liên kết về `#/antoan?x=&y=`); `npm run verify` xanh.
 
+### Bước 8.1 — Dữ liệu & độ tin cậy (2026-12-02)
+- Trang `#/dulieu` mới, thay trang chờ: `src/pages/du-lieu.tsx` + `src/styles/du-lieu.css`.
+- **Bảng nguồn địa hình nguyên văn** cho cả 4 bộ (Trên cạn / Dưới nước / Ghép) — tên tệp `.las` và câu ghi chú xử lý lấy thẳng từ `content/dia-hinh.json`, không chép lại chữ.
+- Nguồn + định vị mô hình BIM; bảng **5 mức trưởng thành** + ghi chú D8 + căn cứ đề xuất; khối **"Hệ thống không làm" hiển thị đầy đủ** (bản gốc ẩn do `.note{display:none!important}`); khối "chưa có" dùng trạng thái rỗng có viền đứt nét thay vì bảng trống không chú thích.
+- Nhãn mới `nhan.nguon`, `nhan.dinh_vi`, `nhan.chua_co` vào `shared/du-lieu.ts`, `tools/seed-content.mjs` và `content/du-lieu.json` (không có chuỗi tiếng Việt viết cứng trong component).
+- `tests/e2e/du-lieu.spec.ts` (mới, 7 ca): tiêu đề + đề mục; bảng nguồn 4 bộ so theo **chỉ số khối** (vì "Địa hình năm 2026" là chuỗi con của "Đập đất năm 2026"), đúng cột, đúng từng câu ghi chú và tên tệp; nguồn/định vị BIM; 5 mức trưởng thành; "Hệ thống không làm" đủ số dòng; trạng thái rỗng; 390 px không tràn ngang và không lỗi console. **7/7 xanh.**
+- `npm run verify` xanh (237 unit + 129 golden).
+
 ### Chưa làm (sang giai đoạn 9)
 - Xem 360° từng hạng mục, ghi hình WebM: thuộc giai đoạn 9 (Trình chiếu, 360°, xuất ảnh/video).
 

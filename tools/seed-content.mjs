@@ -1047,6 +1047,11 @@ writeJson('content/du-lieu.json', {
       'Không thay kiểm định an toàn đập theo quy định.',
     ],
   },
+  nhan: {
+    nguon: 'Nguồn',
+    dinh_vi: 'Định vị',
+    chua_co: 'Chưa có dữ liệu',
+  },
   bang_trong: {
     kiem_ke: 'Chưa kiểm kê thành phần hồ chứa',
     thong_so: 'Chưa có thông số',
