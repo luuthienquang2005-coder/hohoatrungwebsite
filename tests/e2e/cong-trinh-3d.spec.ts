@@ -350,3 +350,60 @@ test.describe('Công trình 3D — điểm nóng, mực nước dùng chung, bot
     expect((page as Page & { __loi?: string[] }).__loi ?? []).toEqual([]);
   });
 });
+
+/**
+ * Bước 9.3 — Xem 360° (CLAUDE.md §6.2).
+ * Quay vòng quanh tâm hộp bao, chỉnh tốc độ, dừng khi chạm, thanh phương vị/độ cao.
+ */
+test.describe('Công trình 3D — Xem 360°', () => {
+  test('bật 360° quanh tâm hộp bao: phương vị chạy, thanh góc hiện, tắt được', async ({ page }) => {
+    await vaoCt3d(page);
+    /* Nhãn đổi giữa "Xem 360°" và "Dừng xoay 360°" → bắt theo cụm 360°. */
+    const nut = page.locator('.ct-seg button', { hasText: '360°' });
+    await expect(nut).toBeVisible();
+    await expect(page.locator('.ct-360')).toBeHidden();
+
+    await nut.click();
+    await expect(nut).toHaveAttribute('aria-pressed', 'true');
+    const thanh = page.locator('.ct-360');
+    await expect(thanh).toBeVisible();
+    await expect(thanh.getByLabel(/Phương vị/)).toBeVisible();
+    await expect(thanh.getByLabel(/Độ cao/)).toBeVisible();
+    await expect(thanh.getByLabel(/Tốc độ/)).toBeVisible();
+
+    /* Phương vị phải thay đổi sau một nhịp quay (12°/giây mặc định). */
+    const pv0 = Number(await thanh.getByLabel(/Phương vị/).inputValue());
+    await page.waitForTimeout(1200);
+    const pv1 = Number(await thanh.getByLabel(/Phương vị/).inputValue());
+    expect(pv1).not.toBe(pv0);
+
+    /* Tắt bằng chính nút: thanh ẩn, trạng thái nhả. */
+    await nut.click();
+    await expect(thanh).toBeHidden();
+    expect((page as Page & { __loi?: string[] }).__loi ?? []).toEqual([]);
+  });
+
+  test('tốc độ chỉnh được; chạm cảnh tự dừng 360°', async ({ page }) => {
+    await vaoCt3d(page);
+    await page.locator('.ct-seg button', { hasText: '360°' }).click();
+    const thanh = page.locator('.ct-360');
+    await expect(thanh).toBeVisible();
+
+    const tocDo = thanh.getByLabel(/Tốc độ/);
+    await tocDo.fill('30');
+    await expect(thanh).toContainText('30°/s');
+
+    const canvas = page.locator('canvas.ct-cv').first();
+    const box = await canvas.boundingBox();
+    expect(box).toBeTruthy();
+    const x = (box as { x: number; width: number }).x + 100;
+    const y = (box as { y: number; height: number }).y + 100;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 60, y + 10, { steps: 6 });
+    await page.mouse.up();
+    await expect(page.locator('.ct-seg button', { hasText: '360°' })).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('.ct-360')).toBeHidden();
+    expect((page as Page & { __loi?: string[] }).__loi ?? []).toEqual([]);
+  });
+});

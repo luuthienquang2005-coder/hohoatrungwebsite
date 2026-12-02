@@ -142,6 +142,10 @@ export const CongTrinh3dSchema = z.object({
     chup_4k: z.string(),
     xem_360: z.string(),
     dung_xem_360: z.string(),
+    /** Thanh điều khiển xem 360° (CLAUDE.md §6.2). */
+    xem_360_phuong_vi: z.string(),
+    xem_360_do_cao: z.string(),
+    xem_360_toc_do: z.string(),
     vat_lieu: z.string(),
     cau_kien: z.string(),
     tong_ket: z.string(),

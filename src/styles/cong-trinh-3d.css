@@ -935,3 +935,42 @@
     display: none;
   }
 }
+
+/* ---------- Xem 360°: thanh phương vị / độ cao / tốc độ (bước 9.3) ---------- */
+.ct-360 {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  background: var(--surface-2);
+}
+
+.ct-360[hidden] {
+  display: none;
+}
+
+.ct-360-dong {
+  display: grid;
+  gap: 2px;
+  font-size: var(--fs-1);
+  color: var(--ink-2);
+}
+
+.ct-360-dong > span {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+.ct-360-dong b {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.ct-360-dong input[type='range'] {
+  width: 100%;
+  accent-color: var(--accent);
+}

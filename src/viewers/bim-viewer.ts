@@ -268,6 +268,10 @@ export class BimViewer {
   private mvis: Record<string, boolean> = {};
   private tod: string;
   private spin = false;
+  /** Xem 360° quanh tâm hộp bao (CLAUDE.md §6.2) — vòng lặp riêng, tốc độ bậc/giây. */
+  private quay360 = false;
+  private qTocDo = 0;
+  private qLuc = 0;
   private tour: { t: number; i: number; seq: string[] } | null = null;
   private selMesh: THREE.Mesh | null = null;
 
@@ -550,6 +554,8 @@ export class BimViewer {
 
   /** Tách lẻ một hạng mục (`''` = toàn bộ) — nguyên văn `setSolo()`. */
   setSolo(g: string): void {
+    /* Đổi hạng mục thì tâm quay đổi theo: dừng 360° để không quay quanh tâm cũ. */
+    if (this.quay360) this.setQuay360(false);
     this.solo = g;
     this.vis();
     this.bay(g);
@@ -712,6 +718,68 @@ export class BimViewer {
 
   get dangXoay(): boolean {
     return this.spin;
+  }
+
+  /**
+   * Xem 360° (CLAUDE.md §6.2): quay vòng quanh TÂM HỘP BAO của hạng mục đang tách lẻ
+   * (hoặc toàn bộ), giữ nguyên góc nâng. Tự cộng góc phương vị mỗi khung hình (không dùng
+   * `OrbitControls.autoRotate` để tốc độ không phụ thuộc FPS và để dừng lại được ngay
+   * khi người dùng chạm). `tocDo` = số bậc/giây.
+   */
+  setQuay360(bat: boolean, tocDo = 12): void {
+    this.quay360 = bat;
+    this.qTocDo = tocDo * (Math.PI / 180); // rad/giây
+    if (!bat) {
+      cancelAnimationFrame(this.raf);
+      this.xinVe();
+      return;
+    }
+    this.setXoay(false);
+    const box = this.hopBao(this.solo);
+    if (box) {
+      /* Giữ khoảng cách & góc nâng hiện tại, chỉ dời tâm quay về tâm hộp bao. */
+      const off = this.cam.position.clone().sub(this.ct.target);
+      this.ct.target.copy(box.center);
+      this.cam.position.copy(box.center).add(off);
+      this.ct.update();
+    }
+    this.qLuc = performance.now();
+    this.vongXoay();
+  }
+
+  get dangQuay360(): boolean {
+    return this.quay360;
+  }
+
+  /** Đổi tốc độ quay khi đang chạy (bậc/giây). */
+  setTocDoQuay(tocDo: number): void {
+    this.qTocDo = Math.max(0, tocDo) * (Math.PI / 180);
+  }
+
+  /** Góc phương vị / độ cao hiện tại của camera quanh tâm (độ). */
+  gocQuay(): { phuongVi: number; doCao: number } {
+    const off = this.cam.position.clone().sub(this.ct.target);
+    const phuongVi = ((Math.atan2(off.x, -off.y) * 180) / Math.PI + 360) % 360;
+    const doCao = (Math.asin(Math.max(-1, Math.min(1, off.z / Math.max(1e-6, off.length())))) * 180) / Math.PI;
+    return { phuongVi, doCao };
+  }
+
+  /**
+   * Đặt góc nhìn quanh tâm bằng thanh kéo phương vị/độ cao.
+   * Không bay từng bước — camera nhảy theo ngón tay, mượt như cam kéo thủ công.
+   */
+  datGocQuay(phuongVi: number, doCao: number): void {
+    const off = this.cam.position.clone().sub(this.ct.target);
+    const r = off.length();
+    const pv = (phuongVi * Math.PI) / 180;
+    const dc = (Math.max(-89, Math.min(89, doCao)) * Math.PI) / 180;
+    this.cam.position.set(
+      this.ct.target.x + r * Math.cos(dc) * Math.sin(pv),
+      this.ct.target.y - r * Math.cos(dc) * Math.cos(pv),
+      this.ct.target.z + r * Math.sin(dc),
+    );
+    this.ct.update();
+    this.xinVe();
   }
 
   /** Tham quan: toàn cảnh → 4 hạng mục → toàn cảnh (bản gốc `$('bTour')`). */
@@ -1898,10 +1966,16 @@ export class BimViewer {
   }
 
   private onHuongDoi: (k: string | null) => void = () => undefined;
+  private onQuay360Dung: (() => void) | null = null;
 
   /** Đăng ký khi hướng nhìn đổi (để trang tô nút đang chọn). */
   datOnHuongDoi(f: (k: string | null) => void): void {
     this.onHuongDoi = f;
+  }
+
+  /** Đăng ký khi 360° tự dừng vì người dùng chạm cảnh (để trang tắt nút). */
+  datOnQuay360Dung(f: () => void): void {
+    this.onQuay360Dung = f;
   }
 
   /** Mũi tên lật 90° — nguyên văn `roll()`. */
@@ -1999,7 +2073,23 @@ export class BimViewer {
   }
 
   private vongXoay = (): void => {
-    if (this.huy || !this.spin) {
+    if (this.huy) {
+      this.xinVe();
+      return;
+    }
+    if (this.quay360) {
+      /* 360°: cộng phương vị theo thời gian thực (rad/giây) — không phụ thuộc FPS. */
+      const luc = performance.now();
+      const dt = Math.min(0.1, Math.max(0, (luc - this.qLuc) / 1000));
+      this.qLuc = luc;
+      if (dt > 0) {
+        const g = this.gocQuay();
+        this.datGocQuay(g.phuongVi + (this.qTocDo * dt * 180) / Math.PI, g.doCao);
+      }
+      this.raf = requestAnimationFrame(this.vongXoay);
+      return;
+    }
+    if (!this.spin) {
       this.xinVe();
       return;
     }
@@ -2019,6 +2109,13 @@ export class BimViewer {
       cancelAnimationFrame(this.rafBay);
       this.dungThamQuan();
       this.setXoay(false);
+      /* Chạm/kéo chuột là dừng hẳn 360° (CLAUDE.md §6.2) — cờ phải tắt ở viewer để trang nút
+         cập nhật đúng trạng thái qua `dangQuay360`. */
+      if (this.quay360) {
+        this.quay360 = false;
+        cancelAnimationFrame(this.raf);
+        this.onQuay360Dung?.();
+      }
       this.opt.onHover(null);
     });
     el.addEventListener('webglcontextlost', (e) => e.preventDefault(), { signal });

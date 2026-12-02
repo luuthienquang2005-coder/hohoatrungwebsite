@@ -168,6 +168,9 @@ function CtKhoi({ ct, dh, gt, wg, ui }: CtKhoiProps) {
   const [diaHinh, setDiaHinh] = useState(true);
   const [matNuoc, setMatNuoc] = useState(true);
   const [xoay360, setXoay360] = useState(false);
+  /** Tốc độ quay 360° (bậc/giây) và góc hiện tại của camera quanh tâm hộp bao. */
+  const [tocDo360, setTocDo360] = useState(12);
+  const [gocQuay, setGocQuay] = useState({ phuongVi: 0, doCao: 30 });
   /** Hướng nhìn đang chọn (nút trong nhóm "Hướng nhìn"), nguyên văn `.on` của bản gốc. */
   const [huongDang, setHuongDang] = useState('3d');
 
@@ -448,6 +451,8 @@ function CtKhoi({ ct, dh, gt, wg, ui }: CtKhoiProps) {
       v.datOnDiemCat(() => void tinhCat());
       /* Mũi tên lật trên ViewCube đổi hướng nhìn → đồng bộ nút trong nhóm "Hướng nhìn". */
       v.datOnHuongDoi((k) => setHuongDang(k ?? '3d'));
+      /* 360° tự dừng khi người dùng chạm cảnh (CLAUDE.md §6.2) — tắt nút cho khớp. */
+      v.datOnQuay360Dung(() => setXoay360(false));
     }
     const nap = napRef;
     return () => {
@@ -705,17 +710,53 @@ function CtKhoi({ ct, dh, gt, wg, ui }: CtKhoiProps) {
     else viewerRef.current?.nhinTheo(khoa);
   };
 
+  /**
+   * Xem 360° (CLAUDE.md §6.2): quay quanh tâm hộp bao hạng mục đang chọn.
+   * Tốc độ chỉnh bằng `tocDo360` (bậc/giây); chạm/kéo cảnh hoặc tách hạng mục khác thì dừng.
+   */
   const quay360 = () => {
     const v = viewerRef.current;
     if (!v) return;
     if (xoay360) {
-      v.setXoay(false);
+      v.setQuay360(false);
       setXoay360(false);
+      syncGoc();
       return;
     }
-    v.setXoay(true);
+    v.setQuay360(true, tocDo360);
     setXoay360(true);
+    syncGoc();
   };
+
+  /** Đọc lại góc phương vị/độ cao từ viewer (gọi sau mỗi lần đổi trạng thái hoặc trong lúc kéo). */
+  const syncGoc = () => {
+    const v = viewerRef.current;
+    if (!v) return;
+    const g = v.gocQuay();
+    setGocQuay({ phuongVi: Math.round(g.phuongVi), doCao: Math.round(g.doCao) });
+  };
+
+  const datGoc = (phuongVi: number, doCao: number) => {
+    viewerRef.current?.datGocQuay(phuongVi, doCao);
+    setGocQuay({ phuongVi: Math.round(phuongVi), doCao: Math.round(doCao) });
+  };
+
+  const doiTocDo = (v: number) => {
+    setTocDo360(v);
+    if (xoay360) viewerRef.current?.setTocDoQuay(v);
+  };
+
+  /* Trong lúc quay, cập nhật thanh phương vị/độ cao theo camera thật (100 ms một lần). */
+  useEffect(() => {
+    if (!xoay360) return;
+    const id = window.setInterval(() => {
+      const v = viewerRef.current;
+      if (!v) return;
+      const g = v.gocQuay();
+      setGocQuay({ phuongVi: Math.round(g.phuongVi), doCao: Math.round(g.doCao) });
+    }, 100);
+    return () => window.clearInterval(id);
+  }, [xoay360]);
 
   /* ---------- thanh chia / bottom sheet ---------- */
 
@@ -972,6 +1013,10 @@ function CtKhoi({ ct, dh, gt, wg, ui }: CtKhoiProps) {
           batThamQuan={batThamQuan}
           xoay360={xoay360}
           quay360={quay360}
+          tocDo360={tocDo360}
+          doiTocDo={doiTocDo}
+          gocQuay={gocQuay}
+          datGoc={datGoc}
           chup4k={() => void chup4k()}
           chonHuong={chonHuong}
           huongDang={huongDang}
@@ -1022,6 +1067,10 @@ interface KhungCtProps {
   batThamQuan: () => void;
   xoay360: boolean;
   quay360: () => void;
+  tocDo360: number;
+  doiTocDo: (v: number) => void;
+  gocQuay: { phuongVi: number; doCao: number };
+  datGoc: (phuongVi: number, doCao: number) => void;
   chup4k: () => void;
   chonHuong: (k: string) => void;
   huongDang: string;
@@ -1068,6 +1117,10 @@ const KhungCt = memo(function KhungCt({
   batThamQuan,
   xoay360,
   quay360,
+  tocDo360,
+  doiTocDo,
+  gocQuay,
+  datGoc,
   chup4k,
   chonHuong,
   huongDang,
@@ -1160,6 +1213,51 @@ const KhungCt = memo(function KhungCt({
           <Camera size={13} aria-hidden />
           {n.chup_4k}
         </button>
+      </div>
+      {/* Xem 360° — thanh phương vị/độ cao + tốc độ (CLAUDE.md §6.2). Chỉ hiện khi đang quay. */}
+      <div className="ct-360" hidden={!xoay360}>
+        <label className="ct-360-dong">
+          <span>
+            {n.xem_360_phuong_vi} <b>{gocQuay.phuongVi}°</b>
+          </span>
+          <input
+            type="range"
+            min={0}
+            max={359}
+            step={1}
+            value={gocQuay.phuongVi}
+            aria-label={n.xem_360_phuong_vi}
+            onChange={(e) => datGoc(Number(e.currentTarget.value), gocQuay.doCao)}
+          />
+        </label>
+        <label className="ct-360-dong">
+          <span>
+            {n.xem_360_do_cao} <b>{gocQuay.doCao}°</b>
+          </span>
+          <input
+            type="range"
+            min={-60}
+            max={89}
+            step={1}
+            value={gocQuay.doCao}
+            aria-label={n.xem_360_do_cao}
+            onChange={(e) => datGoc(gocQuay.phuongVi, Number(e.currentTarget.value))}
+          />
+        </label>
+        <label className="ct-360-dong">
+          <span>
+            {n.xem_360_toc_do} <b>{vn(tocDo360, 0)}°/s</b>
+          </span>
+          <input
+            type="range"
+            min={3}
+            max={45}
+            step={1}
+            value={tocDo360}
+            aria-label={n.xem_360_toc_do}
+            onChange={(e) => doiTocDo(Number(e.currentTarget.value))}
+          />
+        </label>
       </div>
       <label className="ct-ck">
         <input type="checkbox" checked={diemNongBat} onChange={(e) => doiDiemNong(e.currentTarget.checked)} />

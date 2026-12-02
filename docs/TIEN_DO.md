@@ -401,7 +401,15 @@ Các phép vi sai tất định cho `lin`/`interp`/`xHit`/`simulateFlood`/thốn
 - `src/engine/trinh-chieu.ts` (thuần): `phanGiaiChuThich`, `bieuThucTrong`, `bieuThucThieu`, `traDuong`, `duongCanh`/`hashCanh`, `canhTheoPhim`.
 - `tests/unit/trinh-chieu.test.ts` (mới, **15 ca**): mọi biểu thức trỏ khoá có thật; tham số cảnh trỏ dữ liệu có thật; định dạng số kiểu VN (mặc định 2 lẻ, `| n` chỉ định, khoá thiếu để nguyên); D1 (MNDGC 43,26); hash tất định; phím kẹp hai đầu và chỉ tới cảnh có thật.
 
-### Chưa làm (sang bước 9.3–9.5)
+### Bước 9.3 — Xem 360° từng hạng mục và toàn bộ (2026-12-02)
+- `BimViewer` thêm `setQuay360(bat, tocDo)`, `setTocDoQuay`, `gocQuay()`, `datGocQuay(pv, dc)`, `datOnQuay360Dung`. Vòng lặp **tự cộng góc phương vị theo thời gian thực** (rad/giây) chứ không dùng `OrbitControls.autoRotate`: tốc độ không phụ thuộc FPS và tắt là dừng ngay.
+- Quay quanh **tâm hộp bao** của hạng mục đang tách lẻ (hoặc toàn bộ); khi bật, tâm quay dời về tâm hộp bao nhưng giữ khoảng cách và góc nâng.
+- **Dừng khi chạm**: sự kiện `start` của OrbitControls (kéo xoay / chạm) tắt cờ 360° trong viewer và gọi callback để trang nhả nút. Đổi hạng mục cũng dừng 360° (tâm quay đổi).
+- Trang Công trình 3D: nút "Xem 360°"/"Dừng xoay 360°" nối đúng; khối `.ct-360` với ba thanh trượt — **phương vị 0–359°**, **độ cao góc nhìn −60…89°**, **tốc độ 3–45 °/s**; phương vị/độ cao cập nhật theo camera thật trong lúc quay (100 ms).
+- Nhãn mới `xem_360_phuong_vi`, `xem_360_do_cao`, `xem_360_toc_do` trong `shared/cong-trinh-3d.ts`, seed và `content/cong-trinh-3d.json`.
+- `tests/e2e/cong-trinh-3d.spec.ts` **16/16 xanh**, thêm 2 ca: (1) bật 360° → thanh hiện đủ ba thanh trượt, phương vị đổi sau 1,2 s, tắt được; (2) đặt 30°/s, kéo chuột trên sân khấu → nút nhả `aria-pressed=false`, thanh ẩn, **0 pageerror**. `npm run verify` và `npm run build` xanh.
+
+### Chưa làm (sang bước 9.4–9.5)
 
 ---
 
