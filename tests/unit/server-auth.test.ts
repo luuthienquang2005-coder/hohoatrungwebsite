@@ -80,7 +80,7 @@ describe('server API — đăng nhập, CSRF, khóa tạm', () => {
   it('đăng nhập sai bị từ chối; thiếu CSRF khi lưu nháp bị 403; đúng CSRF và zod hợp lệ thì 200', async () => {
     const app = await taoApp();
     try {
-      await app.inject({ method: 'POST', url: '/api/admin', payload: { ten: 'admin', mat_khau: MAT_KHAU } });
+      await taoAdmin(app.htDb, 'admin', MAT_KHAU);
 
       const sai = await app.inject({ method: 'POST', url: '/api/login', payload: { ten: 'admin', mat_khau: 'sai-mat-khau' } });
       expect(sai.statusCode).toBe(401);
@@ -150,7 +150,7 @@ describe('server API — đăng nhập, CSRF, khóa tạm', () => {
     datLaiDem();
     const app = await taoApp();
     try {
-      await app.inject({ method: 'POST', url: '/api/admin', payload: { ten: 'admin', mat_khau: MAT_KHAU } });
+      await taoAdmin(app.htDb, 'admin', MAT_KHAU);
       let cuoi = 0;
       for (let i = 0; i < 6; i += 1) {
         const r = await app.inject({ method: 'POST', url: '/api/login', payload: { ten: 'admin', mat_khau: 'sai' } });

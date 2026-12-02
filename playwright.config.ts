@@ -22,7 +22,19 @@ export default defineConfig({
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1920, height: 1080 } } }],
+  /* Quản trị cần máy chủ thật (API + content/) — chạy trên `vite preview` của bản build. */
+  projects: [
+    {
+      name: 'chromium',
+      testIgnore: ['**/quan-tri.spec.ts'],
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1920, height: 1080 } },
+    },
+    {
+      name: 'server',
+      testMatch: ['**/quan-tri.spec.ts'],
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1920, height: 1080 }, baseURL: 'http://127.0.0.1:4390' },
+    },
+  ],
   webServer: {
     // Gọi thẳng Node + vite (không qua npm) để chạy được cả khi npm không có trong PATH (Windows).
     command: 'node node_modules/vite/bin/vite.js --port 4173 --strictPort',

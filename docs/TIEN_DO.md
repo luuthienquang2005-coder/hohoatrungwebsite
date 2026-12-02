@@ -438,7 +438,16 @@ Các phép vi sai tất định cho `lin`/`interp`/`xHit`/`simulateFlood`/thốn
 - `npm run check:contrast`: **152/152 cặp đạt WCAG AA ở 4 chế độ** (sáng/tối × thường/máy chiếu).
 - `tests/e2e/trinh-chieu.spec.ts` **11/11 xanh**, thêm 2 ca cho máy chiếu: chạy hết 9 cảnh ở **1024×768** và ở **1920×1080**, kiểm `.tc-dau` không còn nền bán trong suốt, `backdrop-filter: none`, và 0 pageerror/console error. `npm run verify` (252 unit + 129 golden) và `npm run build` xanh.
 
-### Chưa làm (sang giai đoạn 10)
+### Bước 10.3 — trang quản trị `#/quan-tri` (2026-12-02)
+- `src/pages/quan-tri.tsx` (tải lười; ẩn ở bản offline qua `VITE_OFFLINE=1`), `src/admin/schema-form.tsx` + `schema-form-util.ts` (form sinh từ cấu trúc zod v4, có JSON cho trường lạ), `src/admin/quan-tri-client.ts`, `src/admin/quan-tri-nhan.ts`, `src/styles/quan-tri.css`.
+- Bảng điều khiển: 14 tài liệu (chấm đánh dấu tài liệu có sửa) · sửa / xem trước JSON · **lưu nháp** (site chưa đổi) · **xuất bản** · lịch sử + so sánh + tải bản + khôi phục · nhật ký · sao lưu zip · đổi mật khẩu.
+- Server phục vụ `/content/` **trực tiếp từ đĩa** (`fastifyStatic` prefix `/content/`), nên xuất bản là trang công khai đọc được ngay, không cần build lại.
+- **Lỗ hổng đã gỡ:** route `POST /api/admin` cho phép bất kỳ ai trên mạng tạo tài khoản quản trị → đã xoá; tài khoản chỉ tạo tại máy chủ bằng `npm run admin:create`. Test chuyển sang `taoAdmin(app.htDb, …)`.
+- **Ba lỗi thật đã sửa:** POST rỗng gắn `Content-Type: application/json` → Fastify 400 (nay chỉ gắn khi có body); `tomTat()` ném lỗi khi một khoá chỉ có ở một bên so sánh (`JSON.stringify(undefined)`) làm cả khối trắng (nay "—"); phiên bản 1 lưu nội dung thô còn nháp qua zod → **52 khác biệt giả** (nay `khoiTao()` chuẩn hoá seed qua zod, đúng 1).
+- `playwright.config.ts`: thêm project `server` cho `quan-tri.spec.ts` (máy chủ Fastify thật trên `dist/`, `content/` là bản sao tạm), project `chromium` bỏ qua tệp này.
+- `tests/e2e/quan-tri.spec.ts` **3/3 xanh** (sửa chữ → xem trước → nháp → xuất bản → trang công khai đổi; lịch sử so sánh đúng 1 khác biệt + khôi phục; nhật ký 3 thao tác). **Toàn bộ e2e 118/118 xanh**; `npm test` 268/268; lint/typecheck/build sạch.
+
+### Chưa làm (sang bước 10.4)
 
 ---
 

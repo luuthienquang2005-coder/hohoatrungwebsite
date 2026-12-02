@@ -16,7 +16,6 @@
  *   POST /api/restore/:id       — khôi phục một bản
  *   GET  /api/audit             — nhật ký
  *   GET  /api/backup            — tải zip sao lưu nội dung
- *   POST /api/admin             — tạo tài khoản (chỉ chạy từ máy qua `npm run admin:create`)
  *
  * Khác với trang quản trị: `#/quan-tri` là bundle front-end tải lười, **không có trong bản offline**.
  */
@@ -41,7 +40,6 @@ import {
   ngauNhien,
   kiemMatKhau,
   bam,
-  taoAdmin,
   taoPhien,
   xoaPhien,
   xoaSai,
@@ -190,7 +188,9 @@ const COOKIE = 'ht_sid';
 export async function taoServer(o: ServerOptions) {
   const db = moDb(o.dbFile ?? path.join(import.meta.dirname, 'data.db'));
   const store = new ContentStore(db, o.contentDir);
-  store.khoiTao(process.env.HT_ADMIN_TEN ?? 'Hệ thống');
+  /* Chuẩn hoá seed qua zod trước khi lưu phiên bản 1 — để bản gốc và mọi bản nháp dùng CÙNG
+     dạng (giá trị mặc định của zod đã điền), so sánh không báo khác biệt giả. */
+  store.khoiTao(process.env.HT_ADMIN_TEN ?? 'Hệ thống', (nd) => kiemNoiDung(nd).duLieu);
 
   const app = Fastify({ logger: o.logger ?? false, bodyLimit: 32 * 1024 * 1024 });
 
@@ -198,6 +198,10 @@ export async function taoServer(o: ServerOptions) {
   await app.register(helm, { secure: o.secure, mapOrigins: o.mapOrigins });
   await app.register(rateLimit, { max: 300, timeWindow: '1 minute' });
   await app.register(multipart, { limits: { fileSize: 200 * 1024 * 1024 } });
+
+  /* `content/` phục vụ TRỰC TIẾP từ đĩa (xuất bản xong là site đổi ngay, không cần build lại).
+     `dist/content` (bản chép lúc build) KHÔNG được dùng ở bản online. */
+  await app.register(fastifyStatic, { root: o.contentDir, prefix: '/content/', decorateReply: false });
 
   if (o.distDir && fs.existsSync(o.distDir)) {
     await app.register(fastifyStatic, { root: o.distDir, prefix: '/' });
@@ -352,16 +356,10 @@ export async function taoServer(o: ServerOptions) {
       .send(zip);
   });
 
-  app.post('/api/admin', async (req, reply) => {
-    const b = (req.body ?? {}) as { ten?: string; mat_khau?: string };
-    if (!b.ten || !b.mat_khau) return reply.code(400).send({ loi: 'Thiếu tên hoặc mật khẩu' });
-    try {
-      const id = await taoAdmin(db, b.ten, b.mat_khau);
-      return reply.send({ ok: true, id });
-    } catch (e) {
-      return reply.code(400).send({ loi: (e as Error).message });
-    }
-  });
+  /**
+   * KHÔNG có route tạo tài khoản: tài khoản chỉ tạo tại máy chủ bằng `npm run admin:create`
+   * (CLAUDE.md §9). Một route như vậy sẽ cho bất kỳ ai trên mạng tự tạo quyền quản trị.
+   */
 
   /** Phiên + CSRF dùng chung cho các route quản trị (test gọi trực tiếp). */
   app.decorate('htStore', store);

@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { TAI_LIEU } from '../../server/content-store.ts';
+import { taoAdmin } from '../../server/auth.ts';
 
 /**
  * Bước 10.2 — API nội dung qua HTTP: bản nháp → xuất bản (ghi `content/*.json`) → so sánh →
@@ -16,7 +17,7 @@ async function dungMoiTruong() {
   for (const k of TAI_LIEU) fs.copyFileSync(path.join(ROOT, 'content', `${k}.json`), path.join(dir, `${k}.json`));
   const { taoServer } = await import('../../server/api.ts');
   const app = await taoServer({ contentDir: dir, dbFile: ':memory:' });
-  await app.inject({ method: 'POST', url: '/api/admin', payload: { ten: 'admin', mat_khau: MAT_KHAU } });
+  await taoAdmin(app.htDb, 'admin', MAT_KHAU);
   const login = await app.inject({ method: 'POST', url: '/api/login', payload: { ten: 'admin', mat_khau: MAT_KHAU } });
   const csrf = (login.json() as { csrf: string }).csrf;
   const sid = login.cookies.find((c) => c.name === 'ht_sid')?.value as string;

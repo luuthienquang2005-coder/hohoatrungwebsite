@@ -30,3 +30,4 @@ Thumbs.db
 
 # thư mục tạm do test backend tạo
 tests/unit/tmp-*/
+tests/e2e/tmp-*/

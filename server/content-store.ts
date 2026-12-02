@@ -70,10 +70,18 @@ export class ContentStore {
   }
 
   /** Lần chạy đầu: nhập `content/` làm phiên bản 1 + bản nháp ban đầu. */
-  khoiTao(nguoi = 'Hệ thống'): void {
+  /**
+   * Lần chạy đầu: nhập `content/` làm phiên bản 1 + bản nháp ban đầu.
+   *
+   * `chuanHoa` (tuỳ chọn) phải cho nội dung đi qua zod trước khi lưu — nếu không, phiên bản 1
+   * giữ giá trị THÔ của tệp còn bản nháp sau đó đã được zod điền mặc định, và mọi lần so sánh
+   * sẽ báo hàng chục "khác biệt" giả (lỗi gặp thật ở bước 10.3).
+   */
+  khoiTao(nguoi = 'Hệ thống', chuanHoa?: (nd: NoiDung) => NoiDung | null): void {
     const soBan = (this.db.prepare('SELECT COUNT(*) AS n FROM version').get() as { n: number }).n;
     if (soBan > 0) return;
-    const nd = docThuMucContent(this.dir);
+    const tho = docThuMucContent(this.dir);
+    const nd = (chuanHoa && chuanHoa(tho)) || tho;
     const json = JSON.stringify(nd);
     const now = new Date().toISOString();
     this.db

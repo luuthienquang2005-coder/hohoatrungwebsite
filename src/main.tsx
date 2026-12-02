@@ -17,6 +17,8 @@ import { PageLoading, PageError } from './components/page-states.tsx';
 
 const DesignSystem = import.meta.env.DEV ? lazy(() => import('./pages/design-system.tsx')) : null;
 const NotFound = lazy(() => import('./pages/not-found.tsx'));
+/** Quản trị tải lười, KHÔNG có trong bản offline (CLAUDE.md §9, §10). */
+const QuanTri = import.meta.env.VITE_OFFLINE === '1' ? null : lazy(() => import('./pages/quan-tri.tsx'));
 
 /** Chuyển hash phẳng cũ (`#gioithieu`) → `#/gioithieu` và bí danh (`#congtrinh`). */
 function useLegacyHashRedirect() {
@@ -74,6 +76,12 @@ function App() {
                 />
               );
             })}
+            {QuanTri && (
+              <Route
+                path="/quan-tri"
+                element={<Suspense fallback={<PageLoading inline />}>{<QuanTri />}</Suspense>}
+              />
+            )}
             {DesignSystem && (
               <Route
                 path="/_ds"
