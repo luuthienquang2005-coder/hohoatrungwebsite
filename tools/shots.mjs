@@ -33,7 +33,7 @@ const port = Number(opt('--port', '4173'));
 const host = opt('--host', 'localhost');
 const base = `http://${host}:${port}`;
 
-const VIEWS = ['gioithieu', 'webgis', 'antoan', 'ct3d', 'mucnuoc', 'mophonglu', 'dulieu', 'khong-co-trang', '_ds'];
+const VIEWS = ['gioithieu', 'webgis', 'antoan', 'ct3d', 'mucnuoc', 'mophonglu', 'dulieu', 'khong-co-trang', '_ds', 'trinh-chieu'];
 const SIZES = [
   [360, 800],
   [390, 844],
@@ -45,6 +45,9 @@ const SIZES = [
   [2560, 1440],
 ];
 const THEMES = ['light', 'dark'];
+/** `--projector` chụp thêm bộ ảnh CHẾ ĐỘ MÁY CHIẾU (bước 11.4) — đủ 8 khung × 2 chủ đề. */
+const PROJECTOR = argv.includes('--projector');
+const CHE_DO = PROJECTOR ? [{ ten: 'machine-chieu', projector: true }] : [{ ten: '', projector: false }];
 
 const views = onlyView ? VIEWS.filter((v) => v === onlyView) : VIEWS;
 const sizes = onlyWidth ? SIZES.filter(([w]) => String(w) === onlyWidth) : SIZES;
@@ -84,17 +87,23 @@ const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable
 const problems = [];
 
 try {
+  for (const mode of CHE_DO)
   for (const theme of themes) {
     for (const [w, h] of sizes) {
       const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, locale: 'vi-VN' });
       // Đặt chủ đề trước khi trang chạy để không chớp.
-      await ctx.addInitScript((t) => {
-        try {
-          localStorage.setItem('ht-theme', t);
-        } catch {
-          /* ignore */
-        }
-      }, theme);
+      await ctx.addInitScript(
+        ([t, mc]) => {
+          try {
+            localStorage.setItem('ht-theme', t);
+            if (mc) localStorage.setItem('ht-projector', '1');
+            else localStorage.removeItem('ht-projector');
+          } catch {
+            /* ignore */
+          }
+        },
+        [theme, mode.projector],
+      );
       const page = await ctx.newPage();
       const errs = [];
       page.on('pageerror', (e) => errs.push('pageerror: ' + e.message));
@@ -126,7 +135,7 @@ try {
             .map((el) => `${el.tagName.toLowerCase()}.${(el.className || '').toString().split(' ')[0]}`),
         }));
 
-        const name = `${v}-${w}x${h}-${theme}.png`;
+        const name = `${v}-${w}x${h}-${theme}${mode.ten ? '-' + mode.ten : ''}.png`;
         await page.screenshot({ path: path.join(OUT, name), fullPage: true, animations: 'disabled' });
 
         if (overflow.doc > overflow.vw + 1 || overflow.offenders.length) {
@@ -139,7 +148,7 @@ try {
 
       // Xoá ảnh trang 404 khi file không tồn tại bình thường — chỉ giữ một bộ để tham chiếu.
       await ctx.close();
-      console.log(`✔ ${w}×${h} · ${theme}`);
+      console.log(`✔ ${w}×${h} · ${theme}${mode.ten ? ' · ' + mode.ten : ''}`);
     }
   }
 } finally {
