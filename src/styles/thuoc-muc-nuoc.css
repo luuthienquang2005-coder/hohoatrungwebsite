@@ -1,0 +1,104 @@
+/**
+ * thuoc-muc-nuoc.css — thước mực nước dọc cạnh sidebar (chỉ báo, không phải cảnh báo).
+ * Chỉ hiện ở màn rất rộng (≥ 1600 px) — ở 1366/1600 px thước chồng lên nội dung (đã thấy khi soát
+ * ảnh), nên hẹp hơn thì ẩn. Khi hiện, đặt trong khoảng trống bên trái nội dung.
+ */
+
+.tn {
+  position: fixed;
+  top: 50%;
+  left: calc(var(--sb-w, 216px) + 8px);
+  z-index: 30;
+  display: grid;
+  gap: 4px;
+  padding: 8px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  transform: translateY(-50%);
+  pointer-events: auto;
+}
+
+/* Chừa chỗ cho thước ở màn rất rộng để không đè nội dung (thước rộng 96 + lề). */
+@media (min-width: 1600px) {
+  .shell > .main {
+    padding-left: calc(var(--sp-5) + 112px);
+  }
+}
+
+.tn-h {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+.tn-svg {
+  display: block;
+  width: 96px;
+  height: 232px;
+  overflow: visible;
+}
+
+.tn-truc {
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
+
+.tn-nhan {
+  fill: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+
+.tn-so {
+  fill: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tn-vung {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.tn-vung:hover,
+.tn-vung:focus-visible {
+  fill: color-mix(in srgb, var(--accent) 16%, transparent);
+  outline: none;
+}
+
+.tn-vung:focus-visible {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.tn-hien-duong {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+
+.tn-hien-gia {
+  margin: 0;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1599px) {
+  .tn {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tn-vung {
+    transition: none;
+  }
+}

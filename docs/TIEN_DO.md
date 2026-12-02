@@ -377,6 +377,14 @@ Các phép vi sai tất định cho `lin`/`interp`/`xHit`/`simulateFlood`/thốn
 - **Cổng hạ du `#hadu`** (`src/pages/ha-du.tsx` + `ha-du.css`): giữ nguyên văn toàn bộ nội dung gốc; hai dòng "mực nước đo gần nhất" và "dự báo mưa 72 giờ" **giữ "—"** (không lấy mực nước đang xem — không bịa số); số khẩn cấp 112/114/115 là liên kết `tel:`; câu miễn trừ nguyên văn; màn vẫn ẩn khỏi menu theo `content/site.json`. Thay cột hẹp ~560 px của bản gốc bằng lưới hai cột dùng hết bề ngang.
 - `tests/e2e/so-mau-thuan-ha-du.spec.ts` (mới, 4 ca): nhãn menu lấy từ `site.json` (vì nhãn menu ngắn hơn tiêu đề trang); mở → `Esc` → focus trả về nút; đóng bằng X + đúng số mục; `#hadu` mở được khi ẩn khỏi menu, đúng chữ, "—" ở đúng hai khối, `tel:` đúng. **4/4 xanh**; `npm run verify` xanh.
 
+### Bước 8.3 — thước mực nước cạnh sidebar (2026-12-02)
+- `src/components/thuoc-muc-nuoc.tsx` + `src/styles/thuoc-muc-nuoc.css`, gắn trong layout: dải dọc mảnh hiện các mốc trong `content/cao-trinh.json` (bỏ `muc_nuoc_luc_bay` vì không phải mốc thiết kế) và mực nước đang xem từ store dùng chung.
+- Nhãn giãn tối thiểu 13 px giữa hai mốc (như `spread()` bản gốc) — cần cho cụm 45,60 / 44,70 / 43,62 / 43,26; vạch giữ đúng cao độ thật, chỉ nhãn dời, có vạch nối mảnh.
+- Số mực nước đang xem tách khỏi SVG, hiện thành dòng riêng dưới tiêu đề (`aria-live`) — trước đó đè lên nhãn mốc 43,26 (thấy khi soát ảnh cắt).
+- Mỗi mốc là vùng bấm 96 × 16 px có `role="button"`, `tabIndex=0`, `aria-label` đầy đủ; Enter/Space đặt mực nước. Không phải cảnh báo — chỉ là chỉ báo.
+- Chỉ hiện ở ≥ 1600 px và `.main` được chừa lề trái 112 px để thước không đè nội dung (ở 1366 px thước ẩn — đã kiểm).
+- `tests/e2e/thuoc-muc-nuoc.spec.ts` (mới, 5 ca): đủ mốc + đúng số + đúng thứ tự cao→thấp; nhấp mốc đặt mực nước và giữ khi đổi màn; điều khiển bằng Enter và Space; **axe không có vi phạm critical/serious**; ẩn ở 1366 px. **5/5 xanh**; ảnh sáng và tối đã soát; `npm run verify` xanh.
+
 ### Chưa làm (sang giai đoạn 9)
 - Xem 360° từng hạng mục, ghi hình WebM: thuộc giai đoạn 9 (Trình chiếu, 360°, xuất ảnh/video).
 
