@@ -12,6 +12,7 @@ import * as Icons from 'lucide-react';
 import { NavLink } from 'react-router';
 import { useApp } from '../app/app-ctx.ts';
 import { useContentMany } from '../content/useContentMany.ts';
+import { dataUrl } from '../content/content-registry.ts';
 import { useUi } from '../state/ui.ts';
 import { CleanLink } from './site-link.tsx';
 import type { NhomMenuT, MucMenuT } from '@shared/primitives.ts';
@@ -137,7 +138,7 @@ export function Sidebar() {
       <aside className={`sb${drawerOpen ? ' open' : ''}`} aria-label="Điều hướng chính">
         <div className="sb-head">
           <CleanLink href={site.logo.lien_ket.url} className="sb-logo" blank={site.logo.lien_ket._blank}>
-            <img src={site.logo.duong_dan} alt={site.logo.alt} width={34} height={34} />
+            <img src={dataUrl(site.logo.duong_dan)} alt={site.logo.alt} width={34} height={34} />
           </CleanLink>
           <div className="sb-title">
             <b>{site.ten}</b>

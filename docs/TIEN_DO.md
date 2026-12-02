@@ -468,7 +468,15 @@ Các phép vi sai tất định cho `lin`/`interp`/`xHit`/`simulateFlood`/thốn
 - **Chưa có ảnh chụp minh hoạ trong tài liệu** — môi trường chạy tự động này không mở được trình duyệt có giao diện để chụp màn quản trị. Tài liệu ghi rõ mô tả bằng lời; cần bổ sung ảnh khi chủ dự án chạy `npm start` trên máy thật.
 - `npm audit` và `npm audit --audit-level=high`: **0 lỗ hổng**.
 
-### Chưa làm (sang giai đoạn 11)
+### Bước 11.1 — bản offline 1 tệp (2026-12-02)
+- `src/content/nhung.ts`: kho nhúng (nội dung JSON + tệp dữ liệu base64 → `blob:`), `dataUrl()`/loader tra kho trước khi `fetch`.
+- `tools/vite-offline-nhung.mjs`: plugin sinh `virtual:ht-nhung` từ `content/` + `public/data/` (27 tệp, 6,3 MB) — chỉ bật khi `HT_OFFLINE=1`; bản thường dùng module rỗng.
+- `tools/build-offline.mjs` + `tools/offline-inline.mjs`: build `dist-offline/`, ghi `release/HoaTrung-Twin_TrinhChieu.html`, nhúng favicon data URI, cảnh báo tham chiếu ngoài.
+- **Lỗi thật đã sửa:** (1) `manualChunks` xung đột `codeSplitting:false` của plugin singlefile → Vite 8 báo lỗi build; nay offline bỏ `manualChunks`. (2) Logo sidebar trỏ `./data/logo-tlu.png` (tệp ngoài) → dùng `dataUrl`. (3) Vite 8 vẫn tách worker thành `.js` riêng → chuyển sang `import TerrainWorker from '...?worker&inline'`. (4) Favicon `<link>` không đi qua bộ nạp dữ liệu → nhúng data URI ở bước gộp.
+- Kết quả: **11,3 MB, một tệp**, `file://` chạy Giới thiệu, Địa hình 3D (0,972 / 6,00), Công trình 3D (1.172 · 231.165), **0 lỗi**. `tests/e2e/offline.spec.ts` **2/2 xanh**; `npm test` 295/295; lint/typecheck/build sạch. `dist-offline/` và `release/` đã nằm trong `.gitignore`.
+- **Chưa có màn chờ tiến độ tổng** cho bản offline (dữ liệu nhúng nên mở là có); các màn 3D tự hiện trạng thái nạp của mình.
+
+### Chưa làm (sang giai đoạn 11.2)
 
 ---
 

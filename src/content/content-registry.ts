@@ -23,6 +23,7 @@ import {
   WebgisSchema,
 } from '@shared/index.ts';
 import type { z } from 'zod';
+import { urlDuLieuNhung } from './nhung.ts';
 
 export const CONTENT_DOCS = {
   site: { file: 'site.json', schema: SiteSchema },
@@ -52,6 +53,11 @@ export function contentUrl(key: ContentKey): string {
   return `./content/${CONTENT_DOCS[key].file}`;
 }
 
+/** Tên tệp nội dung (`site.json`…) — dùng để tra kho nhúng của bản offline. */
+export function contentFile(key: ContentKey): string {
+  return CONTENT_DOCS[key].file;
+}
+
 /**
  * Thư mục dữ liệu nặng.
  *
@@ -60,5 +66,8 @@ export function contentUrl(key: ContentKey): string {
  * Không ghép `../public/`: thư mục `public/` chỉ tồn tại lúc dev, không có trong `dist/`.
  */
 export function dataUrl(rel: string): string {
+  /* Bản offline 1 tệp: dữ liệu đã nhúng sẵn → trả `blob:` thay vì đường dẫn tệp. */
+  const nhung = urlDuLieuNhung(rel);
+  if (nhung) return nhung;
   return new URL(rel.replace(/^\.\//, ''), document.baseURI).toString();
 }

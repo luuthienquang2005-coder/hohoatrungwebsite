@@ -3,6 +3,7 @@ node_modules/
 
 # đầu ra build
 dist/
+dist-offline/
 release/
 tests/visual/out/
 playwright-report/

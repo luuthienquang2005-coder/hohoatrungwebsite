@@ -9,6 +9,7 @@
  * promise trả `null` để nơi gọi bỏ qua — KHÔNG phải lỗi.
  */
 import type { EngineRequest, EngineResponse } from '../workers/engine-service.ts';
+import TerrainWorker from '../workers/terrain.worker.ts?worker&inline';
 
 /** `EngineRequest` không có `id` — id do client cấp. */
 type BoId<T> = T extends unknown ? Omit<T, 'id'> : never;
@@ -24,7 +25,9 @@ export class TerrainClient {
 
   private get w(): Worker {
     if (this.worker) return this.worker;
-    const w = new Worker(new URL('../workers/terrain.worker.ts', import.meta.url), { type: 'module' });
+    /* `?worker&inline`: Vite đóng gói mã worker vào chính bundle và tạo Blob URL lúc chạy —
+       cần cho bản offline 1 tệp (không có tệp .js phụ bên cạnh HTML). */
+    const w = new TerrainWorker();
     w.addEventListener('message', (ev: MessageEvent<EngineResponse>) => {
       const cb = this.dangCho.get(ev.data.id);
       if (!cb) return;

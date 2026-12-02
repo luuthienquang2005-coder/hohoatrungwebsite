@@ -5,7 +5,8 @@
  * đường dẫn trường (server cũng dùng chính schema này để kiểm input — CLAUDE.md §9).
  */
 
-import { CONTENT_DOCS, contentUrl, type ContentKey, type ContentTypes } from './content-registry.ts';
+import { CONTENT_DOCS, contentFile, contentUrl, type ContentKey, type ContentTypes } from './content-registry.ts';
+import { noiDungNhung } from './nhung.ts';
 
 const cache = new Map<ContentKey, unknown>();
 const inflight = new Map<ContentKey, Promise<unknown>>();
@@ -26,10 +27,15 @@ export class ContentError extends Error {
 async function fetchDoc<K extends ContentKey>(key: K): Promise<ContentTypes[K]> {
   const url = contentUrl(key);
   let raw: unknown;
+  const nhung = noiDungNhung(contentFile(key));
   try {
-    const res = await fetch(url, { cache: 'no-cache' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    raw = await res.json();
+    if (nhung != null) {
+      raw = JSON.parse(nhung);
+    } else {
+      const res = await fetch(url, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      raw = await res.json();
+    }
   } catch (err) {
     throw new ContentError(key, url, 'không tải/không phải JSON', err);
   }

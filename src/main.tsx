@@ -2,6 +2,7 @@
  * main.tsx — điểm khởi động: nạp 3 tài liệu gốc (site, ui, cao-trinh), kiểm schema,
  * rồi dựng router. Hiển thị màn hình lỗi rõ ràng nếu nội dung không hợp lệ (không trắng trang).
  */
+import 'virtual:ht-nhung';
 import { StrictMode, Suspense, lazy, useEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HashRouter, Navigate, Route, Routes } from 'react-router';
