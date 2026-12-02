@@ -10,6 +10,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Pause, Play, RotateCcw } from 'lucide-react';
+import { useSearchParams } from 'react-router';
 import type { MoPhongLuT } from '@shared/mo-phong-lu.ts';
 import { ZfvBundleSchema, type ZfvBundleT } from '@shared/dieu-tiet.ts';
 import type { UiT } from '@shared/ui.ts';
@@ -54,10 +55,16 @@ export default function MoPhongLu() {
 }
 
 function MoPhongLuKhoi({ ml, bang, ui }: { ml: MoPhongLuT; bang: ZfvBundleT; ui: UiT }) {
+  const [params] = useSearchParams();
   const khoaHopLe = useMemo(() => ml.tran.map((t) => t.khoa), [ml.tran]);
-  const [f, setF] = useState(() => docChu(KHOA.tranLu, khoaHopLe) ?? ml.mac_dinh.f);
+  /** `?tran=` (kịch bản trình chiếu) ưu tiên hơn lựa chọn đã lưu. */
+  const [f, setF] = useState(() => {
+    const q = params.get('tran');
+    if (q && khoaHopLe.includes(q)) return q;
+    return docChu(KHOA.tranLu, khoaHopLe) ?? ml.mac_dinh.f;
+  });
   const [tp, setTp] = useState(ml.mac_dinh.tp);
-  const [play, setPlay] = useState(ml.mac_dinh.play);
+  const [play, setPlay] = useState(() => params.get('play') === '1' || ml.mac_dinh.play);
   const [spd, setSpd] = useState(ml.mac_dinh.spd || ml.phat_lai.toc_do_mac_dinh);
   const chayRef = useRef(0);
   const lucRef = useRef(0);

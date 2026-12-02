@@ -16,7 +16,7 @@
 | 6 | Công trình 3D (BIM) | ✅ Xong | 2026-12-01 | Trang `#ct3d` + `BimViewer`: tách hạng mục, ViewCube/7 hướng, 4 thời điểm, xoay tự động, mặt cắt 3D (đổi chiều, PNG, khung kéo), mực nước → F/W/Q, nước qua tràn, tooltip cấu kiện, chú giải vật liệu + số cấu kiện/tam giác, Tham quan/Chụp 4K, chọn cấu kiện + "Phóng tới". Typecheck + build xanh; e2e/ảnh dồn kiểm ở giai đoạn sau. |
 | 7 | WebGIS + 3D kèm bản đồ | 🔄 Đang làm | 2026-12-01 | — |
 | 8 | Dữ liệu, Sổ mâu thuẫn, Hạ du, thước mực nước | ⏳ Chưa bắt đầu | — | Chờ D7, D8, D11. |
-| 9 | Trình chiếu, 360°, xuất ảnh/video | ⏳ Chưa bắt đầu | — | — |
+| 9 | Trình chiếu, 360°, xuất ảnh/video | 🔄 Đang làm | 2026-12-02 | 9.1 khung trình chiếu + 9.2 kịch bản 9 cảnh đã xong; còn 9.3–9.5. |
 | 10 | Backend + trang quản trị | ⏳ Chưa bắt đầu | — | Chờ câu hỏi triển khai. |
 | 11 | Offline 1 file, hiệu năng, bàn giao | ⏳ Chưa bắt đầu | — | Chờ câu hỏi máy trình chiếu. |
 
@@ -385,8 +385,23 @@ Các phép vi sai tất định cho `lin`/`interp`/`xHit`/`simulateFlood`/thốn
 - Chỉ hiện ở ≥ 1600 px và `.main` được chừa lề trái 112 px để thước không đè nội dung (ở 1366 px thước ẩn — đã kiểm).
 - `tests/e2e/thuoc-muc-nuoc.spec.ts` (mới, 5 ca): đủ mốc + đúng số + đúng thứ tự cao→thấp; nhấp mốc đặt mực nước và giữ khi đổi màn; điều khiển bằng Enter và Space; **axe không có vi phạm critical/serious**; ẩn ở 1366 px. **5/5 xanh**; ảnh sáng và tối đã soát; `npm run verify` xanh.
 
-### Chưa làm (sang giai đoạn 9)
-- Xem 360° từng hạng mục, ghi hình WebM: thuộc giai đoạn 9 (Trình chiếu, 360°, xuất ảnh/video).
+### Bước 9.1 — khung chế độ trình chiếu (2026-12-02)
+- `src/components/trinh-chieu-frame.tsx`, `src/state/trinh-chieu.ts`, `src/styles/trinh-chieu.css`; nút "Trình chiếu" ở top bar (trước đó `disabled`) nay bật được và có `aria-keyshortcuts="P"`.
+- Phím đủ theo CLAUDE.md §6.1: `→`/`PageDown`/`Space` cảnh sau, `←`/`PageUp` cảnh trước, `Home`/`End`, số `1–9`, `B` màn đen, `F` toàn màn hình, `Esc` thoát, `?` bảng phím; thêm `P` tạm dừng đồng hồ tự chuyển cảnh và `M` bật/tắt chế độ máy chiếu (đều có trong bảng phím và nút trên thanh).
+- Đồng hồ tự chuyển cảnh theo `thoi_luong_s`; dừng khi bật màn đen/bảng phím/tạm dừng.
+- **Nạp trước**: màn chờ có thanh tiến độ, tải nội dung mọi màn có trong kịch bản và tệp dữ liệu nặng của từng cảnh (địa hình theo `nam_dia_hinh`, `mucnuoc.json`/`zfv.json`, `mo-phong-lu.json`).
+- Mỗi cảnh là hash thật (`/antoan?bo=2026&z=37.15&goc=vung_dap`, `/ct3d?g=…&tod=…`, `/mophonglu?tran=p1&play=1`). `Outlet` trong `layout.tsx` dùng khoá `pathname+search` để trang đọc lại tham số — cần vì Địa hình 3D / Điều tiết hồ / Mô phỏng lũ chỉ đọc tham số trong `useState` khởi tạo.
+- Trang đích nhận thêm `?goc=` (góc nhìn đặt sẵn ở Địa hình 3D), `?tod=` (thời điểm ở Địa hình 3D + Công trình 3D), `?tran=`/`?play=` (Mô phỏng lũ), `?z=` (Điều tiết hồ).
+- **Lỗi thật đã sửa khi soát ảnh:** (1) khung trình chiếu `z-index: 90` nằm dưới pane Leaflet (400) và control (1000) nên thanh điều khiển biến mất ở WebGIS → nâng lên 2000; (2) ở 390 px caption và thanh điều khiển đè lên tiêu đề/nội dung trang → chừa đệm trên 60 px / dưới 92 px cho `.main` và cho tiêu đề một dòng (ellipsis); (3) bảng phím lặp chữ ở hai cột → cột phải chỉ nêu phím, tên thao tác lấy từ `ui.trinh_chieu.*`.
+- `tests/e2e/trinh-chieu.spec.ts` (mới, 7 ca): bật bằng nút + ẩn khung; PageDown/PageUp; `→`/`←`/`End`/`Home`; phím số + `Esc`; `B` + `?`; chuyển cảnh đổi màn + đúng hash; chạy hết 9 cảnh không lỗi console. **7/7 xanh**; `npm run verify` xanh (252 unit + 129 golden); `npm run build` và `npm run check:contrast` (152 cặp) xanh. Ảnh 1366 và 390 đã soát.
+
+### Bước 9.2 — kịch bản mặc định có biểu thức `{{…}}` (2026-12-02)
+- `content/trinh-chieu.json` do **seed** sinh (không sửa tay): 9 cảnh theo gợi ý PROMPTS.md — Giới thiệu → Vị trí trên ảnh vệ tinh → Địa hình 2026 lúc bay → Địa hình 2026 ở MNDBT → Công trình 3D toàn cảnh → Công trình 3D tràn ở MNDGC → Mô phỏng lũ P = 1 % → Z~F~V → Dữ liệu & độ tin cậy.
+- Tiêu đề cảnh chỉ dùng chuỗi có sẵn; chú thích chỉ TRÍCH bằng `{{cao_trinh.mndbt}}`, `{{cao_trinh.mnc}}`, `{{cao_trinh.mndgc}}`, `{{dia_hinh.2026.wl_bay}}` (kèm `| 1` nếu cần số lẻ). Không câu khẳng định mới.
+- `src/engine/trinh-chieu.ts` (thuần): `phanGiaiChuThich`, `bieuThucTrong`, `bieuThucThieu`, `traDuong`, `duongCanh`/`hashCanh`, `canhTheoPhim`.
+- `tests/unit/trinh-chieu.test.ts` (mới, **15 ca**): mọi biểu thức trỏ khoá có thật; tham số cảnh trỏ dữ liệu có thật; định dạng số kiểu VN (mặc định 2 lẻ, `| n` chỉ định, khoá thiếu để nguyên); D1 (MNDGC 43,26); hash tất định; phím kẹp hai đầu và chỉ tới cảnh có thật.
+
+### Chưa làm (sang bước 9.3–9.5)
 
 ---
 

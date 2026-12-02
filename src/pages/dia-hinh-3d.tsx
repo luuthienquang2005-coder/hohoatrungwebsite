@@ -157,8 +157,15 @@ function DiaHinhKhoi({ dh, cp, wg, site, ui }: DiaHinhKhoiProps) {
   const [ex, setEx] = useState(1);
   const [step, setStep] = useState(2);
   const [water, setWater] = useState(true);
-  const [tod, setTod] = useState('goc');
-  const [gocNhin, setGocNhin] = useState('');
+  const [tod, setTod] = useState(() => {
+    const q = params.get('tod');
+    return q && cp.thoi_diem.some((t) => t.khoa === q) ? q : 'goc';
+  });
+  /** Góc nhìn đặt sẵn đang chọn — `?goc=` (kịch bản trình chiếu) đặt giá trị ban đầu. */
+  const [gocNhin, setGocNhin] = useState(() => {
+    const q = params.get('goc');
+    return q && dh.goc_nhin.some((g) => g.id === q) ? q : '';
+  });
   const [ketQua, setKetQua] = useState<KetQuaNuoc | null>(null);
   const [dangNap, setDangNap] = useState(true);
   const [dangLuoi, setDangLuoi] = useState(false);
@@ -651,6 +658,23 @@ function DiaHinhKhoi({ dh, cp, wg, site, ui }: DiaHinhKhoiProps) {
     const kb = boMap.get(g.bo);
     if (kb) viewerRef.current?.datCameraHopBao({ E0: kb.E0, N0: kb.N0, nx: kb.nx, ny: kb.ny, dx: kb.dx });
   };
+
+  /* `?goc=` (kịch bản trình chiếu): đặt góc nhìn đặt sẵn một lần khi cảnh đã sẵn sàng. */
+  const daGocParam = useRef(false);
+  useEffect(() => {
+    if (!sanSang || daGocParam.current) return;
+    const goc = params.get('goc');
+    if (!goc || !dh.goc_nhin.some((g) => g.id === goc)) return;
+    daGocParam.current = true;
+    const g = dh.goc_nhin.find((x) => x.id === goc);
+    if (!g || !viewerRef.current) return;
+    if (g.kieu === 'mac_dinh') {
+      viewerRef.current.datCameraMacDinh();
+      return;
+    }
+    const kb = boMap.get(g.bo);
+    if (kb) viewerRef.current.datCameraHopBao({ E0: kb.E0, N0: kb.N0, nx: kb.nx, ny: kb.ny, dx: kb.dx });
+  }, [sanSang, params, dh.goc_nhin, boMap]);
 
   const chup4k = async () => {
     const v = viewerRef.current;

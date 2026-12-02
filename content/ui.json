@@ -197,5 +197,38 @@
       "lon_nhat_xa": "Lớn nhất {q} m³/s",
       "cao_nhat_z": "Cao nhất +{z} m"
     }
+  },
+  "trinh_chieu": {
+    "thoat": "Thoát trình chiếu",
+    "canh_truoc": "Cảnh trước",
+    "canh_sau": "Cảnh sau",
+    "canh_dau": "Cảnh đầu",
+    "canh_cuoi": "Cảnh cuối",
+    "man_den": "Màn đen",
+    "thoat_man_den": "Tắt màn đen",
+    "bang_phim": "Bảng phím tắt",
+    "so_canh": "Danh sách cảnh",
+    "khong_co_kich_ban": "Chưa có kịch bản trình chiếu",
+    "khong_co_kich_ban_mo_ta": "Thêm cảnh trong trang quản trị để bật chế độ trình chiếu.",
+    "dang_nap_canh": "Đang nạp cảnh…",
+    "dem_canh": "Cảnh {i} / {n}",
+    "may_chieu": "Chế độ máy chiếu",
+    "may_chieu_bat": "Bật chế độ máy chiếu",
+    "may_chieu_tat": "Tắt chế độ máy chiếu",
+    "tam_dung": "Tạm dừng",
+    "tiep_tuc": "Tiếp tục",
+    "phim": {
+      "tiep": "→, PageDown, Space",
+      "truoc": "←, PageUp",
+      "dau": "Home",
+      "cuoi": "End",
+      "nhay_canh": "1 – 9",
+      "den": "B",
+      "toan_man_hinh": "F",
+      "thoat": "Esc",
+      "tro_giup": "?",
+      "tam_dung": "P",
+      "may_chieu": "M"
+    }
   }
 }

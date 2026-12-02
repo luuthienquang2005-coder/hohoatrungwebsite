@@ -10,6 +10,7 @@ import { Moon, Sun, Maximize, Minimize, Play, Menu as MenuIcon } from 'lucide-re
 import { useApp } from '../app/app-ctx.ts';
 import { useTheme } from '../state/theme.ts';
 import { useUi } from '../state/ui.ts';
+import { useTrinhChieu } from '../state/trinh-chieu.ts';
 import { MAN, MAN_MAP } from '../app/routes.ts';
 
 function useFullscreen() {
@@ -86,7 +87,13 @@ export function TopBar() {
         >
           {fs ? <Minimize size={18} aria-hidden /> : <Maximize size={18} aria-hidden />}
         </button>
-        <button type="button" className="btn sm tb-play" disabled title="Chế độ trình chiếu — giai đoạn 9">
+        <button
+          type="button"
+          className="btn sm tb-play"
+          onClick={() => useTrinhChieu.getState().batDau()}
+          aria-keyshortcuts="P"
+          title={ui.chung.trinh_chieu}
+        >
           <Play size={15} aria-hidden />
           <span>{ui.chung.trinh_chieu}</span>
         </button>

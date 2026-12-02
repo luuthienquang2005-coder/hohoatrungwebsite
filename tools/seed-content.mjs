@@ -437,6 +437,39 @@ writeJson('content/ui.json', {
       cao_nhat_z: 'Cao nhất +{z} m',
     },
   },
+  trinh_chieu: {
+    thoat: 'Thoát trình chiếu',
+    canh_truoc: 'Cảnh trước',
+    canh_sau: 'Cảnh sau',
+    canh_dau: 'Cảnh đầu',
+    canh_cuoi: 'Cảnh cuối',
+    man_den: 'Màn đen',
+    thoat_man_den: 'Tắt màn đen',
+    bang_phim: 'Bảng phím tắt',
+    so_canh: 'Danh sách cảnh',
+    khong_co_kich_ban: 'Chưa có kịch bản trình chiếu',
+    khong_co_kich_ban_mo_ta: 'Thêm cảnh trong trang quản trị để bật chế độ trình chiếu.',
+    dang_nap_canh: 'Đang nạp cảnh…',
+    dem_canh: 'Cảnh {i} / {n}',
+    may_chieu: 'Chế độ máy chiếu',
+    may_chieu_bat: 'Bật chế độ máy chiếu',
+    may_chieu_tat: 'Tắt chế độ máy chiếu',
+    tam_dung: 'Tạm dừng',
+    tiep_tuc: 'Tiếp tục',
+    phim: {
+      tiep: '→, PageDown, Space',
+      truoc: '←, PageUp',
+      dau: 'Home',
+      cuoi: 'End',
+      nhay_canh: '1 – 9',
+      den: 'B',
+      toan_man_hinh: 'F',
+      thoat: 'Esc',
+      tro_giup: '?',
+      tam_dung: 'P',
+      may_chieu: 'M',
+    },
+  },
 });
 
 /* ---------- cao-trinh.json ---------- */
@@ -1092,61 +1125,94 @@ writeJson('content/ha-du.json', {
   an_mac_dinh: true,
 });
 
-/* ---------- trinh-chieu.json (kịch bản mặc định chỉ dùng tiêu đề có sẵn) ---------- */
-writeJson('content/trinh-chieu.json', {
-  tieu_de: 'Kịch bản trình chiếu',
-  nap_truoc: { bat: true, nhan: 'Đang nạp trước dữ liệu của kịch bản…' },
-  canh: [
-    {
-      id: 'c01',
-      man: 'gioithieu',
-      tham_so: {},
-      tieu_de: 'Hồ chứa nước Hòa Trung',
-      chu_thich: '',
-      thoi_luong_s: 12,
-    },
-    {
-      id: 'c02',
-      man: 'antoan',
-      tham_so: { nam_dia_hinh: '2026', muc_nuoc: 41.1, tu_chay: false },
-      tieu_de: 'Địa hình 3D năm 2026',
-      chu_thich: '',
-      thoi_luong_s: 15,
-    },
-    {
-      id: 'c03',
-      man: 'ct3d',
-      tham_so: { hang_muc: 'dap', thoi_diem: 'ngay' },
-      tieu_de: 'Công trình 3D — Đập đất',
-      chu_thich: '',
-      thoi_luong_s: 15,
-    },
-    {
-      id: 'c04',
-      man: 'mucnuoc',
-      tham_so: { muc_nuoc: 41.1 },
-      tieu_de: 'Quan hệ Z~F~V lòng hồ',
-      chu_thich: '',
-      thoi_luong_s: 15,
-    },
-    {
-      id: 'c05',
-      man: 'mophonglu',
-      tham_so: { tran_lu: 'p1', tu_chay: true },
-      tieu_de: 'Mô phỏng lũ — Lũ thiết kế P=1%',
-      chu_thich: '',
-      thoi_luong_s: 15,
-    },
-    {
-      id: 'c06',
-      man: 'dulieu',
-      tham_so: {},
-      tieu_de: 'Dữ liệu & độ tin cậy',
-      chu_thich: '',
-      thoi_luong_s: 12,
-    },
-  ],
-});
+/* ---------- trinh-chieu.json (kịch bản mặc định chỉ dùng tiêu đề/nội dung có sẵn) ----------
+ * Chú thích dùng biểu thức gắn khoá `{{đường.dẫn}}` — chỉ TRÍCH nội dung có sẵn (CLAUDE.md §6.1).
+ * `dia_hinh.<id>.wl_bay` đọc thẳng từ siêu dữ liệu địa hình trong `reference/`.
+ */
+{
+  const wlBay = (id) => {
+    const b = terrainMeta.find((t) => t.id === id);
+    return b ? b.wl_bay : null;
+  };
+  writeJson('content/trinh-chieu.json', {
+    tieu_de: 'Kịch bản trình chiếu',
+    nap_truoc: { bat: true, nhan: 'Đang nạp trước dữ liệu của kịch bản…' },
+    canh: [
+      {
+        id: 'c01',
+        man: 'gioithieu',
+        tham_so: {},
+        tieu_de: 'Hồ chứa nước Hòa Trung',
+        chu_thich: 'Mực nước dâng bình thường {{cao_trinh.mndbt}} m · Mực nước chết {{cao_trinh.mnc}} m',
+        thoi_luong_s: 12,
+      },
+      {
+        id: 'c02',
+        man: 'webgis',
+        tham_so: {},
+        tieu_de: 'Vị trí trên ảnh vệ tinh',
+        chu_thich: '',
+        thoi_luong_s: 12,
+      },
+      {
+        id: 'c03',
+        man: 'antoan',
+        tham_so: { nam_dia_hinh: '2026', muc_nuoc: wlBay('2026'), bookmark_camera: 'vung_dap', tu_chay: false },
+        tieu_de: 'Địa hình năm 2026',
+        chu_thich: 'Mực nước lúc bay {{dia_hinh.2026.wl_bay}} m',
+        thoi_luong_s: 15,
+      },
+      {
+        id: 'c04',
+        man: 'antoan',
+        tham_so: { nam_dia_hinh: '2026', muc_nuoc: 41.1, bookmark_camera: 'toan_ho', tu_chay: false },
+        tieu_de: 'Địa hình năm 2026',
+        chu_thich: 'Mực nước dâng bình thường {{cao_trinh.mndbt}} m',
+        thoi_luong_s: 15,
+      },
+      {
+        id: 'c05',
+        man: 'ct3d',
+        tham_so: { hang_muc: '', thoi_diem: 'ngay' },
+        tieu_de: 'Công trình 3D',
+        chu_thich: '',
+        thoi_luong_s: 15,
+      },
+      {
+        id: 'c06',
+        man: 'ct3d',
+        tham_so: { hang_muc: 'tran', thoi_diem: 'ngay', muc_nuoc: 43.26 },
+        tieu_de: 'Công trình 3D',
+        chu_thich: 'Mực nước dâng gia cường {{cao_trinh.mndgc}} m',
+        thoi_luong_s: 15,
+      },
+      {
+        id: 'c07',
+        man: 'mophonglu',
+        tham_so: { tran_lu: 'p1', tu_chay: true },
+        tieu_de: 'Mô phỏng lũ',
+        chu_thich: '',
+        thoi_luong_s: 15,
+      },
+      {
+        id: 'c08',
+        man: 'mucnuoc',
+        tham_so: { muc_nuoc: 41.1 },
+        tieu_de: 'Quan hệ Z~F~V lòng hồ',
+        chu_thich: 'Mực nước dâng bình thường {{cao_trinh.mndbt}} m',
+        thoi_luong_s: 15,
+      },
+      {
+        id: 'c09',
+        man: 'dulieu',
+        tham_so: {},
+        tieu_de: 'Dữ liệu & độ tin cậy',
+        chu_thich: '',
+        thoi_luong_s: 12,
+      },
+    ],
+  });
+}
 
 /* =====================================================================
  * 3. kết thúc

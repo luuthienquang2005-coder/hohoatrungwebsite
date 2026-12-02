@@ -7,6 +7,7 @@ import { useEffect, useRef } from 'react';
 import { Sidebar } from '../components/sidebar.tsx';
 import { SoMauThuanNganKeo } from '../components/so-mau-thuan-ngan-keo.tsx';
 import { ThuocMucNuoc } from '../components/thuoc-muc-nuoc.tsx';
+import { TrinhChieuFrame } from '../components/trinh-chieu-frame.tsx';
 import { TopBar } from '../components/topbar.tsx';
 import { useApp } from './app-ctx.ts';
 import { useUi } from '../state/ui.ts';
@@ -43,10 +44,14 @@ export function Layout() {
       <Sidebar />
       <TopBar />
       <main id="noi-dung" className="main" tabIndex={-1} ref={mainRef}>
-        <Outlet />
+        {/* Đổi tham số tìm kiếm (`?bo=`, `?z=`, `?g=`, `?tod=`, …) = mở lại trang với trạng thái mới.
+            Nhiều trang (3D, điều tiết, mô phỏng lũ) chỉ đọc tham số trong `useState` khởi tạo; nếu
+            không remount, chuyển cảnh trình chiếu sẽ giữ nguyên trạng thái cũ của lần xem trước. */}
+        <Outlet key={`${loc.pathname}${loc.search}`} />
       </main>
       <ThuocMucNuoc />
       <SoMauThuanNganKeo />
+      <TrinhChieuFrame />
       <footer className="foot">
         <span>{site.chan_trang.dong_chinh}</span>
         {site.chan_trang.ghi_nguon.length > 0 && <span className="foot-src">{site.chan_trang.ghi_nguon.join(' · ')}</span>}

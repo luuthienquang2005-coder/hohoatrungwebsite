@@ -158,7 +158,10 @@ function CtKhoi({ ct, dh, gt, wg, ui }: CtKhoiProps) {
     /* Mặc định của cảnh BIM trong bản gốc là `S.wl = 41,1` (MNDBT), không phải `wl_bay`. */
     return 41.1;
   });
-  const [tod, setTod] = useState(ct.thoi_diem_mac_dinh);
+  const [tod, setTod] = useState(() => {
+    const q = params.get('tod');
+    return q && ct.thoi_diem.some((t) => t.khoa === q) ? q : ct.thoi_diem_mac_dinh;
+  });
   const [xoay, setXoay] = useState(false);
   const [thamQuan, setThamQuan] = useState(false);
   const [diemNongBat, setDiemNongBat] = useState(true);

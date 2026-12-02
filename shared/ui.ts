@@ -211,6 +211,47 @@ export const UiSchema = z.object({
       cao_nhat_z: z.string(),
     }),
   }),
+  /**
+   * Khung chế độ trình chiếu (giai đoạn 9). Chỉ là nhãn nút/trạng thái giao diện,
+   * không chứa câu khẳng định dữ kiện — chú thích cảnh nằm trong `content/trinh-chieu.json`.
+   */
+  trinh_chieu: z.object({
+    thoat: z.string(),
+    canh_truoc: z.string(),
+    canh_sau: z.string(),
+    canh_dau: z.string(),
+    canh_cuoi: z.string(),
+    man_den: z.string(),
+    thoat_man_den: z.string(),
+    bang_phim: z.string(),
+    so_canh: z.string(),
+    khong_co_kich_ban: z.string(),
+    khong_co_kich_ban_mo_ta: z.string(),
+    dang_nap_canh: z.string(),
+    /** Dòng đếm cảnh trên thanh trên, ví dụ "Cảnh 2 / 6". */
+    dem_canh: z.string(),
+    /** Chú thích chế độ máy chiếu bật/tắt bằng phím M (CLAUDE.md §6.4). */
+    may_chieu: z.string(),
+    may_chieu_bat: z.string(),
+    may_chieu_tat: z.string(),
+    tam_dung: z.string(),
+    tiep_tuc: z.string(),
+    /** Mô tả từng phím trong bảng phím tắt (CLAUDE.md §6.1). Chỉ NÊU PHÍM — tên hành động
+        nằm ở cột trái (taken from `ui.trinh_chieu.*`), không lặp chữ. */
+    phim: z.object({
+      tiep: z.string(),
+      truoc: z.string(),
+      dau: z.string(),
+      cuoi: z.string(),
+      nhay_canh: z.string(),
+      den: z.string(),
+      toan_man_hinh: z.string(),
+      thoat: z.string(),
+      tro_giup: z.string(),
+      tam_dung: z.string(),
+      may_chieu: z.string(),
+    }),
+  }),
 });
 
 export type UiT = z.infer<typeof UiSchema>;
@@ -395,6 +436,39 @@ export const UI_DEFAULT: UiT = {
       dinh_den: 'Đỉnh {q} m³/s lúc {luc}',
       lon_nhat_xa: 'Lớn nhất {q} m³/s',
       cao_nhat_z: 'Cao nhất +{z} m',
+    },
+  },
+  trinh_chieu: {
+    thoat: 'Thoát trình chiếu',
+    canh_truoc: 'Cảnh trước',
+    canh_sau: 'Cảnh sau',
+    canh_dau: 'Cảnh đầu',
+    canh_cuoi: 'Cảnh cuối',
+    man_den: 'Màn đen',
+    thoat_man_den: 'Tắt màn đen',
+    bang_phim: 'Bảng phím tắt',
+    so_canh: 'Danh sách cảnh',
+    khong_co_kich_ban: 'Chưa có kịch bản trình chiếu',
+    khong_co_kich_ban_mo_ta: 'Thêm cảnh trong trang quản trị để bật chế độ trình chiếu.',
+    dang_nap_canh: 'Đang nạp cảnh…',
+    dem_canh: 'Cảnh {i} / {n}',
+    may_chieu: 'Chế độ máy chiếu',
+    may_chieu_bat: 'Bật chế độ máy chiếu',
+    may_chieu_tat: 'Tắt chế độ máy chiếu',
+    tam_dung: 'Tạm dừng',
+    tiep_tuc: 'Tiếp tục',
+    phim: {
+      tiep: '→, PageDown, Space',
+      truoc: '←, PageUp',
+      dau: 'Home',
+      cuoi: 'End',
+      nhay_canh: '1 – 9',
+      den: 'B',
+      toan_man_hinh: 'F',
+      thoat: 'Esc',
+      tro_giup: '?',
+      tam_dung: 'P',
+      may_chieu: 'M',
     },
   },
 };

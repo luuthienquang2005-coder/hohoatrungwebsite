@@ -10,7 +10,7 @@
  * Mọi nhãn lấy từ `content/`; chuỗi thời gian ở `public/data/mucnuoc.json`.
  */
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { ChevronLeft, ChevronRight, Download, Info } from 'lucide-react';
 import { MucNuocDataSchema, type MucNuocT } from '@shared/muc-nuoc.ts';
 import type { DieuTietT } from '@shared/dieu-tiet.ts';
@@ -131,6 +131,13 @@ export default function DieuTiet() {
   const { ui } = useApp();
   const { data, loading, error } = useContentMany(['dieu-tiet', 'muc-nuoc'] as const);
   const nm = useDataJson(DU_LIEU.mucNuoc, MucNuocDataSchema, NHAN_TEP);
+  const [params] = useSearchParams();
+  /** `?z=` (kịch bản trình chiếu / liên kết từ màn 3D) — chỉ đọc một lần lúc mở. */
+  const zDau = useMemo(() => {
+    const raw = params.get('z');
+    const q = raw == null ? NaN : Number(raw);
+    return Number.isFinite(q) ? q : null;
+  }, [params]);
 
   if (loading || nm.loading) return <div className="page"><PageLoading inline /></div>;
   if (error || !data || nm.error || !nm.data) {
@@ -144,7 +151,7 @@ export default function DieuTiet() {
 
   return (
     <div className="page dieu-tiet">
-      <ZfvKhoi dt={data['dieu-tiet']} ui={ui} />
+      <ZfvKhoi dt={data['dieu-tiet']} ui={ui} zDau={zDau} />
       <MucNuocKhoi mn={data['muc-nuoc']} data={nm.data} ui={ui} />
     </div>
   );
@@ -154,9 +161,12 @@ export default function DieuTiet() {
 /* Quan hệ Z~F~V                                                               */
 /* -------------------------------------------------------------------------- */
 
-function ZfvKhoi({ dt, ui }: { dt: DieuTietT; ui: UiT }) {
+function ZfvKhoi({ dt, ui, zDau }: { dt: DieuTietT; ui: UiT; zDau?: number | null }) {
   const { min, max, step, value } = dt.thanh_truot;
-  const [z, setZ] = useState(() => useMucNuoc.getState().z ?? docSo(KHOA.z, min, max) ?? value);
+  const [z, setZ] = useState(() => {
+    if (zDau != null && zDau >= min && zDau <= max) return zDau;
+    return useMucNuoc.getState().z ?? docSo(KHOA.z, min, max) ?? value;
+  });
   const [bang, setBang] = useState<'z14' | 'z23'>(() => (docChu(KHOA.bangZfv, ['z14', 'z23']) as 'z14' | 'z23' | null) ?? dt.bang.mac_dinh);
   const datZ = useMucNuoc((s) => s.setZ);
   const giamChuyenDong = useTheme((s) => s.reduceMotion);
