@@ -5,6 +5,7 @@
 import { Outlet, useLocation } from 'react-router';
 import { useEffect, useRef } from 'react';
 import { Sidebar } from '../components/sidebar.tsx';
+import { SoMauThuanNganKeo } from '../components/so-mau-thuan-ngan-keo.tsx';
 import { TopBar } from '../components/topbar.tsx';
 import { useApp } from './app-ctx.ts';
 import { useUi } from '../state/ui.ts';
@@ -43,6 +44,7 @@ export function Layout() {
       <main id="noi-dung" className="main" tabIndex={-1} ref={mainRef}>
         <Outlet />
       </main>
+      <SoMauThuanNganKeo />
       <footer className="foot">
         <span>{site.chan_trang.dong_chinh}</span>
         {site.chan_trang.ghi_nguon.length > 0 && <span className="foot-src">{site.chan_trang.ghi_nguon.join(' · ')}</span>}

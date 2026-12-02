@@ -11,6 +11,7 @@ import { useEffect } from 'react';
 import * as Icons from 'lucide-react';
 import { NavLink } from 'react-router';
 import { useApp } from '../app/app-ctx.ts';
+import { useContentMany } from '../content/useContentMany.ts';
 import { useUi } from '../state/ui.ts';
 import { CleanLink } from './site-link.tsx';
 import type { NhomMenuT, MucMenuT } from '@shared/primitives.ts';
@@ -41,10 +42,34 @@ function IconByName({ name, size = 16 }: { name: string; size?: number }) {
   return <C size={size} strokeWidth={1.9} aria-hidden />;
 }
 
-function Muc({ m, depth }: { m: MucMenuT; depth: number }) {
+function Muc({ m, depth, soMauThuan }: { m: MucMenuT; depth: number; soMauThuan: number }) {
   const ui = useUi();
   const hasChildren = m.con.length > 0;
   const last = ui.lastChild[m.id];
+  const setMt = useUi((s) => s.setMt);
+
+  /* Sổ mâu thuẫn mở NGĂN KÉO tại chỗ (bản gốc `#mtDrawer`) thay vì đổi màn. */
+  if (m.id === 'so-mau-thuan') {
+    return (
+      <li>
+        <button
+          type="button"
+          className="sb-link sb-link-btn"
+          onClick={() => {
+            setMt(true);
+            ui.setDrawer(false);
+          }}
+          aria-haspopup="dialog"
+        >
+          {depth === 0 && <IconByName name={m.icon} />}
+          <span>{m.nhan}</span>
+          <span className="sb-dem" aria-hidden>
+            {soMauThuan}
+          </span>
+        </button>
+      </li>
+    );
+  }
 
   return (
     <li>
@@ -62,7 +87,7 @@ function Muc({ m, depth }: { m: MucMenuT; depth: number }) {
       {hasChildren && (
         <ul className="sb-sub">
           {m.con.map((c) => (
-            <Muc key={c.id} m={c} depth={depth + 1} />
+            <Muc key={c.id} m={c} depth={depth + 1} soMauThuan={soMauThuan} />
           ))}
         </ul>
       )}
@@ -82,6 +107,8 @@ function Muc({ m, depth }: { m: MucMenuT; depth: number }) {
 
 export function Sidebar() {
   const { site, ui } = useApp();
+  const { data: smtData } = useContentMany(['so-mau-thuan'] as const);
+  const soMauThuan = smtData?.['so-mau-thuan'].muc.length ?? 0;
   const drawerOpen = useUi((s) => s.drawerOpen);
   const setDrawer = useUi((s) => s.setDrawer);
 
@@ -132,7 +159,7 @@ export function Sidebar() {
               <h2 className="sb-gh">{nhom.tieu_de}</h2>
               <ul>
                 {nhom.muc.filter((m) => !m.an).map((m) => (
-                  <Muc key={m.id} m={m} depth={0} />
+                  <Muc key={m.id} m={m} depth={0} soMauThuan={soMauThuan} />
                 ))}
               </ul>
             </div>

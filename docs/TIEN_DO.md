@@ -370,6 +370,13 @@ Các phép vi sai tất định cho `lin`/`interp`/`xHit`/`simulateFlood`/thốn
 - `tests/e2e/du-lieu.spec.ts` (mới, 7 ca): tiêu đề + đề mục; bảng nguồn 4 bộ so theo **chỉ số khối** (vì "Địa hình năm 2026" là chuỗi con của "Đập đất năm 2026"), đúng cột, đúng từng câu ghi chú và tên tệp; nguồn/định vị BIM; 5 mức trưởng thành; "Hệ thống không làm" đủ số dòng; trạng thái rỗng; 390 px không tràn ngang và không lỗi console. **7/7 xanh.**
 - `npm run verify` xanh (237 unit + 129 golden).
 
+### Bước 8.2 — Sổ mâu thuẫn (ngăn kéo) và Cổng hạ du (2026-12-02)
+- **Sổ mâu thuẫn thành ngăn kéo** như bản gốc `#mtDrawer`: `src/components/so-mau-thuan-ngan-keo.tsx` (trượt từ phải, backdrop, nút X, `Esc`, bẫy focus + trả focus về nút mở, khoá cuộn nền, `role="dialog"` + `aria-modal`). Mục menu "Sổ mâu thuẫn" đổi từ liên kết sang **nút mở ngăn kéo** và có **số mục** (`.sb-dem`) lấy từ `content/so-mau-thuan.json`; thêm `mtOpen`/`setMt` vào store `ui`.
+- Bản gốc sổ RỖNG → ngăn kéo hiện đúng câu chưa-có-mục; giao diện hiển thị mục đã sẵn cho khi chủ dự án thêm (đại lượng, bảng giá trị theo nguồn, cách xử lý, mã D#).
+- Vẫn giữ trang riêng `#/so-mau-thuan` cho đường dẫn sâu.
+- **Cổng hạ du `#hadu`** (`src/pages/ha-du.tsx` + `ha-du.css`): giữ nguyên văn toàn bộ nội dung gốc; hai dòng "mực nước đo gần nhất" và "dự báo mưa 72 giờ" **giữ "—"** (không lấy mực nước đang xem — không bịa số); số khẩn cấp 112/114/115 là liên kết `tel:`; câu miễn trừ nguyên văn; màn vẫn ẩn khỏi menu theo `content/site.json`. Thay cột hẹp ~560 px của bản gốc bằng lưới hai cột dùng hết bề ngang.
+- `tests/e2e/so-mau-thuan-ha-du.spec.ts` (mới, 4 ca): nhãn menu lấy từ `site.json` (vì nhãn menu ngắn hơn tiêu đề trang); mở → `Esc` → focus trả về nút; đóng bằng X + đúng số mục; `#hadu` mở được khi ẩn khỏi menu, đúng chữ, "—" ở đúng hai khối, `tel:` đúng. **4/4 xanh**; `npm run verify` xanh.
+
 ### Chưa làm (sang giai đoạn 9)
 - Xem 360° từng hạng mục, ghi hình WebM: thuộc giai đoạn 9 (Trình chiếu, 360°, xuất ảnh/video).
 

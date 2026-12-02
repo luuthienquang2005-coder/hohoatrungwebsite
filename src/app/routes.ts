@@ -24,8 +24,8 @@ export const MAN: Man[] = [
   { id: 'mucnuoc', ten: 'Điều tiết hồ', load: () => import('../pages/dieu-tiet.tsx'), nhom: 'dieu-hanh' },
   { id: 'mophonglu', ten: 'Mô phỏng lũ', load: () => import('../pages/mo-phong-lu.tsx'), nhom: 'dieu-hanh' },
   { id: 'dulieu', ten: 'Dữ liệu & độ tin cậy', load: () => import('../pages/du-lieu.tsx') },
-  { id: 'hadu', ten: 'Cổng hạ du', load: () => import('../pages/cho.tsx') },
-  { id: 'so-mau-thuan', ten: 'Sổ mâu thuẫn', load: () => import('../pages/cho.tsx') },
+  { id: 'hadu', ten: 'Cổng hạ du', load: () => import('../pages/ha-du.tsx') },
+  { id: 'so-mau-thuan', ten: 'Sổ mâu thuẫn', load: () => import('../pages/so-mau-thuan.tsx') },
 ];
 
 /** Bí danh hash cũ → route mới. */
