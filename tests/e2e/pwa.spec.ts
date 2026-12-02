@@ -48,7 +48,11 @@ test.describe('PWA — tải lần 2 khi tắt mạng', () => {
         timeout: 30_000,
       })
       .toBe(true);
-    await page.waitForTimeout(3000);
+    /* Lượt tải thứ hai khi CÒN mạng: SW đã kiểm soát trang nên các request `content/` và `data/`
+       được ghi vào cache (NetworkFirst / CacheFirst). */
+    await page.reload();
+    await expect(page.locator('.dh-res').first()).toContainText('0,972', { timeout: 90_000 });
+    await page.waitForTimeout(2000);
 
     /* Tắt mạng hẳn, tải lại: SW phục vụ từ cache. */
     await ctx.setOffline(true);

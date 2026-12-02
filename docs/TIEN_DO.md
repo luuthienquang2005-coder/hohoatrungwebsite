@@ -18,7 +18,7 @@
 | 8 | Dữ liệu, Sổ mâu thuẫn, Hạ du, thước mực nước | ⏳ Chưa bắt đầu | — | Chờ D7, D8, D11. |
 | 9 | Trình chiếu, 360°, xuất ảnh/video | ✅ Xong | 2026-12-02 | Khung trình chiếu (phím, nạp trước, tự chuyển cảnh), kịch bản 9 cảnh + biểu thức `{{…}}`, xem 360° quanh hộp bao (tốc độ, phương vị/độ cao, dừng khi chạm), chụp 4K từng cảnh + ghi WebM, chế độ máy chiếu. E2E 11 ca trình chiếu + 2 ca 360°; 152/152 tương phản. |
 | 10 | Backend + trang quản trị | ✅ Xong (chờ B1 để cấu hình triển khai) | 2026-12-02 | Fastify + SQLite (argon2id, phiên, CSRF, khoá đăng nhập, helmet+CSP), API nháp/xuất bản/lịch sử/khôi phục/nhật ký, `#/quan-tri` (form sinh từ zod cho 14 tài liệu, bảng số CSV, quản lý tệp, sao lưu zip, đổi mật khẩu), `docs/HUONG_DAN_QUAN_TRI.md`; 121 e2e + 295 unit; `npm audit` 0 lỗ hổng. Chưa có ảnh chụp trong tài liệu. |
-| 11 | Offline 1 file, hiệu năng, bàn giao | ⏳ Chưa bắt đầu | — | Chờ câu hỏi máy trình chiếu. |
+| 11 | Offline 1 file, hiệu năng, bàn giao | ✅ Xong | 2026-12-02 | Bản offline 1 tệp 11,3 MB chạy `file://`; PWA cache dữ liệu; bảng số đo hiệu năng; ma trận 387 ảnh + axe 27/27; quét số liệu sạch; README + tag v1.0. |
 
 Chú thích: ✅ xong · 🔄 đang làm · ⏸ tạm dừng chờ quyết định · ⏳ chưa bắt đầu · ❌ lỗi/tắc
 
@@ -516,7 +516,14 @@ DPR ≤ 2, worker, cache trong bộ nhớ — tất cả đang bật).
 - Hồi quy 3 màn vừa sửa (`mo-phong-lu`, `dia-hinh-3d`, `webgis`): **38/38 xanh**. Lint/typecheck/build sạch.
 - **Giới hạn:** subagent soát ảnh dừng do lỗi API 429 (không phải lỗi mã); danh sách lỗi trên do tự soát ảnh trực tiếp, không phải rà từng pixel của cả 387 ảnh.
 
-### Chưa làm (sang giai đoạn 11.6)
+### Bước 11.6 — README, cập nhật tài liệu, tag v1.0 (2026-12-02)
+- `README.md` (mới): yêu cầu hệ thống, chạy phát triển, **ba cách triển khai** (online có quản trị / tĩnh / offline 1 tệp), bảng lệnh kiểm thử, cấu trúc thư mục, quy trình cập nhật dữ liệu gốc, trỏ tới `docs/HUONG_DAN_QUAN_TRI.md`.
+- `docs/QUYET_DINH.md` thêm **mục E** — ghi chú thực thi giai đoạn 9–11 (kịch bản trình chiếu, phím tắt, 360°, ghi WebM, chụp 4K, máy chiếu, tài khoản quản trị, cách phục vụ `content/`, bảng số mực nước, bản offline, PWA, quy tắc quét số liệu). Không có quyết định số liệu mới.
+- **Lỗi thật cuối cùng đã sửa:** Service Worker precache `content/*.json` từ lúc build ⇒ sau khi xuất bản trong quản trị, trình duyệt vẫn hiện nội dung cũ. Nay `globIgnores: ['content/**']` và `NetworkFirst` cho `/content/`; e2e quản trị xanh trở lại. Test PWA cũng được làm chắc hơn: lượt tải thứ hai khi **còn mạng** để SW kiểm soát và ghi cache, rồi mới tắt mạng.
+- Kết quả cuối: **151/151 e2e**, 295 unit, 129 golden, 152/152 cặp tương phản, axe 27/27, lint + typecheck + build + `build:offline` xanh; `npm audit` 0 lỗ hổng.
+- Tag **`v1.0`**.
+
+### Chưa làm / việc cần chủ dự án
 
 ---
 

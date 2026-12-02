@@ -53,6 +53,7 @@ Người quyết: chủ dự án. Cách ghi: quyết định của chủ dự á
 |---|---|
 | 2026-11-29 | Chủ dự án chốt D1–D11 (bảng A). Các nhóm B1–B5 vẫn mở. |
 | 2026-12-01 | Giai đoạn 5 xong: ghi chú thực thi ở mục D (D9, TOD mặc định, bookmark camera, B2 không làm, cách xử lý `Content-Encoding: gzip`). |
+| 2026-12-02 | Giai đoạn 9–11 xong. Không có quyết định số liệu mới; các lựa chọn kỹ thuật ghi ở mục E. |
 
 ---
 
@@ -70,3 +71,24 @@ Không có quyết định số liệu mới nào được tự đưa ra. Các l
 | **Kết quả loang nước** | Lấy `F`/`W` worker trả về (thuật toán bản gốc), không tính lại ở giao diện | Cùng nguyên tắc với D2: một phép tính, một nguồn |
 | **`?z=` trong URL** | Ưu tiên `?z=` → store mực nước dùng chung → `wl_bay` của bộ → 36,5 (như bản gốc) | Để trang Giới thiệu và nút "Xem mực nước này trong 3D" mở đúng mức nước |
 | **Chụp 4K** | 3840×2160, chú thích `{tên tiếng Anh} · {tên bộ} · {mực nước}` | Nhãn mới không khẳng định dữ kiện, chỉ nêu bộ đang xem và mực nước đang đặt |
+
+---
+
+## E. Ghi chú thực thi giai đoạn 9–11 — 2026-12-02
+
+Không có quyết định số liệu mới. Các lựa chọn kỹ thuật/phạm vi sau đã áp dụng:
+
+| Nội dung | Cách làm | Lý do |
+|---|---|---|
+| **Kịch bản trình chiếu mặc định** | 9 cảnh trong `content/trinh-chieu.json`, tiêu đề dùng chuỗi có sẵn, chú thích chỉ trích bằng `{{khoá}}` | CLAUDE.md §6.1: chú thích không được viết khẳng định mới. Chủ dự án sửa trong quản trị. |
+| **Phím `P`** | Ngoài site: bật chế độ trình chiếu. Trong trình chiếu: tạm dừng đồng hồ tự chuyển cảnh. Phím `M` bật/tắt máy chiếu | §6.1 liệt kê `P` cho trình chiếu; `M` là nhãn máy chiếu có sẵn trong `ui.json`. |
+| **Xem 360°** | Quay quanh **tâm hộp bao** hạng mục đang tách lẻ, tốc độ mặc định 12°/s, chạm/kéo thì dừng hẳn | §6.2. Không dùng `OrbitControls.autoRotate` để tốc độ không phụ thuộc FPS. |
+| **Ghi WebM** | Canvas đệm 1280×720 vẽ lại 30 khung/giây từ canvas đang hiện | Canvas 3D của site chỉ vẽ khi cần, `captureStream` trực tiếp không phát khung nào (gặp thật khi test). |
+| **Chụp 4K từng cảnh** | Gọi hàm 4K của viewer tương ứng; màn không phải 3D thì phóng canvas lên 3840 px | §6.1. Không crop/không bịa chi tiết. |
+| **Chế độ máy chiếu** | Nền đặc cho mọi panel nổi, chữ theo token máy chiếu (+12–15 %), nét biểu đồ dày hơn | §6.4 + §7 (sáng/tối/máy chiếu đều đạt WCAG AA — 152/152 cặp). |
+| **Tài khoản quản trị** | Chỉ tạo tại máy chủ bằng `npm run admin:create`; **không có route HTTP tạo tài khoản** | CLAUDE.md §9. Đã gỡ một route như vậy (lỗ hổng cho phép ai cũng tạo quyền quản trị). |
+| **Xuất bản và site công khai** | Máy chủ phục vụ `/content/` **trực tiếp từ đĩa**; `dist/content` chỉ dùng cho bản tĩnh | Để xuất bản là trang công khai đổi ngay, không cần build lại. |
+| **Bảng số mực nước** | Ở `public/data/mucnuoc.json` (ngoài `content/`): có bảng `draft_data` riêng; xuất bản ghi đè tệp | Giữ dữ liệu nặng tách khỏi nội dung nhẹ như từ giai đoạn 1. |
+| **Bản offline 1 tệp** | Nhúng nội dung + `public/data` (base64 → `blob:`) + worker `?worker&inline`; **không** kèm Service Worker | Bản 1 tệp tự chứa nên không cần cache mạng; SW chỉ có ý nghĩa cho bản online. |
+| **PWA** | `generateSW`, precache tài nguyên + `/data/` CacheFirst | §8: Wi-Fi hội trường chập chờn vẫn chạy. |
+| **Quét số liệu** | Chấp nhận số dẫn xuất: làm tròn 0–4 lẻ, đổi đơn vị, hiệu mốc − mực nước, và F/W loang tính lại bằng `src/engine/terrain.ts` ở mọi bậc 0,05 m | Mọi giá trị người dùng thấy đều truy được về nguồn hoặc về thuật toán gốc. |
