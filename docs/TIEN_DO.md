@@ -476,7 +476,13 @@ Các phép vi sai tất định cho `lin`/`interp`/`xHit`/`simulateFlood`/thốn
 - Kết quả: **11,3 MB, một tệp**, `file://` chạy Giới thiệu, Địa hình 3D (0,972 / 6,00), Công trình 3D (1.172 · 231.165), **0 lỗi**. `tests/e2e/offline.spec.ts` **2/2 xanh**; `npm test` 295/295; lint/typecheck/build sạch. `dist-offline/` và `release/` đã nằm trong `.gitignore`.
 - **Chưa có màn chờ tiến độ tổng** cho bản offline (dữ liệu nhúng nên mở là có); các màn 3D tự hiện trạng thái nạp của mình.
 
-### Chưa làm (sang giai đoạn 11.2)
+### Bước 11.2 — PWA/Service Worker cho bản online (2026-12-02)
+- `vite-plugin-pwa@2` (generateSW) chỉ ở bản online; precache 139 mục (8,98 MB) + runtime cache `/data/` CacheFirst; manifest tiếng Việt, `start_url: './'`.
+- `tools/serve-dist.mjs`: máy chủ tĩnh tối giản để chạy thử `dist/` (dùng cho test PWA).
+- `tests/e2e/pwa.spec.ts` **1/1 xanh**: tải lần đầu ra F/W 0,972/6,00 → SW đăng ký → **tắt mạng + reload vẫn mở màn Địa hình 3D, đúng F/W**, 0 pageerror.
+- Bản offline 1 tệp **không** kèm Service Worker (mọi thứ đã nằm trong HTML) — đúng thiết kế.
+
+### Chưa làm (sang giai đoạn 11.3)
 
 ---
 
