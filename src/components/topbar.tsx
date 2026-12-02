@@ -6,7 +6,7 @@
  */
 import { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router';
-import { Moon, Sun, Maximize, Minimize, Play, Menu as MenuIcon } from 'lucide-react';
+import { Moon, Sun, Maximize, Minimize, Play, Projector, Menu as MenuIcon } from 'lucide-react';
 import { useApp } from '../app/app-ctx.ts';
 import { useTheme } from '../state/theme.ts';
 import { useUi } from '../state/ui.ts';
@@ -35,6 +35,7 @@ export function TopBar() {
   const { site, ui } = useApp();
   const theme = useTheme((s) => s.theme);
   const toggleTheme = useTheme((s) => s.toggleTheme);
+  const projector = useTheme((s) => s.projector);
   const toggleDrawer = useUi((s) => s.toggleDrawer);
   const loc = useLocation();
   const { fs, toggle: toggleFullscreen } = useFullscreen();
@@ -86,6 +87,16 @@ export function TopBar() {
           title={fs ? ui.chung.thoat_toan_man_hinh : ui.chung.toan_man_hinh}
         >
           {fs ? <Minimize size={18} aria-hidden /> : <Maximize size={18} aria-hidden />}
+        </button>
+        <button
+          type="button"
+          className="btn ghost tb-icon"
+          onClick={() => useTheme.getState().toggleProjector()}
+          aria-label={projector ? ui.trinh_chieu.may_chieu_tat : ui.trinh_chieu.may_chieu_bat}
+          aria-pressed={projector}
+          title={projector ? ui.trinh_chieu.may_chieu_tat : ui.trinh_chieu.may_chieu_bat}
+        >
+          <Projector size={18} aria-hidden />
         </button>
         <button
           type="button"

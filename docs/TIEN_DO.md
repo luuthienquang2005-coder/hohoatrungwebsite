@@ -16,7 +16,7 @@
 | 6 | Công trình 3D (BIM) | ✅ Xong | 2026-12-01 | Trang `#ct3d` + `BimViewer`: tách hạng mục, ViewCube/7 hướng, 4 thời điểm, xoay tự động, mặt cắt 3D (đổi chiều, PNG, khung kéo), mực nước → F/W/Q, nước qua tràn, tooltip cấu kiện, chú giải vật liệu + số cấu kiện/tam giác, Tham quan/Chụp 4K, chọn cấu kiện + "Phóng tới". Typecheck + build xanh; e2e/ảnh dồn kiểm ở giai đoạn sau. |
 | 7 | WebGIS + 3D kèm bản đồ | 🔄 Đang làm | 2026-12-01 | — |
 | 8 | Dữ liệu, Sổ mâu thuẫn, Hạ du, thước mực nước | ⏳ Chưa bắt đầu | — | Chờ D7, D8, D11. |
-| 9 | Trình chiếu, 360°, xuất ảnh/video | 🔄 Đang làm | 2026-12-02 | 9.1 khung trình chiếu + 9.2 kịch bản 9 cảnh đã xong; còn 9.3–9.5. |
+| 9 | Trình chiếu, 360°, xuất ảnh/video | ✅ Xong | 2026-12-02 | Khung trình chiếu (phím, nạp trước, tự chuyển cảnh), kịch bản 9 cảnh + biểu thức `{{…}}`, xem 360° quanh hộp bao (tốc độ, phương vị/độ cao, dừng khi chạm), chụp 4K từng cảnh + ghi WebM, chế độ máy chiếu. E2E 11 ca trình chiếu + 2 ca 360°; 152/152 tương phản. |
 | 10 | Backend + trang quản trị | ⏳ Chưa bắt đầu | — | Chờ câu hỏi triển khai. |
 | 11 | Offline 1 file, hiệu năng, bàn giao | ⏳ Chưa bắt đầu | — | Chờ câu hỏi máy trình chiếu. |
 
@@ -417,7 +417,14 @@ Các phép vi sai tất định cho `lin`/`interp`/`xHit`/`simulateFlood`/thốn
 - Nhãn mới `chup_4k_canh`, `ghi_hinh`, `dung_ghi`, `dang_ghi`, `khong_co_canh_vc`, `loi_ghi_hinh` trong `shared/ui.ts`, seed, `content/ui.json`.
 - `tests/e2e/trinh-chieu.spec.ts` **9/9 xanh**, thêm 2 ca: PNG tải về có chữ ký PNG và **chiều rộng IHDR = 3840**; WebM có chữ ký `1A 45 DF A3`, > 200 byte, tên tệp `.webm`. `npm run verify` xanh (252 unit + 129 golden).
 
-### Chưa làm (sang bước 9.5)
+### Bước 9.5 — chế độ máy chiếu (2026-12-02)
+- Nút **máy chiếu** trên top bar (icon `Projector`, `aria-pressed`) dùng chung store `theme.projector` với phím `M` trong khung trình chiếu và nút trên thanh trình chiếu → bật/tắt được ở mọi màn.
+- `src/styles/trinh-chieu.css`: ở `html[data-projector='1']` mọi khung nổi (`.ct-hud`, `.ct-cho`, `.ct-tip`, `.ct-nong`, `.dh-hud`, `.dh-cho`, `.dh-tip`, `.tn`, điều khiển Leaflet, `.ct-mini`) đổi sang **nền đặc** `var(--surface)`, bỏ `backdrop-filter`, viền `--line-strong`. Khung trình chiếu (`.tc-dau`, `.tc-chu`, `.tc-bar`) đã có rule đặc từ 9.1.
+- Chữ máy chiếu vẫn ở mức +12–15 % đã đặt trong `tokens.css` từ giai đoạn 1; tương phản giữ nguyên cam kết.
+- `npm run check:contrast`: **152/152 cặp đạt WCAG AA ở 4 chế độ** (sáng/tối × thường/máy chiếu).
+- `tests/e2e/trinh-chieu.spec.ts` **11/11 xanh**, thêm 2 ca cho máy chiếu: chạy hết 9 cảnh ở **1024×768** và ở **1920×1080**, kiểm `.tc-dau` không còn nền bán trong suốt, `backdrop-filter: none`, và 0 pageerror/console error. `npm run verify` (252 unit + 129 golden) và `npm run build` xanh.
+
+### Chưa làm (sang giai đoạn 10)
 
 ---
 

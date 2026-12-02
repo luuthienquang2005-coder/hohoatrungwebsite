@@ -369,3 +369,23 @@
     transition: none;
   }
 }
+
+/* ---------- máy chiếu: panel đặc, viền rõ, nét đậm (CLAUDE.md §6.4) ----------
+ * Ở chế độ máy chiếu mọi khung nổi đọc trên máy chiếu phải đặc (không trong suốt/làm mờ) và
+ * viền dùng `--line-strong` (token đã tăng tương phản trong tokens.css).
+ */
+:root[data-projector='1'] .ct-hud,
+:root[data-projector='1'] .ct-cho,
+:root[data-projector='1'] .ct-tip,
+:root[data-projector='1'] .ct-nong,
+:root[data-projector='1'] .dh-hud,
+:root[data-projector='1'] .dh-cho,
+:root[data-projector='1'] .dh-tip,
+:root[data-projector='1'] .tn,
+:root[data-projector='1'] .wg .leaflet-control,
+:root[data-projector='1'] .wg .leaflet-control-attribution,
+:root[data-projector='1'] .ct-mini {
+  background: var(--surface);
+  backdrop-filter: none;
+  border-color: var(--line-strong);
+}

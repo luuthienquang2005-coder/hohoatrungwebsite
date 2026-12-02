@@ -182,3 +182,54 @@ test.describe('Trình chiếu — chụp 4K và ghi WebM', () => {
     expect([...buf.subarray(0, 4)]).toEqual([0x1a, 0x45, 0xdf, 0xa3]);
   });
 });
+
+/**
+ * Bước 9.5 — chế độ máy chiếu (CLAUDE.md §6.4): tương phản cao, chữ to hơn, panel đặc.
+ * Chạy hết kịch bản ở 1024×768 và 1920×1080, có bật máy chiếu, không lỗi console.
+ */
+test.describe('Trình chiếu — chế độ máy chiếu', () => {
+  const KHUNG: Array<[number, number]> = [
+    [1024, 768],
+    [1920, 1080],
+  ];
+
+  for (const [w, h] of KHUNG) {
+    test(`chạy hết kịch bản ở ${w}×${h} với máy chiếu: không lỗi console, panel đặc`, async ({ page }) => {
+      const loi: string[] = [];
+      page.on('pageerror', (e) => loi.push(e.message));
+      page.on('console', (m) => {
+        if (m.type() === 'error') loi.push(m.text());
+      });
+
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto('/#/gioithieu');
+      await expect(page.locator('.tb-play')).toBeEnabled({ timeout: 30_000 });
+      /* Nút máy chiếu ở top bar (ngoài trình chiếu) cũng phải bật được. */
+      const mc = page.locator('.tb-icon[aria-pressed]').last();
+      await mc.click();
+      await expect(page.locator('html')).toHaveAttribute('data-projector', '1');
+      await expect(mc).toHaveAttribute('aria-pressed', 'true');
+
+      await page.locator('.tb-play').click();
+      await expect(page.locator('.tc-cua')).toBeVisible({ timeout: 30_000 });
+      await expect(page.locator('.tc-nap')).toHaveCount(0, { timeout: 60_000 });
+
+      /* Thanh chú thích/điều khiển phải ĐẶC (không còn color-mix trong suốt). */
+      const nen = await page.locator('.tc-dau').evaluate((el) => {
+        const cs = getComputedStyle(el);
+        return { bg: cs.backgroundColor, blur: cs.backdropFilter };
+      });
+      expect(nen.blur === 'none' || nen.blur === '').toBe(true);
+      expect(nen.bg).not.toMatch(/rgba\([^)]*,\s*0?\.\d+\s*\)/);
+
+      for (let k = 1; k < n; k += 1) {
+        await page.keyboard.press('PageDown');
+        await expect.poll(() => demCanh(page), { timeout: 30_000 }).toBe(k + 1);
+        await page.waitForTimeout(120);
+      }
+      await page.keyboard.press('Escape');
+      await expect(page.locator('.tc-cua')).toHaveCount(0);
+      expect(loi).toEqual([]);
+    });
+  }
+});
