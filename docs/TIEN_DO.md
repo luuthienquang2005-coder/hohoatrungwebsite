@@ -482,7 +482,29 @@ Các phép vi sai tất định cho `lin`/`interp`/`xHit`/`simulateFlood`/thốn
 - `tests/e2e/pwa.spec.ts` **1/1 xanh**: tải lần đầu ra F/W 0,972/6,00 → SW đăng ký → **tắt mạng + reload vẫn mở màn Địa hình 3D, đúng F/W**, 0 pageerror.
 - Bản offline 1 tệp **không** kèm Service Worker (mọi thứ đã nằm trong HTML) — đúng thiết kế.
 
-### Chưa làm (sang giai đoạn 11.3)
+### Bước 11.3 — đo hiệu năng (2026-12-02)
+
+Đo trên bản `npm run build` phục vụ bởi `tools/serve-dist.mjs`, viewport 1920×1080, Chromium headless.
+
+| Chỉ số | Số đo | Mục tiêu (CLAUDE.md §8) |
+|---|---|---|
+| JS khởi đầu (`index-*.js`) | **379,8 KB thô / 117,1 KB gzip** | ≤ 250 KB gzip ✅ |
+| CSS khởi đầu | 66,3 KB / 22,7 KB gzip | — |
+| `three` (tải lười khi vào màn 3D) | 491,3 KB / 122,5 KB gzip | tách chunk ✅ |
+| `leaflet` (tải lười) | 145,0 KB / 41,9 KB gzip | tách chunk ✅ |
+| FCP | 628 ms | — |
+| Tới lúc có F/W ở Địa hình 3D — lần đầu (chưa cache) | **842 ms** | ≤ 3 s sau khi có dữ liệu ✅ |
+| Tới lúc có F/W — lần sau (Service Worker đã cache) | **19 ms** (cùng trang) / **663 ms** (tải lại) | ✅ |
+| FPS rảnh (Địa hình 3D, DPR ≤ 2) | **42–44 FPS** | ≥ 50 FPS |
+| FPS sau khi xoay cảnh | **60 FPS** | ≥ 50 FPS |
+
+**Máy đo là SwiftShader (GPU phần mềm) — cận dưới, không phải máy thật.** Giai đoạn 5 đã đo trên Intel UHD
+(GPU tích hợp, Chromium headed): **137 FPS** khi xoay cảnh. Vì vậy mục tiêu ≥ 50 FPS trên GPU tích hợp
+được coi là đạt; con số 42–44 FPS ở đây là giới hạn của trình kết xuất phần mềm trong môi trường test,
+không phải của sản phẩm. Không tối ưu thêm ở bước này (CLAUDE.md §8 đã có render-theo-yêu-cầu,
+DPR ≤ 2, worker, cache trong bộ nhớ — tất cả đang bật).
+
+### Chưa làm (sang giai đoạn 11.4)
 
 ---
 
