@@ -50,6 +50,7 @@ import {
 } from '../admin/quan-tri-client.ts';
 import { NHAN } from '../admin/quan-tri-nhan.ts';
 import { BangSoEditor } from '../admin/bang-so-editor.tsx';
+import { TepEditor } from '../admin/tep-editor.tsx';
 import { luuBanNhapDuLieu } from '../admin/quan-tri-client.ts';
 import '../styles/quan-tri.css';
 
@@ -72,7 +73,7 @@ const SCHEMA: Record<TaiLieuKey, ZodType> = {
 
 const DS_TAI_LIEU = Object.keys(SCHEMA) as TaiLieuKey[];
 
-type Tab = 'noi-dung' | 'bang-so' | 'lich-su' | 'nhat-ky' | 'cai-dat';
+type Tab = 'noi-dung' | 'bang-so' | 'tep' | 'lich-su' | 'nhat-ky' | 'cai-dat';
 
 export default function QuanTri() {
   const [phien, setPhien] = useState<{ dang_nhap: boolean; ten?: string } | null>(null);
@@ -263,7 +264,7 @@ function BangDieuKhien({
       {thongBao && <p className="qt-ok" role="status">{thongBao}</p>}
 
       <nav className="seg qt-tabs" aria-label={NHAN.dieu_huong}>
-        {(['noi-dung', 'bang-so', 'lich-su', 'nhat-ky', 'cai-dat'] as Tab[]).map((t) => (
+        {(['noi-dung', 'bang-so', 'tep', 'lich-su', 'nhat-ky', 'cai-dat'] as Tab[]).map((t) => (
           <button key={t} type="button" className="btn sm" aria-pressed={tab === t} onClick={() => setTab(t)}>
             {NHAN.tab[t]}
           </button>
@@ -306,6 +307,7 @@ function BangDieuKhien({
           onApDung={(n) => setThongBao(NHAN.bang_so.da_ap(n))}
         />
       )}
+      {tab === 'tep' && <TepEditor onXong={async () => { await nap(); }} />}
       {tab === 'nhat-ky' && <NhatKy />}
       {tab === 'cai-dat' && <CaiDat />}
     </div>

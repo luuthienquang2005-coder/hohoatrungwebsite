@@ -133,6 +133,58 @@ export interface NhatKyDong {
 
 export const docNhatKy = () => goi<{ nhat_ky: NhatKyDong[] }>('/api/audit');
 
+/* ---------- quản lý tệp (bước 10.5) ---------- */
+
+export const docDanhMucTep = () => goi<{ dia_hinh: unknown[]; bim: unknown }>('/api/files');
+
+/** Gửi multipart; trả lỗi kèm `chi_tiet` khi server từ chối tệp. */
+async function guiTep<T>(duong: string, form: FormData): Promise<T> {
+  const res = await fetch(duong, {
+    method: 'POST',
+    body: form,
+    credentials: 'same-origin',
+    headers: csrf ? { 'X-CSRF-Token': csrf } : undefined,
+  });
+  let body: unknown = null;
+  try {
+    body = await res.json();
+  } catch {
+    /* không phải JSON */
+  }
+  if (!res.ok) {
+    const o = (body ?? {}) as { loi?: string; chi_tiet?: string[] };
+    throw new QuanTriError(res.status, o.chi_tiet ?? (o.loi ? [o.loi] : []));
+  }
+  return body as T;
+}
+
+export const taiTepDiaHinh = (id: string, tep: { z?: File; src?: File; ho?: File }) => {
+  const f = new FormData();
+  if (tep.z) f.append('z', tep.z);
+  if (tep.src) f.append('src', tep.src);
+  if (tep.ho) f.append('ho', tep.ho);
+  return guiTep<{ ok: boolean }>(`/api/files/terrain/${encodeURIComponent(id)}`, f);
+};
+
+export const taiTepBim = (tep: { b64?: File; eb64?: File }) => {
+  const f = new FormData();
+  if (tep.b64) f.append('b64', tep.b64);
+  if (tep.eb64) f.append('eb64', tep.eb64);
+  return guiTep<{ ok: boolean }>('/api/files/bim', f);
+};
+
+export const taiTepAnh = (anh: File) => {
+  const f = new FormData();
+  f.append('anh', anh);
+  return guiTep<{ ok: boolean; loai: string; bytes: number }>('/api/files/anh', f);
+};
+
+export const khoiPhucZip = (zip: File) => {
+  const f = new FormData();
+  f.append('zip', zip);
+  return guiTep<{ ok: boolean; id: number; tai_lieu: string[]; canh_bao: string[] }>('/api/restore-zip', f);
+};
+
 export const taiSaoLuu = async (): Promise<Blob> => {
   const res = await fetch('/api/backup', { credentials: 'same-origin' });
   if (!res.ok) throw new QuanTriError(res.status);

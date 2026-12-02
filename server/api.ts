@@ -45,6 +45,7 @@ import {
   xoaSai,
 } from './auth.ts';
 import { ContentStore, TAI_LIEU, type NoiDung, type TenTaiLieu } from './content-store.ts';
+import { kiemAnh, kiemTepBim, kiemTepDiaHinh, moZip, type MetaDiaHinh, type TepTai } from './files.ts';
 import {
   CaoTrinhSchema,
   CongTrinh3dSchema,
@@ -180,6 +181,8 @@ export interface ServerOptions {
   secure?: boolean;
   /** Nguồn tile bản đồ được phép trong CSP. */
   mapOrigins?: string[];
+  /** Giới hạn request/phút toàn cục (mặc định 300). Test nâng lên để không đụng trần. */
+  rateLimitMax?: number;
   logger?: boolean;
 }
 
@@ -196,7 +199,7 @@ export async function taoServer(o: ServerOptions) {
 
   await app.register(cookie);
   await app.register(helm, { secure: o.secure, mapOrigins: o.mapOrigins });
-  await app.register(rateLimit, { max: 300, timeWindow: '1 minute' });
+  await app.register(rateLimit, { max: o.rateLimitMax ?? 300, timeWindow: '1 minute' });
   await app.register(multipart, { limits: { fileSize: 200 * 1024 * 1024 } });
 
   /* `content/` phục vụ TRỰC TIẾP từ đĩa (xuất bản xong là site đổi ngay, không cần build lại).
@@ -377,6 +380,85 @@ export async function taoServer(o: ServerOptions) {
       .send(zip);
   });
 
+  /* ---------- khôi phục từ zip ---------- */
+  app.post('/api/restore-zip', async (req, reply) => {
+    const p = docPhien(db, req.cookies[COOKIE]);
+    if (!p) return reply.code(401).send({ loi: 'Chưa đăng nhập' });
+    if (!kiemCsrf(req, p.csrf)) return reply.code(403).send({ loi: 'Thiếu hoặc sai token CSRF' });
+    const tep = await docMultipart(req);
+    const zipTep = tep.get('zip');
+    if (!zipTep) return reply.code(400).send({ loi: 'Thiếu tệp zip' });
+    const { tep: noiDungZip, loi: loiZip } = moZip(zipTep.data, TAI_LIEU);
+    if (!noiDungZip.size) return reply.code(422).send({ loi: 'Zip không dùng được', chi_tiet: loiZip });
+    /* Zip có thể chỉ chứa một phần tài liệu — ghép lên bản đang xuất bản rồi kiểm cả bộ. */
+    const hienTai = store.daXuatBan() as unknown as Record<string, unknown>;
+    const ghep: Record<string, unknown> = { ...hienTai };
+    for (const [k, bytes] of noiDungZip) {
+      try {
+        ghep[k] = JSON.parse(new TextDecoder().decode(bytes));
+      } catch {
+        return reply.code(422).send({ loi: `Tệp ${k}.json không phải JSON hợp lệ` });
+      }
+    }
+    const { loi, duLieu } = kiemNoiDung(ghep);
+    if (loi.length || !duLieu) return reply.code(422).send({ loi: 'Nội dung trong zip không hợp lệ', chi_tiet: loi });
+    const id = store.xuatBan(duLieu, p.ten_dang_nhap, `Khôi phục từ zip (${noiDungZip.size} tài liệu)`);
+    store.luuNhap(duLieu, p.ten_dang_nhap);
+    store.ghiNhatKy(p.ten_dang_nhap, 'khoi-phuc-zip', { id, tai_lieu: [...noiDungZip.keys()], canh_bao: loiZip });
+    return reply.send({ ok: true, id, tai_lieu: [...noiDungZip.keys()], canh_bao: loiZip });
+  });
+
+  /* ---------- quản lý tệp ---------- */
+  app.get('/api/files', async (req, reply) => {
+    const p = docPhien(db, req.cookies[COOKIE]);
+    if (!p) return reply.code(401).send({ loi: 'Chưa đăng nhập' });
+    const dh = store.daXuatBan() as unknown as { 'dia-hinh'?: { bo?: unknown[] } };
+    const ct = store.daXuatBan() as unknown as { 'cong-trinh-3d'?: { bim?: unknown } };
+    return reply.send({ dia_hinh: dh['dia-hinh']?.bo ?? [], bim: ct['cong-trinh-3d']?.bim ?? null });
+  });
+
+  app.post('/api/files/terrain/:id', async (req, reply) => {
+    const p = docPhien(db, req.cookies[COOKIE]);
+    if (!p) return reply.code(401).send({ loi: 'Chưa đăng nhập' });
+    if (!kiemCsrf(req, p.csrf)) return reply.code(403).send({ loi: 'Thiếu hoặc sai token CSRF' });
+    const id = (req.params as { id: string }).id;
+    const dh = store.daXuatBan()['dia-hinh'] as unknown as { bo: MetaDiaHinh[] };
+    const meta = dh.bo.find((b) => b.id === id);
+    if (!meta) return reply.code(404).send({ loi: 'Không có bộ địa hình này' });
+    const tep = await docMultipart(req);
+    const ds: TepTai[] = [...tep.values()].map((t) => ({ ten: t.ten, data: t.data }));
+    const loi = kiemTepDiaHinh(ds, meta);
+    if (loi.length) return reply.code(422).send({ loi: 'Bộ địa hình không dùng được', chi_tiet: loi });
+    store.ghiNhatKy(p.ten_dang_nhap, 'thay-tep', { loai: 'dia-hinh', id });
+    return reply.send({ ok: true, id });
+  });
+
+  app.post('/api/files/bim', async (req, reply) => {
+    const p = docPhien(db, req.cookies[COOKIE]);
+    if (!p) return reply.code(401).send({ loi: 'Chưa đăng nhập' });
+    if (!kiemCsrf(req, p.csrf)) return reply.code(403).send({ loi: 'Thiếu hoặc sai token CSRF' });
+    const ct = store.daXuatBan()['cong-trinh-3d'] as unknown as { bim: { nv: number; so_cau_kien: number } };
+    const tep = await docMultipart(req);
+    const ds: TepTai[] = [...tep.values()].map((t) => ({ ten: t.ten, data: t.data }));
+    const loi = kiemTepBim(ds, ct.bim);
+    if (loi.length) return reply.code(422).send({ loi: 'Bộ BIM không dùng được', chi_tiet: loi });
+    store.ghiNhatKy(p.ten_dang_nhap, 'thay-tep', { loai: 'bim' });
+    return reply.send({ ok: true });
+  });
+
+  app.post('/api/files/anh', async (req, reply) => {
+    const p = docPhien(db, req.cookies[COOKIE]);
+    if (!p) return reply.code(401).send({ loi: 'Chưa đăng nhập' });
+    if (!kiemCsrf(req, p.csrf)) return reply.code(403).send({ loi: 'Thiếu hoặc sai token CSRF' });
+    const tep = await docMultipart(req);
+    const anh = tep.get('anh');
+    if (!anh) return reply.code(400).send({ loi: 'Thiếu tệp ảnh' });
+    const kq = kiemAnh(anh.data);
+    if (kq.loi.length) return reply.code(422).send({ loi: 'Ảnh không dùng được', chi_tiet: kq.loi });
+    store.ghiNhatKy(p.ten_dang_nhap, 'thay-tep', { loai: 'anh', ten: anh.ten, loai_anh: kq.loai });
+    return reply.send({ ok: true, loai: kq.loai, bytes: anh.data.length });
+  });
+
   /**
    * KHÔNG có route tạo tài khoản: tài khoản chỉ tạo tại máy chủ bằng `npm run admin:create`
    * (CLAUDE.md §9). Một route như vậy sẽ cho bất kỳ ai trên mạng tự tạo quyền quản trị.
@@ -386,6 +468,17 @@ export async function taoServer(o: ServerOptions) {
   app.decorate('htStore', store);
   app.decorate('htDb', db);
   return app;
+}
+
+/** Đọc mọi phần multipart của request thành map `trường → {ten, data}`. */
+async function docMultipart(req: { parts: () => AsyncIterable<unknown> }): Promise<Map<string, { ten: string; data: Uint8Array }>> {
+  const ra = new Map<string, { ten: string; data: Uint8Array }>();
+  for await (const p of req.parts() as AsyncIterable<{ type: string; fieldname: string; filename?: string; toBuffer: () => Promise<Buffer> }>) {
+    if (p.type !== 'file') continue;
+    const buf = await p.toBuffer();
+    ra.set(p.fieldname, { ten: p.filename ?? p.fieldname, data: new Uint8Array(buf) });
+  }
+  return ra;
 }
 
 /** CSRF token kép: header phải trùng token lưu trong phiên. */

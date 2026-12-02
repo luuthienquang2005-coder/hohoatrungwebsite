@@ -401,3 +401,51 @@
   margin: var(--sp-2) 0 0;
   padding-left: 20px;
 }
+
+/* ---------- quản lý tệp (bước 10.5) ---------- */
+.qt-tep {
+  max-width: 860px;
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.qt-tep-khoi {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-4);
+  justify-items: start;
+}
+
+.qt-tep-khoi h3 {
+  margin: 0;
+  font-size: var(--fs-3);
+}
+
+.qt-tep-khoi > label {
+  display: grid;
+  gap: 3px;
+  font-size: var(--fs-1);
+  color: var(--ink-2);
+  width: 100%;
+}
+
+.qt-tep-khoi select {
+  font: inherit;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.qt-tep-chon input[type='file'] {
+  font: inherit;
+  font-size: var(--fs-1);
+  color: var(--ink-2);
+}
+
+.qt-tep-nut {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}

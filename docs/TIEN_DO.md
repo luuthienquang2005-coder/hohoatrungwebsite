@@ -455,7 +455,15 @@ Các phép vi sai tất định cho `lin`/`interp`/`xHit`/`simulateFlood`/thốn
 - E2E `quan-tri.spec.ts` **5/5 xanh**, thêm 2 ca: (1) CSV có Z giảm và F âm → hiện "Z không tăng"/"F âm" nhưng số trong bản nháp giữ nguyên `22,5000` (không tự sửa); (2) "Tải CSV" ra tệp `.csv` có BOM và tiêu đề `Z_m;F_km2;V_trieu_m3`.
 - Kết quả: **120/120 e2e**, **284/284 unit**, lint + typecheck + build sạch.
 
-### Chưa làm (sang bước 10.5)
+### Bước 10.5 — quản lý tệp, sao lưu và khôi phục zip (2026-12-02)
+- `server/files.ts` (thuần): kiểm bộ địa hình (`z` = `nx·ny·2` byte sau giải nén, `src` = `nx·ny`, `ho` khác rỗng), bộ BIM (`b64` = `nv·3·2`, `eb64` khác rỗng), ảnh (PNG/JPEG/WebP qua magic bytes, trần 12 MB), mở zip khôi phục (chỉ `*.json` thuộc 14 tài liệu).
+- API: `GET /api/files`, `POST /api/files/terrain/:id`, `POST /api/files/bim`, `POST /api/files/anh`, `POST /api/restore-zip`. Khôi phục zip **ghép lên nội dung đang xuất bản** rồi kiểm cả 14 tài liệu bằng zod trước khi ghi và tạo phiên bản mới. Đổi mật khẩu/sao lưu có từ các bước trước.
+- Giao diện: tab **"Tệp và sao lưu"** (`src/admin/tep-editor.tsx`) — chọn bộ địa hình (hiện kích thước byte cần của bộ đó), tải `z/src/ho`, `b64/eb64`, ảnh, khôi phục `.zip`, tải bản sao lưu.
+- **Ba lỗi thật đã sửa:** so tên tệp thiếu trường hợp `z.bin.gz` làm mọi tệp bị báo "Thiếu tệp"; nhận diện WebP dùng `String.fromCharCode(...subarray)` trả `null`; và **rate-limit 300 request/phút** làm cả bộ ca e2e dùng chung IP 127.0.0.1 bị chặn ở ca cuối — thêm tuỳ chọn `rateLimitMax` (test đặt 50.000; sản phẩm giữ 300).
+- `tests/unit/files.test.ts` **11 ca** với kích thước thật (2026 → 2 275 056 byte; BIM → 4 160 970 byte). `tests/e2e/quan-tri.spec.ts` **6/6 xanh**, thêm ca ảnh `.txt` bị từ chối và `z` 3 byte bị từ chối kèm số byte cần.
+- Kết quả: **121/121 e2e**, **295/295 unit**, lint + typecheck + build sạch.
+
+### Chưa làm (sang bước 10.6)
 
 ---
 

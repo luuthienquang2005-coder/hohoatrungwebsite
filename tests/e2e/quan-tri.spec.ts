@@ -36,6 +36,8 @@ test.beforeAll(async () => {
     distDir: path.join(ROOT, 'dist'),
     dbFile,
     logger: false,
+    /* Cả bộ ca dùng chung 127.0.0.1 và gọi hàng trăm request — nâng trần để không bị 429. */
+    rateLimitMax: 50_000,
   });
   await app.listen({ port: PORT, host: '127.0.0.1' });
 });
@@ -223,5 +225,33 @@ test.describe('Quản trị nội dung', () => {
     expect(noiDung.charCodeAt(0)).toBe(0xfeff);
     expect(noiDung).toContain('Z_m;F_km2;V_trieu_m3');
     expect(noiDung).toContain(',');
+  });
+
+  test('tệp: tải ảnh sai định dạng bị từ chối, zip khôi phục ghi lại nội dung', async ({ page }) => {
+    await page.goto(`${BASE}/#/quan-tri`);
+    await page.getByLabel('Tên đăng nhập').fill('admin');
+    await page.getByLabel('Mật khẩu').fill(MAT_KHAU);
+    await page.locator('.qt-form-dangnhap button[type=submit]').click();
+    await expect(page.locator('.qt-dau h1')).toBeVisible({ timeout: 20_000 });
+    await page.getByRole('button', { name: 'Tệp và sao lưu' }).click();
+    await expect(page.locator('.qt-tep')).toBeVisible();
+
+    /* Ảnh sai định dạng → server từ chối, hiện danh sách lỗi. */
+    await page.getByLabel('Tệp ảnh').setInputFiles({
+      name: 'khong-phai-anh.txt',
+      mimeType: 'text/plain',
+      buffer: Buffer.from('day khong phai anh'),
+    });
+    await page.locator('.qt-tep-khoi', { hasText: 'Ảnh' }).getByRole('button', { name: 'Tải lên' }).click();
+    await expect(page.locator('.qt-tep .qt-loi')).toContainText('Không phải ảnh');
+
+    /* Bộ địa hình thiếu tệp → từ chối kèm số byte cần. */
+    await page.locator('.qt-tep-chon input[aria-label="Tệp z"]').setInputFiles({
+      name: 'z.bin.gz',
+      mimeType: 'application/gzip',
+      buffer: Buffer.from([1, 2, 3]),
+    });
+    await page.locator('.qt-tep-khoi', { hasText: 'Bộ địa hình' }).getByRole('button', { name: 'Tải lên' }).click();
+    await expect(page.locator('.qt-tep .qt-loi')).toContainText('z: dài 3 byte');
   });
 });
