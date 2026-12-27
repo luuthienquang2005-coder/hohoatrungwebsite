@@ -1,34 +1,19 @@
-# phụ thuộc
+# Dependencies & build output
 node_modules/
-
-# đầu ra build
 dist/
-dist-offline/
-release/
-tests/visual/out/
-playwright-report/
-test-results/
-coverage/
-
-# bí mật & dữ liệu cục bộ
+.vercel/
 .env
 .env.*
 !.env.example
-server/*.db
-server/*.db-journal
-server/*.db-wal
-server/*.db-shm
-server/uploads/
 
-# nhật ký / rác
-*.log
-tools/tmp/
+# Local backups, comparison & reference files (do not push to Git)
+*.backup.html
+*.pre-*.html
+HoaTrung-Twin_DiaHinh_mucnuoc.html
+HT-HydroTwin*.html
+so-sanh-2-file.html
+
+# OS & editor files
 .DS_Store
 Thumbs.db
-.vscode/*.local.json
-
-# LƯU Ý: reference/ được commit (không bỏ qua) — đó là nguồn đối chiếu đã khoá.
-
-# thư mục tạm do test backend tạo
-tests/unit/tmp-*/
-tests/e2e/tmp-*/
+*.log
